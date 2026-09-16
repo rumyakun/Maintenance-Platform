@@ -7,5 +7,26 @@
 3. [현재 진행 상태](./CURRENT_STATUS.md): 현재 단계, 완료·보류 항목 및 다음 작업 후보
 4. [결정 기록](./DECISION_LOG.md): 확정된 결정과 아직 검토 중인 후보
 
-프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.
+## 1단계 검토 문서
 
+- [사용자 시나리오](./USER_SCENARIOS.md): 가상 해수 냉각계통 상황 3개의 시작, 질문 및 종료 조건
+- [상황 입력 항목표](./INTAKE_FIELDS.md): 필수·조건부 정보와 값의 품질 상태
+- [후속 질문 규칙](./FOLLOWUP_RULES.md): 공통 질문 순서, 조건 분기 및 답변 보류 규칙
+- [안전 응답 사례](./SAFETY_RESPONSES.md): 위험 상황, 조작 요청 및 범위 밖 요청에 대한 응답 경계
+
+1단계 문서는 초기 탐색 범위를 기록한다. 2단계부터는 해수 냉각 스트레이너 지식지원으로 좁힌 현재 범위를 적용한다.
+
+## 2단계 검토 문서
+
+- [2단계 문서 안내](./phase-02-ux-design/README.md): 화면 구조와 사용자 흐름 설계 산출물 목록
+- [정보 구조](./phase-02-ux-design/INFORMATION_ARCHITECTURE.md): 사용자 과업, 화면 목록, 정보 계층 및 화면별 제품 경계
+- [핵심 사용자 흐름](./phase-02-ux-design/USER_FLOW.md): 상황 정리, 지식 찾기, 근거 확인 및 보고 초안의 이동 조건
+- [상태와 예외 흐름](./phase-02-ux-design/STATE_AND_EXCEPTION_FLOWS.md): 빈 상태, 정보 부족, 모순, 오류, 범위 밖 및 안전 보류 처리
+- [저충실도 화면 기록 V1](./phase-02-ux-design/records/LOW_FIDELITY_WIREFRAMES_V1.md): 승인된 7개 데스크톱 화면과 상태별 배치 기록
+- [화면 문구와 단계 검토](./phase-02-ux-design/SCREEN_COPY_AND_REVIEW.md): 화면별 문구, 상태 메시지, 접근성과 2단계 종합 검토
+
+## 3단계 준비 문서
+
+- [시스템 구조와 데이터 계약 설계 개요](./phase-03-system-design/README.md): 3-1부터 3-5까지의 진행 순서, 산출물 및 제외 범위
+
+프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.
