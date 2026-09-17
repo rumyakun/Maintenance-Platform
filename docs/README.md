@@ -31,5 +31,6 @@
 - [시스템 경계와 책임](./phase-03-system-design/SYSTEM_BOUNDARIES_AND_RESPONSIBILITIES.md): 논리적 구성요소, 책임 경계, 안전 검사 위치 및 데이터 흐름 초안
 - [데이터 범위와 보존 정책](./phase-03-system-design/DATA_SCOPE_AND_RETENTION_POLICY.md): 지속 보관·임시 사용·비수집 분류, 만료·삭제 및 실제 자료 반입 조건
 - [핵심 데이터 계약](./phase-03-system-design/CORE_DATA_CONTRACTS.md): 세션·상황·관찰·근거·출처·보고 초안 객체와 참조·무효화 규칙
+- [API·오류·안전 계약](./phase-03-system-design/API_ERROR_AND_SAFETY_CONTRACTS.md): 세션 연산, 상태 전환, 오류·보류 응답, 버전 충돌 및 재시도 규칙
 
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.
