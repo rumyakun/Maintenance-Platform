@@ -25,8 +25,14 @@
 - [저충실도 화면 기록 V1](./phase-02-ux-design/records/LOW_FIDELITY_WIREFRAMES_V1.md): 승인된 7개 데스크톱 화면과 상태별 배치 기록
 - [화면 문구와 단계 검토](./phase-02-ux-design/SCREEN_COPY_AND_REVIEW.md): 화면별 문구, 상태 메시지, 접근성과 2단계 종합 검토
 
-## 3단계 준비 문서
+## 3단계 검토 문서
 
 - [시스템 구조와 데이터 계약 설계 개요](./phase-03-system-design/README.md): 3-1부터 3-5까지의 진행 순서, 산출물 및 제외 범위
+- [시스템 경계와 책임](./phase-03-system-design/SYSTEM_BOUNDARIES_AND_RESPONSIBILITIES.md): 논리적 구성요소, 책임 경계, 안전 검사 위치 및 데이터 흐름 초안
+- [데이터 범위와 보존 정책](./phase-03-system-design/DATA_SCOPE_AND_RETENTION_POLICY.md): 지속 보관·임시 사용·비수집 분류, 만료·삭제 및 실제 자료 반입 조건
+- [핵심 데이터 계약](./phase-03-system-design/CORE_DATA_CONTRACTS.md): 세션·상황·관찰·근거·출처·보고 초안 객체와 참조·무효화 규칙
+- [API·오류·안전 계약](./phase-03-system-design/API_ERROR_AND_SAFETY_CONTRACTS.md): 세션 연산, 상태 전환, 오류·보류 응답, 버전 충돌 및 재시도 규칙
+- [기술 비교와 3단계 종합 검토](./phase-03-system-design/TECHNOLOGY_COMPARISON_AND_READINESS_REVIEW.md): 초기 구현 기술·의존성 후보, 단계별 도입 시점 및 구현 준비 상태
+- [3단계 최종 정리](./phase-03-system-design/PHASE_03_FINAL_SUMMARY.md): 3-1∼3-5 수행 내용, 확정 결정, 검증 결과, 구현 간극 및 Git 인계사항
 
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.
