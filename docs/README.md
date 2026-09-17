@@ -29,5 +29,6 @@
 
 - [시스템 구조와 데이터 계약 설계 개요](./phase-03-system-design/README.md): 3-1부터 3-5까지의 진행 순서, 산출물 및 제외 범위
 - [시스템 경계와 책임](./phase-03-system-design/SYSTEM_BOUNDARIES_AND_RESPONSIBILITIES.md): 논리적 구성요소, 책임 경계, 안전 검사 위치 및 데이터 흐름 초안
+- [데이터 범위와 보존 정책](./phase-03-system-design/DATA_SCOPE_AND_RETENTION_POLICY.md): 지속 보관·임시 사용·비수집 분류, 만료·삭제 및 실제 자료 반입 조건
 
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.
