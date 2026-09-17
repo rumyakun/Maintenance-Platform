@@ -19,6 +19,8 @@
 | 3-4 | [API·오류·안전 계약](./API_ERROR_AND_SAFETY_CONTRACTS.md) | 사용자 승인 완료 |
 | 3-5 | [기술 비교와 3단계 종합 검토](./TECHNOLOGY_COMPARISON_AND_READINESS_REVIEW.md) | 사용자 승인 완료 |
 
+단계 전체의 수행 내용과 구현 인계사항은 [3단계 최종 정리](./PHASE_03_FINAL_SUMMARY.md)에서 확인한다.
+
 ## 2. 단계 목적
 
 2단계에서 확정한 화면과 사용자 흐름이 어떤 구성요소와 데이터 교환으로 동작할지 기술 독립적으로 정의한다.

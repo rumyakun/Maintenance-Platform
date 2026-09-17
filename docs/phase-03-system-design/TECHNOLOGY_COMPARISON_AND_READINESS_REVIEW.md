@@ -16,17 +16,17 @@
 
 | 영역 | 1차 권고 | 적용 시점 | 상태 |
 |---|---|---|---|
-| 프런트엔드 | React + TypeScript + Vite | 4단계 | 승인 후보 |
-| 화면 상태 | React `useReducer` 기반 명시적 상태 전환 | 4단계 | 승인 후보 |
-| 프런트 단위·컴포넌트 테스트 | Vitest + React Testing Library | 4단계 | 승인 후보 |
-| 브라우저 흐름 테스트 | Playwright, 완전한 가상자료만 사용 | 4단계 | 승인 후보 |
-| API | FastAPI + Pydantic | 5단계 | 승인 후보 |
-| 백엔드 구조 | 한 FastAPI 애플리케이션 안의 모듈식 단일 구조 | 5단계 | 승인 후보 |
-| T 세션 | 단일 프로세스 메모리 저장소와 만료 작업 | 5단계 검증용 | 승인 후보·운영 전 재검토 |
-| 백엔드 테스트 | pytest + FastAPI TestClient/HTTPX | 5단계 | 승인 후보 |
-| P 지식자료 | 승인된 가상 fixture의 읽기 전용 어댑터 | 5단계 | 승인 후보 |
+| 프런트엔드 | React + TypeScript + Vite | 4단계 | 승인 완료 |
+| 화면 상태 | React `useReducer` 기반 명시적 상태 전환 | 4단계 | 승인 완료 |
+| 프런트 단위·컴포넌트 테스트 | Vitest + React Testing Library | 4단계 | 승인 완료 |
+| 브라우저 흐름 테스트 | Playwright, 완전한 가상자료만 사용 | 4단계 | 승인 완료 |
+| API | FastAPI + Pydantic | 5단계 | 승인 완료 |
+| 백엔드 구조 | 한 FastAPI 애플리케이션 안의 모듈식 단일 구조 | 5단계 | 승인 완료 |
+| T 세션 | 단일 프로세스 메모리 저장소와 만료 작업 | 5단계 검증용 | 승인 완료·운영 전 재검토 |
+| 백엔드 테스트 | pytest + FastAPI TestClient/HTTPX | 5단계 | 승인 완료 |
+| P 지식자료 | 승인된 가상 fixture의 읽기 전용 어댑터 | 5단계 | 승인 완료 |
 | P 영구 저장 | PostgreSQL | 6단계 자료 연결 시 재승인 | 우선 후보 |
-| 초기 검색 | 명시적 필터와 결정론적 텍스트 일치 | 5단계 | 승인 후보 |
+| 초기 검색 | 명시적 필터와 결정론적 텍스트 일치 | 5단계 | 승인 완료 |
 | 전문검색 | PostgreSQL Full Text Search | 6단계 | 우선 후보 |
 | 벡터 검색 | pgvector | 6단계 이후 필요성 검증 시 | 보류 |
 
