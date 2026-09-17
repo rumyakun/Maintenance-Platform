@@ -25,8 +25,9 @@
 - [저충실도 화면 기록 V1](./phase-02-ux-design/records/LOW_FIDELITY_WIREFRAMES_V1.md): 승인된 7개 데스크톱 화면과 상태별 배치 기록
 - [화면 문구와 단계 검토](./phase-02-ux-design/SCREEN_COPY_AND_REVIEW.md): 화면별 문구, 상태 메시지, 접근성과 2단계 종합 검토
 
-## 3단계 준비 문서
+## 3단계 검토 문서
 
 - [시스템 구조와 데이터 계약 설계 개요](./phase-03-system-design/README.md): 3-1부터 3-5까지의 진행 순서, 산출물 및 제외 범위
+- [시스템 경계와 책임](./phase-03-system-design/SYSTEM_BOUNDARIES_AND_RESPONSIBILITIES.md): 논리적 구성요소, 책임 경계, 안전 검사 위치 및 데이터 흐름 초안
 
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.
