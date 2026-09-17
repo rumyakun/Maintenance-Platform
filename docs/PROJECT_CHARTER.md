@@ -49,13 +49,17 @@
 
 ## 5. 기본 기술 방향
 
-다음 구성은 후보이며, 해당 단계가 승인될 때 최종 확정한다.
+3단계에서 다음 초기 구현 방향을 승인했다. 정확한 버전과 설치 의존성은 각 구현 단계가 승인될 때 다시 확인한다.
 
-- 프런트엔드: Next.js 및 TypeScript
-- API: FastAPI 및 Pydantic
-- 업무 데이터: PostgreSQL 후보
-- 검색: PostgreSQL 및 pgvector 후보
-- 테스트: 프런트엔드 기본 검증 및 pytest
+- 프런트엔드: React, TypeScript 및 Vite
+- API: FastAPI 및 Pydantic 기반 모듈식 단일 구조
+- 초기 세션: 5단계 검증에 한한 단일 프로세스 메모리 저장소
+- 초기 지식자료: 승인된 완전 가상 fixture의 읽기 전용 어댑터
+- 업무 데이터: 6단계에서 PostgreSQL 우선 검토
+- 검색: 초기 결정론적 필터, 6단계에서 PostgreSQL 전문검색 우선 검토
+- 테스트: Vitest, React Testing Library, Playwright, pytest 및 FastAPI TestClient
+
+Redis, pgvector, 임베딩 모델 및 LLM은 별도 필요성과 데이터 범위가 승인되기 전까지 도입하지 않는다.
 
 온톨로지와 지식그래프의 기술 선택 및 구현은 현재 보류한다. 관련 단계가 승인되기 전에는 구조를 확장하거나 라이브러리를 추가하지 않는다.
 

@@ -32,5 +32,6 @@
 - [데이터 범위와 보존 정책](./phase-03-system-design/DATA_SCOPE_AND_RETENTION_POLICY.md): 지속 보관·임시 사용·비수집 분류, 만료·삭제 및 실제 자료 반입 조건
 - [핵심 데이터 계약](./phase-03-system-design/CORE_DATA_CONTRACTS.md): 세션·상황·관찰·근거·출처·보고 초안 객체와 참조·무효화 규칙
 - [API·오류·안전 계약](./phase-03-system-design/API_ERROR_AND_SAFETY_CONTRACTS.md): 세션 연산, 상태 전환, 오류·보류 응답, 버전 충돌 및 재시도 규칙
+- [기술 비교와 3단계 종합 검토](./phase-03-system-design/TECHNOLOGY_COMPARISON_AND_READINESS_REVIEW.md): 초기 구현 기술·의존성 후보, 단계별 도입 시점 및 구현 준비 상태
 
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.
