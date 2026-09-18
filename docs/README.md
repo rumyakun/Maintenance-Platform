@@ -35,4 +35,8 @@
 - [기술 비교와 3단계 종합 검토](./phase-03-system-design/TECHNOLOGY_COMPARISON_AND_READINESS_REVIEW.md): 초기 구현 기술·의존성 후보, 단계별 도입 시점 및 구현 준비 상태
 - [3단계 최종 정리](./phase-03-system-design/PHASE_03_FINAL_SUMMARY.md): 3-1∼3-5 수행 내용, 확정 결정, 검증 결과, 구현 간극 및 Git 인계사항
 
+## 4단계 구현
+
+- [프런트엔드 실행 및 검증 안내](../frontend/README.md): 승인된 7개 화면, 모의 상황 정리 흐름, 테스트와 현재 제외 범위
+
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.
