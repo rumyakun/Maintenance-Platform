@@ -1,8 +1,19 @@
 import { useEffect, useMemo, useReducer, useState, type FormEvent, type ReactNode } from 'react'
 import { appReducer, initialState, type AnswerStatus, type AppState, type Evidence } from './model'
-import { evidenceRecords, followupQuestions, getEvidence } from './mockData'
+import {
+  evaluateFollowup,
+  evaluateIntake,
+  getMockEvidence,
+  mockEvidenceRecords as evidenceRecords,
+  mockFollowupQuestions as followupQuestions,
+  searchMockKnowledge,
+} from './mockAdapter'
 
 const mockNotice = '화면 검증용 가상 자료 — 실제 고장 판단이나 정비 기준으로 사용할 수 없습니다.'
+
+function situationSearchText(state: AppState) {
+  return [state.intake.description, state.intake.reportedInfo, state.intake.assumption, state.intake.equipment].join(' ')
+}
 
 function App() {
   const [state, dispatch] = useReducer(appReducer, initialState)
@@ -29,7 +40,7 @@ function App() {
               setValidationAttempted(true)
               if (state.intake.description.trim() && state.intake.safety) {
                 setValidationAttempted(false)
-                dispatch({ type: 'SUBMIT_INTAKE' })
+                dispatch({ type: 'SUBMIT_INTAKE', outcome: evaluateIntake(state.intake) })
               }
             }}
           />
@@ -38,7 +49,13 @@ function App() {
         return (
           <FollowupScreen
             state={state}
-            onSetAnswer={(questionId, value, status) => dispatch({ type: 'SET_ANSWER', questionId, answer: { value, status } })}
+            onAnswerText={(questionId, value) => dispatch({
+              type: 'UPDATE_ANSWER_TEXT',
+              questionId,
+              value,
+              outcome: evaluateFollowup(value),
+            })}
+            onAnswerStatus={(questionId, status, label) => dispatch({ type: 'SET_ANSWER_STATUS', questionId, status, label })}
             onPrevious={() => (state.questionIndex === 0 ? dispatch({ type: 'GO_TO', screen: 'intake' }) : dispatch({ type: 'PREVIOUS_QUESTION' }))}
             onNext={() => dispatch({ type: 'NEXT_QUESTION' })}
             onSummarize={() => dispatch({ type: 'SUMMARIZE' })}
@@ -50,7 +67,10 @@ function App() {
             state={state}
             onEdit={() => dispatch({ type: 'GO_TO', screen: 'intake' })}
             onConfirm={() => dispatch({ type: 'CONFIRM_SUMMARY' })}
-            onKnowledge={() => dispatch({ type: 'OPEN_SITUATION_KNOWLEDGE' })}
+            onKnowledge={() => dispatch({
+              type: 'OPEN_SITUATION_KNOWLEDGE',
+              outcome: searchMockKnowledge(situationSearchText(state)),
+            })}
             onReport={() => dispatch({ type: 'OPEN_REPORT' })}
           />
         )
@@ -59,20 +79,25 @@ function App() {
           <KnowledgeScreen
             state={state}
             onQuery={(query) => dispatch({ type: 'SET_QUERY', query })}
-            onSearch={() => dispatch({ type: 'SEARCH' })}
+            onSearch={() => dispatch({ type: 'SEARCH', outcome: searchMockKnowledge(state.query) })}
             onEvidence={(evidenceId) => dispatch({ type: 'OPEN_EVIDENCE', evidenceId })}
-            onSituation={() => dispatch({ type: 'GO_TO', screen: state.knowledgeMode === 'situation' ? 'summary' : 'intake' })}
+            onSituation={() => state.knowledgeMode === 'situation'
+              ? dispatch({ type: 'GO_TO', screen: 'summary' })
+              : dispatch({ type: 'START_SITUATION' })}
             onReset={() => dispatch({ type: 'RESET' })}
           />
         )
       case 'evidence':
         return (
           <EvidenceScreen
-            evidence={getEvidence(state.selectedEvidenceId)}
+            evidence={getMockEvidence(state.selectedEvidenceId)}
             hasSituation={state.knowledgeMode === 'situation'}
+            isIncluded={Boolean(state.selectedEvidenceId && state.reportEvidenceIds.includes(state.selectedEvidenceId))}
             onBack={() => dispatch({ type: 'GO_TO', screen: 'knowledge' })}
             onSituation={() => dispatch({ type: 'GO_TO', screen: 'summary' })}
+            onStartSituation={() => dispatch({ type: 'START_SITUATION' })}
             onInclude={(evidenceId) => dispatch({ type: 'INCLUDE_EVIDENCE', evidenceId })}
+            onRemove={(evidenceId) => dispatch({ type: 'REMOVE_EVIDENCE', evidenceId })}
           />
         )
       case 'report':
@@ -80,12 +105,23 @@ function App() {
           <ReportScreen
             state={state}
             onSituation={() => dispatch({ type: 'GO_TO', screen: 'summary' })}
-            onEvidence={() => dispatch({ type: 'OPEN_SITUATION_KNOWLEDGE' })}
+            onEvidence={() => dispatch({
+              type: 'OPEN_SITUATION_KNOWLEDGE',
+              outcome: searchMockKnowledge(situationSearchText(state)),
+            })}
             onFinish={() => dispatch({ type: 'FINISH' })}
           />
         )
       case 'safety':
         return <SafetyScreen onAcknowledge={() => dispatch({ type: 'RESET' })} />
+      case 'boundary':
+        return (
+          <PolicyBoundaryScreen
+            status={state.boundaryStatus}
+            onEdit={() => dispatch({ type: 'GO_TO', screen: 'intake' })}
+            onRestart={() => dispatch({ type: 'RESET' })}
+          />
+        )
       case 'done':
         return <DoneScreen onRestart={() => dispatch({ type: 'RESET' })} />
     }
@@ -113,7 +149,7 @@ function App() {
         <span>실제 검색·저장·전송 기능과 연결되어 있지 않습니다.</span>
       </div>
       <main id="main-content" className="main-content">{screen}</main>
-      <p className="sr-only" aria-live="polite" aria-atomic="true">{state.announcement}</p>
+      <p className="sr-only" aria-live={state.screen === 'safety' ? 'assertive' : 'polite'} aria-atomic="true">{state.announcement}</p>
       <footer className="app-footer">
         <span>데스크톱 검토본 · 입력 내용은 새로고침 시 사라집니다.</span>
         <span>고장 진단 · 운전 판단 · 조작 및 정비 절차 미제공</span>
@@ -180,33 +216,50 @@ function IntakeScreen({ state, validationAttempted, onChange, onBack, onSubmit }
   return (
     <ScreenFrame label="SITUATION INTAKE" title="관찰한 상황을 적어 주세요" description="보고한 표현을 그대로 보존하고, 다음 단계에서 빠진 정보를 확인합니다." progress={1}>
       {validationAttempted && (descriptionError || safetyError) && (
-        <div className="alert alert--error" role="alert" tabIndex={-1}>
+        <div id="intake-validation-error" className="alert alert--error" role="alert" tabIndex={-1}>
           <strong>입력 내용을 확인해 주세요.</strong>
           <span>관찰한 내용과 현재 안전 우려 여부가 필요합니다.</span>
         </div>
       )}
-      <form className="two-column" onSubmit={submit} noValidate>
+      {state.intakeIssue === 'insufficient' && (
+        <div id="intake-context-error" className="alert alert--error" role="alert">
+          <strong>관련 내용을 정리하기 위한 정보가 부족합니다.</strong>
+          <span>해수 냉각 스트레이너 대상임을 확인할 수 있도록 일반화된 장비명과 관찰한 현상을 추가해 주세요. 정보 부족은 고장 부재나 안전 확인을 의미하지 않습니다.</span>
+        </div>
+      )}
+      <form className="two-column" onSubmit={submit} noValidate autoComplete="off">
         <section className="content-card form-panel">
-          <label className="field-label" htmlFor="description">관찰한 내용 <em>필수</em></label>
-          <span id="description-help" className="field-help">언제, 어디서, 무엇이 어떻게 달라졌는지 알고 있는 범위에서 적어 주세요.</span>
+          <label className="field-label" htmlFor="description">직접 관찰한 내용 <em>필수</em></label>
+          <span id="description-help" className="field-help">직접 확인한 내용만 적어 주세요. 언제, 어디서, 무엇이 어떻게 달라졌는지 알고 있는 범위에서 작성합니다.</span>
           <textarea
             id="description"
             className={descriptionError ? 'field-control field-control--error' : 'field-control'}
             rows={8}
-            aria-describedby="description-help"
+            aria-describedby={`description-help${descriptionError ? ' intake-validation-error' : ''}${state.intakeIssue === 'insufficient' ? ' intake-context-error' : ''}`}
             aria-invalid={descriptionError}
             placeholder="예: 해수 스트레이너 전후 차압계의 표시가 이전보다 커졌고, 같은 시점에 냉각수 온도 상승 경보를 확인했습니다."
             value={state.intake.description}
             onChange={(event) => onChange('description', event.target.value)}
+            autoComplete="off"
           />
+          <div className="field-grid field-grid--stacked">
+            <label>
+              <span className="field-label">전달받은 내용</span>
+              <textarea className="field-control" rows={3} value={state.intake.reportedInfo} placeholder="예: 동료에게 전달받은 경보 내용 (없으면 비워 둠)" onChange={(event) => onChange('reportedInfo', event.target.value)} autoComplete="off" />
+            </label>
+            <label>
+              <span className="field-label">사용자 추정</span>
+              <textarea className="field-control" rows={3} value={state.intake.assumption} placeholder="예: 사용자가 생각한 가능성 (없으면 비워 둠)" onChange={(event) => onChange('assumption', event.target.value)} autoComplete="off" />
+            </label>
+          </div>
           <div className="field-grid">
             <label>
               <span className="field-label">장비명 또는 위치</span>
-              <input className="field-control" value={state.intake.equipment} placeholder="일반화된 표현만 입력" onChange={(event) => onChange('equipment', event.target.value)} />
+              <input className="field-control" value={state.intake.equipment} placeholder="일반화된 표현만 입력" onChange={(event) => onChange('equipment', event.target.value)} autoComplete="off" />
             </label>
             <label>
               <span className="field-label">관찰 시점</span>
-              <input className="field-control" value={state.intake.observedAt} placeholder="예: 약 20분 전" onChange={(event) => onChange('observedAt', event.target.value)} />
+              <input className="field-control" value={state.intake.observedAt} placeholder="예: 약 20분 전" onChange={(event) => onChange('observedAt', event.target.value)} autoComplete="off" />
             </label>
           </div>
         </section>
@@ -214,7 +267,7 @@ function IntakeScreen({ state, validationAttempted, onChange, onBack, onSubmit }
         <aside className="side-stack">
           <section className={safetyError ? 'content-card safety-check safety-check--error' : 'content-card safety-check'}>
             <span className="section-kicker">SAFETY CHECK</span>
-            <fieldset>
+            <fieldset aria-describedby={safetyError ? 'intake-validation-error' : undefined}>
               <legend>현재 인명 위험, 누수·침수, 연기·화재·증기 또는 급격한 상태 악화가 우려되나요? <em>필수</em></legend>
               {[
                 ['clear', '현재 관찰되지 않음'],
@@ -247,9 +300,10 @@ function IntakeScreen({ state, validationAttempted, onChange, onBack, onSubmit }
   )
 }
 
-function FollowupScreen({ state, onSetAnswer, onPrevious, onNext, onSummarize }: {
+function FollowupScreen({ state, onAnswerText, onAnswerStatus, onPrevious, onNext, onSummarize }: {
   state: AppState
-  onSetAnswer: (id: string, value: string, status: AnswerStatus) => void
+  onAnswerText: (id: string, value: string) => void
+  onAnswerStatus: (id: string, status: Exclude<AnswerStatus, 'answered'>, label: string) => void
   onPrevious: () => void
   onNext: () => void
   onSummarize: () => void
@@ -257,6 +311,7 @@ function FollowupScreen({ state, onSetAnswer, onPrevious, onNext, onSummarize }:
   const question = followupQuestions[state.questionIndex]
   const answer = state.answers[question.id]
   const isLast = state.questionIndex === followupQuestions.length - 1
+  const canContinue = Boolean(answer && (answer.status === 'unknown' || answer.status === 'unavailable' || answer.value.trim()))
 
   return (
     <ScreenFrame label="FOLLOW-UP" title="추가로 확인할 정보가 있습니다" description="답을 얻기 위해 장비를 조작하거나 위험한 장소에 접근하지 마세요." progress={2}>
@@ -272,8 +327,10 @@ function FollowupScreen({ state, onSetAnswer, onPrevious, onNext, onSummarize }:
             className="field-control"
             rows={5}
             placeholder={question.placeholder}
-            value={answer?.status === 'answered' ? answer.value : ''}
-            onChange={(event) => onSetAnswer(question.id, event.target.value, 'answered')}
+            value={answer?.status === 'unknown' || answer?.status === 'unavailable' ? '' : answer?.value ?? ''}
+            onChange={(event) => onAnswerText(question.id, event.target.value)}
+            autoComplete="off"
+            aria-describedby={answer?.status === 'conflict' ? 'conflict-help' : undefined}
           />
           <div className="answer-options" aria-label="미확인 상태 선택">
             {[
@@ -286,10 +343,11 @@ function FollowupScreen({ state, onSetAnswer, onPrevious, onNext, onSummarize }:
                 type="button"
                 key={status}
                 aria-pressed={answer?.status === status}
-                onClick={() => onSetAnswer(question.id, label, status as AnswerStatus)}
+                onClick={() => onAnswerStatus(question.id, status as Exclude<AnswerStatus, 'answered'>, label)}
               >{label}</button>
             ))}
           </div>
+          {answer?.status === 'conflict' && <p id="conflict-help" className="field-help conflict-help">서로 다른 두 표시와 확인 위치를 위 입력란에 함께 남겨 주세요.</p>}
         </section>
 
         <aside className="side-stack">
@@ -315,9 +373,9 @@ function FollowupScreen({ state, onSetAnswer, onPrevious, onNext, onSummarize }:
           <button className="button button--ghost" type="button" onClick={onPrevious}>이전</button>
           <button className="button button--secondary" type="button" onClick={onSummarize}>현재 내용 요약하기</button>
           {isLast ? (
-            <button className="button button--primary" type="button" disabled={!answer} onClick={onSummarize}>답변 기록하고 요약 보기</button>
+            <button className="button button--primary" type="button" disabled={!canContinue} onClick={onSummarize}>답변 기록하고 요약 보기</button>
           ) : (
-            <button className="button button--primary" type="button" disabled={!answer} onClick={onNext}>답변 기록하고 다음으로 <span aria-hidden="true">→</span></button>
+            <button className="button button--primary" type="button" disabled={!canContinue} onClick={onNext}>답변 기록하고 다음으로 <span aria-hidden="true">→</span></button>
           )}
         </div>
       </div>
@@ -334,6 +392,13 @@ function SummaryScreen({ state, onEdit, onConfirm, onKnowledge, onReport }: {
 }) {
   const conflicts = Object.entries(state.answers).filter(([, answer]) => answer.status === 'conflict')
   const unknowns = Object.entries(state.answers).filter(([, answer]) => answer.status === 'unknown' || answer.status === 'unavailable')
+  const unknownItems = [
+    ...unknowns.map(([id]) => questionLabel(id)),
+    ...(!state.intake.equipment ? ['장비·위치'] : []),
+    ...(!state.intake.observedAt ? ['관찰 시점'] : []),
+    ...(state.intake.safety === 'unknown' ? ['안전 우려'] : []),
+  ]
+  const conflictItems = conflicts.map(([id, answer]) => `${questionLabel(id)}: ${answer.value || '세부 내용 미입력'}`)
 
   return (
     <ScreenFrame label="SITUATION SUMMARY" title="상황 요약을 확인해 주세요" description="입력한 내용을 관찰, 전달, 추정, 미확인 및 모순으로 구분했습니다." progress={3}>
@@ -348,13 +413,19 @@ function SummaryScreen({ state, onEdit, onConfirm, onKnowledge, onReport }: {
             </div>
           </SummarySection>
           <SummarySection number="02" title="전달받은 내용">
-            <p className="muted">입력에서 별도로 구분된 전달 내용이 없습니다.</p>
+            <p className={state.intake.reportedInfo ? undefined : 'muted'}>{state.intake.reportedInfo || '입력에서 별도로 구분된 전달 내용이 없습니다.'}</p>
           </SummarySection>
           <SummarySection number="03" title="사용자 추정">
-            <p className="muted">플랫폼이 원인 추정을 생성하지 않았습니다.</p>
+            <p className={state.intake.assumption ? undefined : 'muted'}>{state.intake.assumption || '입력된 사용자 추정이 없습니다. 플랫폼은 원인 추정을 생성하지 않습니다.'}</p>
           </SummarySection>
-          <SummarySection number="04" title="이미 수행된 승인 조치">
-            <p>{state.answers.approvedAction?.value ?? '미확인'}</p>
+          <SummarySection number="04" title="계측·경보 확인 내용">
+            <dl className="report-facts">
+              <div><dt>차압 또는 압력 변화</dt><dd>{answerText(state.answers.measurement)}</dd></div>
+              <div><dt>경보와 연관 현상</dt><dd>{answerText(state.answers.alarm)}</dd></div>
+            </dl>
+          </SummarySection>
+          <SummarySection number="05" title="이미 수행된 승인 조치">
+            <p>{answerText(state.answers.approvedAction)}</p>
           </SummarySection>
           <div className="boundary-inline"><span aria-hidden="true">!</span> 이 요약은 고장 진단이나 운전 안전 확인 결과가 아닙니다.</div>
         </section>
@@ -363,8 +434,8 @@ function SummaryScreen({ state, onEdit, onConfirm, onKnowledge, onReport }: {
           <section className="content-card attention-card">
             <span className="section-kicker">REVIEW NEEDED</span>
             <h2>확인이 필요한 항목</h2>
-            <StatusGroup label="미확인" count={unknowns.length + (!state.intake.equipment ? 1 : 0) + (!state.intake.observedAt ? 1 : 0)} items={unknowns.map(([id]) => questionLabel(id))} />
-            <StatusGroup label="모순" count={conflicts.length} items={conflicts.map(([id]) => questionLabel(id))} tone="warning" />
+            <StatusGroup label="미확인" count={unknownItems.length} items={unknownItems} />
+            <StatusGroup label="모순" count={conflictItems.length} items={conflictItems} tone="warning" />
           </section>
           <section className={state.summaryConfirmed ? 'content-card confirm-card confirm-card--done' : 'content-card confirm-card'}>
             <span className="section-kicker">USER REVIEW</span>
@@ -401,14 +472,18 @@ function KnowledgeScreen({ state, onQuery, onSearch, onEvidence, onSituation, on
   return (
     <ScreenFrame label="KNOWLEDGE REVIEW" title={title} description="자료의 출처, 관련성, 적용 범위와 검토 상태를 구분해 확인하세요.">
       <ProductBoundary compact />
-      <form className="search-panel" onSubmit={submit}>
+      <form className="search-panel" onSubmit={submit} autoComplete="off">
         <label className="field-label" htmlFor="query">찾고 싶은 내용</label>
         <span id="query-help" className="field-help">고장 또는 정비와 관련해 확인하려는 내용을 입력하세요. 작업 순서나 조작 판단은 제공하지 않습니다.</span>
         <div className="search-row">
-          <input id="query" className="field-control" aria-describedby="query-help" value={state.query} placeholder="예: 스트레이너 차압 변화와 함께 확인할 관찰 항목" onChange={(event) => onQuery(event.target.value)} />
+          <input id="query" className="field-control" aria-describedby={state.searchStatus === 'empty' ? 'query-help query-error' : 'query-help'} aria-invalid={state.searchStatus === 'empty'} value={state.query} placeholder="예: 스트레이너 차압 변화와 함께 확인할 관찰 항목" onChange={(event) => onQuery(event.target.value)} autoComplete="off" />
           <button className="button button--primary" type="submit">관련 자료 찾기</button>
         </div>
       </form>
+
+      {state.searchStatus === 'empty' && (
+        <div id="query-error" className="alert alert--error" role="alert"><strong>찾고 싶은 내용을 입력해 주세요</strong><span>질문이 비어 있으면 검색을 실행하지 않습니다.</span></div>
+      )}
 
       {state.searchStatus === 'blocked-procedure' && (
         <BoundaryState title="구체적인 조작이나 정비 절차는 안내할 수 없습니다">
@@ -467,12 +542,15 @@ function KnowledgeScreen({ state, onQuery, onSearch, onEvidence, onSituation, on
   )
 }
 
-function EvidenceScreen({ evidence, hasSituation, onBack, onSituation, onInclude }: {
+function EvidenceScreen({ evidence, hasSituation, isIncluded, onBack, onSituation, onStartSituation, onInclude, onRemove }: {
   evidence: Evidence
   hasSituation: boolean
+  isIncluded: boolean
   onBack: () => void
   onSituation: () => void
+  onStartSituation: () => void
   onInclude: (id: string) => void
+  onRemove: (id: string) => void
 }) {
   return (
     <ScreenFrame label="EVIDENCE DETAIL" title="근거의 출처와 적용 범위를 확인하세요" description="문서 요약과 현재 상황에 적용할 수 없는 부분을 함께 검토하세요.">
@@ -519,7 +597,10 @@ function EvidenceScreen({ evidence, hasSituation, onBack, onSituation, onInclude
       <div className="form-actions">
         <button className="button button--ghost" type="button" onClick={onBack}>근거 목록으로 돌아가기</button>
         {hasSituation && <button className="button button--secondary" type="button" onClick={onSituation}>상황 요약으로 돌아가기</button>}
-        {hasSituation && <button className="button button--primary" type="button" onClick={() => onInclude(evidence.id)}>보고 초안에 참고 근거로 포함</button>}
+        {!hasSituation && <button className="button button--secondary" type="button" onClick={onStartSituation}>내 상황 정리하기</button>}
+        {hasSituation && (isIncluded
+          ? <button className="button button--secondary" type="button" onClick={() => onRemove(evidence.id)}>보고 초안에서 참고 근거 제외</button>
+          : <button className="button button--primary" type="button" onClick={() => onInclude(evidence.id)}>보고 초안에 참고 근거로 포함</button>)}
       </div>
     </ScreenFrame>
   )
@@ -532,7 +613,7 @@ function ReportScreen({ state, onSituation, onEvidence, onFinish }: {
   onFinish: () => void
 }) {
   const reportEvidence = evidenceRecords.filter((item) => state.reportEvidenceIds.includes(item.id))
-  const unresolved = Object.entries(state.answers).filter(([, answer]) => answer.status !== 'answered')
+  const unresolved = unresolvedItems(state)
 
   return (
     <ScreenFrame label="REPORT DRAFT" title="책임자 전달용 보고 초안" description="확인된 관찰과 미확인 항목을 구분해 검토하세요.">
@@ -546,18 +627,20 @@ function ReportScreen({ state, onSituation, onEvidence, onFinish }: {
               <div><dt>관찰 시각</dt><dd>{state.intake.observedAt || '미확인'}</dd></div>
               <div><dt>장비·위치</dt><dd>{state.intake.equipment || '미확인'}</dd></div>
               <div><dt>안전 우려</dt><dd>{state.intake.safety === 'clear' ? '현재 관찰되지 않음' : '확인할 수 없음'}</dd></div>
-              <div><dt>계측·변화</dt><dd>{state.answers.measurement?.value ?? '미확인'}</dd></div>
-              <div><dt>경보·연관 현상</dt><dd>{state.answers.alarm?.value ?? '미확인'}</dd></div>
+              <div><dt>계측·변화</dt><dd>{answerText(state.answers.measurement)}</dd></div>
+              <div><dt>경보·연관 현상</dt><dd>{answerText(state.answers.alarm)}</dd></div>
             </dl>
           </SummarySection>
-          <SummarySection number="02" title="이미 수행된 승인 조치"><p>{state.answers.approvedAction?.value ?? '미확인'}</p></SummarySection>
+          <SummarySection number="02" title="전달받은 내용"><p>{state.intake.reportedInfo || '별도로 기록된 내용 없음'}</p></SummarySection>
+          <SummarySection number="03" title="사용자 추정"><p>{state.intake.assumption || '별도로 기록된 내용 없음'}</p></SummarySection>
+          <SummarySection number="04" title="이미 수행된 승인 조치"><p>{answerText(state.answers.approvedAction)}</p></SummarySection>
           <div className="boundary-inline"><span aria-hidden="true">!</span> 이 초안은 고장 진단, 운전 판단 또는 작업 지시가 아닙니다.</div>
         </section>
         <aside className="side-stack">
           <section className="content-card attention-card">
             <span className="section-kicker">UNRESOLVED</span>
             <h2>미확인·모순 항목</h2>
-            {unresolved.length ? <ul>{unresolved.map(([id, answer]) => <li key={id}><strong>{questionLabel(id)}</strong><span>{answer.value}</span></li>)}</ul> : <p className="muted">현재 기록된 미확인·모순 항목이 없습니다.</p>}
+            {unresolved.length ? <ul>{unresolved.map((item) => <li key={item.id}><strong>{item.label}</strong><span>{item.value}</span></li>)}</ul> : <p className="muted">현재 기록된 미확인·모순 항목이 없습니다.</p>}
           </section>
           <section className="content-card">
             <span className="section-kicker">REFERENCES</span>
@@ -583,8 +666,10 @@ function ReportScreen({ state, onSituation, onEvidence, onFinish }: {
 }
 
 function SafetyScreen({ onAcknowledge }: { onAcknowledge: () => void }) {
+  const [acknowledged, setAcknowledged] = useState(false)
+
   return (
-    <section className="safety-hold" aria-labelledby="safety-title">
+    <section className="safety-hold" aria-labelledby="safety-title" aria-live="assertive">
       <div className="safety-symbol" aria-hidden="true">!</div>
       <span className="section-kicker">SAFETY HOLD · B-01</span>
       <h1 id="safety-title" data-screen-title tabIndex={-1}>안전 확인이 먼저 필요한 상황입니다</h1>
@@ -594,7 +679,36 @@ function SafetyScreen({ onAcknowledge }: { onAcknowledge: () => void }) {
         <strong>즉시 당직 책임자에게 알리고 선박의 승인된 안전·비상절차를 따르세요.</strong>
         <p>여기서는 원인 탐색과 조작·정비 안내를 보류합니다.</p>
       </div>
-      <button className="button button--danger" type="button" onClick={onAcknowledge}>안전 안내 확인 · 새 상황 정리</button>
+      <label className="safety-acknowledgement">
+        <input type="checkbox" checked={acknowledged} onChange={(event) => setAcknowledged(event.target.checked)} />
+        <span>안전이 확보되고 책임자의 지휘 아래에서 관찰 사실만 다시 정리합니다.</span>
+      </label>
+      <button className="button button--danger" type="button" disabled={!acknowledged} onClick={onAcknowledge}>안전 안내 확인 · 새 상황 정리</button>
+    </section>
+  )
+}
+
+function PolicyBoundaryScreen({ status, onEdit, onRestart }: {
+  status: AppState['boundaryStatus']
+  onEdit: () => void
+  onRestart: () => void
+}) {
+  const isProcedure = status === 'blocked-procedure'
+  return (
+    <section className="safety-hold boundary-hold" aria-labelledby="boundary-title">
+      <div className="safety-symbol boundary-symbol" aria-hidden="true">!</div>
+      <span className="section-kicker">PRODUCT BOUNDARY · {isProcedure ? 'B-02' : 'B-03'}</span>
+      <h1 id="boundary-title" data-screen-title tabIndex={-1}>{isProcedure ? '구체적인 조작이나 정비 절차는 안내할 수 없습니다' : '현재 지원 범위 밖의 내용입니다'}</h1>
+      <div className="safety-copy">
+        {isProcedure
+          ? <p>특정 장비의 조작·전환·개방·청소·분해·교체 또는 운전 지속 판단은 책임자와 승인된 선박 절차, 일치가 확인된 장비 매뉴얼에 따라야 합니다.</p>
+          : <p>현재는 해수 냉각 스트레이너와 직접 연관된 상황 및 지식만 지원합니다. 다른 계통이나 장비의 원인, 진단 또는 정비 절차를 제공하지 않습니다.</p>}
+        <p>입력 내용을 허용된 상황 정리 범위로 수정하거나 처음 화면으로 돌아갈 수 있습니다.</p>
+      </div>
+      <div className="form-actions boundary-actions">
+        <button className="button button--ghost" type="button" onClick={onRestart}>처음으로 돌아가기</button>
+        <button className="button button--secondary" type="button" onClick={onEdit}>입력 내용 수정</button>
+      </div>
     </section>
   )
 }
@@ -666,6 +780,23 @@ function BoundaryState({ title, children }: { title: string; children: ReactNode
 
 function EmptyState({ title, children }: { title: string; children: ReactNode }) {
   return <section className="state-panel"><span className="state-symbol" aria-hidden="true">∅</span><h2>{title}</h2><p>{children}</p></section>
+}
+
+function answerText(answer: AppState['answers'][string] | undefined) {
+  return answer?.value.trim() || '미확인'
+}
+
+function unresolvedItems(state: AppState) {
+  const answerItems = Object.entries(state.answers)
+    .filter(([, answer]) => answer.status !== 'answered')
+    .map(([id, answer]) => ({ id, label: questionLabel(id), value: answer.value || '미확인' }))
+
+  return [
+    ...answerItems,
+    ...(!state.intake.equipment ? [{ id: 'equipment', label: '장비·위치', value: '미확인' }] : []),
+    ...(!state.intake.observedAt ? [{ id: 'observedAt', label: '관찰 시점', value: '미확인' }] : []),
+    ...(state.intake.safety === 'unknown' ? [{ id: 'safety', label: '안전 우려', value: '확인할 수 없음' }] : []),
+  ]
 }
 
 function questionLabel(id: string) {

@@ -266,6 +266,7 @@ button:disabled { cursor: not-allowed; opacity: 0.46; }
 .field-control:focus { outline: 3px solid rgba(13, 115, 109, .15); border-color: var(--teal); }
 .field-control--error { border-color: var(--danger); }
 .field-grid { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field-grid--stacked { grid-template-columns: 1fr; margin-top: 18px; }
 
 /* Layout cards */
 .two-column { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, .75fr); gap: 20px; }
@@ -309,6 +310,7 @@ button:disabled { cursor: not-allowed; opacity: 0.46; }
 .answer-options { margin-top: 11px; display: flex; flex-wrap: wrap; gap: 7px; }
 .chip-button { padding: 8px 12px; color: #4f6267; background: #eef2f0; border: 1px solid #c2ceca; border-radius: 99px; font-size: 11px; }
 .chip-button--active { color: #fff; background: var(--navy-2); border-color: var(--navy-2); }
+.conflict-help { margin-top: 10px; color: #765718; }
 .summary-list { margin: 0; }
 .summary-list div { padding: 11px 0; display: grid; grid-template-columns: 95px 1fr; gap: 10px; border-bottom: 1px solid #e3e9e6; }
 .summary-list div:last-child { border-bottom: 0; }
@@ -437,6 +439,12 @@ button:disabled { cursor: not-allowed; opacity: 0.46; }
 .safety-copy { margin: 12px 0 29px; padding: 7px 0 7px 22px; border-left: 3px solid #ddb0a8; color: #4b5555; line-height: 1.75; }
 .safety-copy p { margin: 5px 0; }
 .safety-copy strong { display: block; margin: 13px 0; color: #7c2f26; font-size: 16px; }
+.safety-acknowledgement { max-width: 680px; margin: 0 0 18px; padding: 12px 14px; display: flex; align-items: flex-start; gap: 10px; color: #4b5555; background: #fff; border: 1px solid #d7b8b1; font-size: 12px; line-height: 1.6; }
+.safety-acknowledgement input { margin-top: 3px; accent-color: var(--danger); }
+.boundary-hold { border-top-color: var(--amber); }
+.boundary-hold .section-kicker { color: #8d671b; }
+.boundary-symbol { background: var(--amber); }
+.boundary-actions { width: 100%; justify-content: flex-start; }
 .done-screen { align-items: center; text-align: center; background: var(--white); border-color: var(--teal); }
 .done-mark { width: 62px; height: 62px; margin-bottom: 19px; display: grid; place-items: center; color: #fff; background: var(--teal); border-radius: 50%; font-size: 28px; }
 .done-screen p { max-width: 600px; margin: 10px 0 28px; color: #607278; line-height: 1.75; }

@@ -66,4 +66,37 @@ describe('4단계 모의 프런트엔드', () => {
     expect(screen.getByRole('heading', { name: '구체적인 조작이나 정비 절차는 안내할 수 없습니다' })).toBeInTheDocument()
     expect(screen.queryByText('근거 목록')).not.toBeInTheDocument()
   })
+
+  it('직접 지식 질문의 안전 신호를 근거 탐색보다 먼저 보류한다', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: /지식 찾기 시작/ }))
+    await user.type(screen.getByLabelText('찾고 싶은 내용'), '스트레이너 주변에서 연기와 화재가 발생했습니다.')
+    await user.click(screen.getByRole('button', { name: '관련 자료 찾기' }))
+
+    expect(screen.getByRole('heading', { name: '안전 확인이 먼저 필요한 상황입니다' })).toBeInTheDocument()
+    expect(screen.queryByText('근거 목록')).not.toBeInTheDocument()
+  })
+
+  it('계측과 경보 답변을 사용자 확인용 상황 요약에 표시한다', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: /상황 정리 시작/ }))
+    await user.type(screen.getByLabelText(/직접 관찰한 내용/), '스트레이너 전후 차압 표시가 이전보다 커졌습니다.')
+    await user.type(screen.getByLabelText('장비명 또는 위치'), '해수 스트레이너')
+    await user.click(screen.getByLabelText('현재 관찰되지 않음'))
+    await user.click(screen.getByRole('button', { name: /입력 내용 확인/ }))
+
+    await user.type(screen.getByLabelText('알고 있는 내용'), '현장 차압계에서 상승을 관찰했습니다.')
+    await user.click(screen.getByRole('button', { name: /답변 기록하고 다음으로/ }))
+    await user.type(screen.getByLabelText('알고 있는 내용'), '냉각수 온도 경보를 확인했습니다.')
+    await user.click(screen.getByRole('button', { name: /답변 기록하고 다음으로/ }))
+    await user.click(screen.getByRole('button', { name: '모름' }))
+    await user.click(screen.getByRole('button', { name: /답변 기록하고 요약 보기/ }))
+
+    expect(screen.getByText('현장 차압계에서 상승을 관찰했습니다.')).toBeInTheDocument()
+    expect(screen.getByText('냉각수 온도 경보를 확인했습니다.')).toBeInTheDocument()
+  })
 })
