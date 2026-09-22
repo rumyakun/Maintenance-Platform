@@ -12,6 +12,23 @@ from .policy import (
     SafetyConcern,
     evaluate_policy,
 )
+from .knowledge import (
+    EvidenceAccessEvaluation,
+    EvidenceAccessRequest,
+    EvidenceMatchPlan,
+    KnowledgeSearchEvaluation,
+    KnowledgeSearchRequest,
+    evaluate_evidence_access,
+    search_knowledge,
+)
+from .report import (
+    ReportDraftPlan,
+    ReportDraftRequest,
+    ReportSectionKind,
+    ReportSectionPlan,
+    SelectedEvidenceContext,
+    plan_report_draft,
+)
 from .session import (
     REQUIRED_SITUATION_FIELDS,
     DerivedObjectKind,
@@ -52,6 +69,19 @@ __all__ = [
     "ProhibitedIssue",
     "SafetyConcern",
     "evaluate_policy",
+    "EvidenceAccessEvaluation",
+    "EvidenceAccessRequest",
+    "EvidenceMatchPlan",
+    "KnowledgeSearchEvaluation",
+    "KnowledgeSearchRequest",
+    "evaluate_evidence_access",
+    "search_knowledge",
+    "ReportDraftPlan",
+    "ReportDraftRequest",
+    "ReportSectionKind",
+    "ReportSectionPlan",
+    "SelectedEvidenceContext",
+    "plan_report_draft",
     "REQUIRED_SITUATION_FIELDS",
     "DerivedObjectKind",
     "DerivedReference",
