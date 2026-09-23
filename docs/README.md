@@ -42,6 +42,7 @@
 
 ## 5단계 구현
 
-- [백엔드 구현 기록](./phase-05-backend/README.md): 5-1 실행 환경, 계약 모델, 검증 결과와 이후 하위 단계 경계
+- [백엔드 구현 기록](./phase-05-backend/README.md): 5-1∼5-6 구현 범위, 하위 단계별 검증 결과와 다음 승인 경계
+- [5-6 계약 종합 검증 기록](./phase-05-backend/FINAL_VERIFICATION.md): 14개 계약 사례, OpenAPI·오류·데이터 노출 점검과 알려진 한계
 
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.

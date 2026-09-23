@@ -459,6 +459,33 @@ class SessionService:
                 policy_decision=decision,
             ), True
 
+        current_state = StateCode(session.context.state_code)
+        hold_operations = {
+            OperationCode.ACKNOWLEDGE_POLICY_NOTICE,
+            OperationCode.RESTART_AFTER_HOLD,
+            OperationCode.SYNC_SESSION_STATE,
+        }
+        if current_state in {StateCode.B_01, StateCode.B_02, StateCode.B_03} and (
+            request.operation not in hold_operations
+        ):
+            # A new screen-side allow result never releases a server hold or
+            # auto-runs the originally requested business operation.
+            plan = OperationPlan(
+                outcome=Outcome.BLOCKED,
+                state_code=current_state,
+                screen=ScreenCode(session.context.current_screen),
+                allowed_actions=allowed_actions_for(current_state),
+                input_disposition=InputDisposition.NOT_COMMITTED,
+            )
+            return self._commit_plan(
+                session,
+                request=request,
+                fingerprint=fingerprint,
+                plan=plan,
+                now=now,
+                policy_decision=session.policy_decision,
+            ), True
+
         precondition = check_request_preconditions(
             current_state=StateCode(session.context.state_code),
             expected_state=request.expected_state_code,

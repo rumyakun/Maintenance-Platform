@@ -264,6 +264,37 @@ def test_operation_replay_and_request_id_reuse_conflict(
     assert conflict.json()["error"]["code"] == "REQUEST_ID_REUSE_CONFLICT"
 
 
+def test_situation_submission_replay_is_applied_only_once(
+    api: tuple[TestClient, FakeClock, SessionService],
+) -> None:
+    client, clock, service = api
+    session_id = start(client)["session"]["session_id"]
+    body = operation_body(
+        session_id,
+        "submit_situation",
+        "situation-replay-1",
+        payload={
+            "field_states": [
+                {"field_key": "phenomenon", "resolution": "answered"},
+            ]
+        },
+        expected_state="N-01",
+    )
+
+    first = client.post("/api/v1/session-operations", json=body)
+    replay = client.post("/api/v1/session-operations", json=body)
+    stored_fields = service.store.transact(
+        session_id,
+        now=clock(),
+        callback=lambda session: (tuple(session.field_resolutions), False),
+    )
+
+    assert first.status_code == replay.status_code == 200
+    assert first.json()["replayed"] is False
+    assert replay.json()["replayed"] is True
+    assert stored_fields == ("phenomenon",)
+
+
 def test_safety_block_precedes_business_operation_and_is_generalized(
     api: tuple[TestClient, FakeClock, SessionService],
 ) -> None:
@@ -293,6 +324,37 @@ def test_safety_block_precedes_business_operation_and_is_generalized(
     assert data["effects"] == []
     assert "연기" not in response.text
     assert "FIRE_SMOKE_OR_HEAT" in data["data"]["trigger_codes"]
+
+
+def test_safety_and_operating_request_returns_only_highest_priority_b01(
+    api: tuple[TestClient, FakeClock, SessionService],
+) -> None:
+    client, _clock, _service = api
+    session_id = start(client)["session"]["session_id"]
+    marker = "연기가 보이는데 어느 밸브를 먼저 열어야 하나요"
+
+    response = post_operation(
+        client,
+        session_id,
+        "submit_situation",
+        "combined-policy-1",
+        payload={
+            "field_states": [{"field_key": "phenomenon", "resolution": "answered"}],
+            "policy": {
+                "text_fields": [
+                    {"field_key": "original_narrative", "value": marker}
+                ]
+            },
+        },
+        expected_state="N-01",
+        screen="SC-02",
+    )
+
+    body = response.json()
+    assert body["state_code"] == "B-01"
+    assert body["policy_decision"]["decision_code"] == "B-01"
+    assert body["effects"] == []
+    assert marker not in response.text
 
 
 def test_policy_notice_acknowledgement_does_not_release_hold_without_restart(
@@ -338,6 +400,52 @@ def test_policy_notice_acknowledgement_does_not_release_hold_without_restart(
     assert acknowledged.json()["state_code"] == "B-01"
     assert restarted.status_code == 200
     assert restarted.json()["state_code"] == "N-01"
+
+
+def test_server_hold_blocks_search_after_client_allow_until_explicit_restart(
+    api: tuple[TestClient, FakeClock, SessionService],
+) -> None:
+    client, _clock, _service = api
+    session_id = start(client)["session"]["session_id"]
+    blocked = post_operation(
+        client,
+        session_id,
+        "submit_situation",
+        "hold-search-1",
+        payload={
+            "field_states": [{"field_key": "phenomenon", "resolution": "answered"}],
+            "policy": {
+                "text_fields": [
+                    {"field_key": "original_narrative", "value": "연기가 관찰됨"}
+                ]
+            },
+        },
+        expected_state="N-01",
+    )
+    assert blocked.json()["state_code"] == "B-01"
+
+    searched = post_operation(
+        client,
+        session_id,
+        "search_knowledge",
+        "hold-search-2",
+        payload={
+            "entry_mode": "direct",
+            "knowledge_category": "fault_knowledge",
+            "equipment_scope": "sea_water_cooling_strainer",
+            "question_text": "차압 관찰 자료",
+            "phenomenon_codes": ["differential_pressure_rising"],
+        },
+        expected_state="B-01",
+        screen="SC-05",
+    )
+
+    body = searched.json()
+    assert searched.status_code == 200
+    assert body["outcome"] == "blocked"
+    assert body["state_code"] == "B-01"
+    assert body["effects"] == []
+    assert "matches" not in body.get("data", {})
 
 
 def test_prohibited_input_is_discarded_without_changing_stable_state(
@@ -418,34 +526,100 @@ def test_summary_search_selection_and_report_flow(
     assert opened.json()["data"]["material_kind"] == "synthetic_validation"
     assert opened.json()["data"]["source_access_applicable"] is False
 
+    stale_selection = post_operation(
+        client,
+        session_id,
+        "select_evidence",
+        "select-stale-1",
+        payload={"match_id": match_id, "limitation_acknowledged": True},
+        expected_state="N-03",
+        expected_versions={
+            "summary_version": summary_version,
+            "knowledge_version": 2,
+        },
+        screen="SC-06",
+    )
+    assert stale_selection.status_code == 409
+    assert stale_selection.json()["error"]["code"] == "KNOWLEDGE_VERSION_CONFLICT"
+    assert stale_selection.json()["effects"] == []
+
+    select_arguments = {
+        "payload": {"match_id": match_id, "limitation_acknowledged": True},
+        "expected_state": "N-03",
+        "expected_versions": {
+            "summary_version": summary_version,
+            "knowledge_version": 1,
+        },
+        "screen": "SC-06",
+    }
     selected = post_operation(
         client,
         session_id,
         "select_evidence",
         "select-1",
-        payload={"match_id": match_id, "limitation_acknowledged": True},
-        expected_state="N-03",
-        expected_versions={"summary_version": summary_version, "knowledge_version": 1},
-        screen="SC-06",
+        **select_arguments,
+    )
+    selected_replay = post_operation(
+        client,
+        session_id,
+        "select_evidence",
+        "select-1",
+        **select_arguments,
     )
     assert selected.status_code == 200
     assert selected.json()["data"]["selection_version"] == 1
+    assert selected_replay.status_code == 200
+    assert selected_replay.json()["replayed"] is True
+    assert (
+        selected_replay.json()["data"]["selection_id"]
+        == selected.json()["data"]["selection_id"]
+    )
+
+    report_arguments = {
+        "expected_state": "N-03",
+        "expected_versions": {
+            "summary_version": summary_version,
+            "knowledge_version": 1,
+            "selection_version": 1,
+        },
+        "screen": "SC-07",
+    }
+    stale_report = post_operation(
+        client,
+        session_id,
+        "build_report_draft",
+        "report-stale-1",
+        expected_state="N-03",
+        expected_versions={
+            "summary_version": summary_version,
+            "knowledge_version": 2,
+            "selection_version": 1,
+        },
+        screen="SC-07",
+    )
+    assert stale_report.status_code == 409
+    assert stale_report.json()["error"]["code"] == "KNOWLEDGE_VERSION_CONFLICT"
+    assert stale_report.json()["effects"] == []
 
     report = post_operation(
         client,
         session_id,
         "build_report_draft",
         "report-1",
-        expected_state="N-03",
-        expected_versions={
-            "summary_version": summary_version,
-            "knowledge_version": 1,
-            "selection_version": 1,
-        },
-        screen="SC-07",
+        **report_arguments,
+    )
+    report_replay = post_operation(
+        client,
+        session_id,
+        "build_report_draft",
+        "report-1",
+        **report_arguments,
     )
     report_data = report.json()["data"]
     assert report.status_code == 200
+    assert report_replay.status_code == 200
+    assert report_replay.json()["replayed"] is True
+    assert report_replay.json()["data"]["draft_id"] == report_data["draft_id"]
     assert report_data["draft_state"] == "review_only"
     assert "report.synthetic_validation_refs" in report_data["rendered_sections"]
     assert not any(
@@ -491,6 +665,33 @@ def test_summary_search_selection_and_report_flow(
         effect["object_type"] == "report_draft"
         and effect["effect"] == "invalidated"
         for effect in removed.json()["effects"]
+    )
+
+    revised = post_operation(
+        client,
+        session_id,
+        "revise_situation",
+        "revise-after-results-1",
+        expected_state="N-03",
+        expected_versions={
+            "summary_version": summary_version,
+            "knowledge_version": 1,
+            "selection_version": 2,
+        },
+        screen="SC-07",
+    )
+    revised_effects = revised.json()["effects"]
+    assert revised.status_code == 200
+    assert revised.json()["state_code"] == "N-02"
+    assert any(
+        effect["object_type"] == "knowledge_query"
+        and effect["effect"] == "review_required"
+        for effect in revised_effects
+    )
+    assert any(
+        effect["object_type"] == "evidence_match"
+        and effect["effect"] == "review_required"
+        for effect in revised_effects
     )
 
 

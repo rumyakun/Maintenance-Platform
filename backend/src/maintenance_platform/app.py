@@ -12,6 +12,7 @@ from maintenance_platform.contracts.enums import (
     InputDisposition,
     Outcome,
     RetryMode,
+    StateCode,
 )
 from maintenance_platform.contracts.transport import (
     ErrorDetail,
@@ -31,10 +32,12 @@ def _error_envelope(
     category: ErrorCategory,
     retry_mode: RetryMode,
     field_issues: list[FieldIssue] | None = None,
+    state_code: StateCode | None = None,
 ) -> ResponseEnvelope:
     return ResponseEnvelope(
         contract_version=CONTRACT_VERSION,
         outcome=Outcome.FAILED,
+        state_code=state_code,
         allowed_actions=[],
         effects=[],
         input_disposition=InputDisposition.NOT_RECEIVED,
@@ -150,6 +153,7 @@ def create_app(service: SessionService | None = None) -> FastAPI:
                 code=ErrorCode.TEMPORARY_PROCESSING_FAILURE,
                 category=ErrorCategory.TEMPORARY,
                 retry_mode=RetryMode.SAME_REQUEST,
+                state_code=StateCode.E_05,
             ),
             500,
         )
