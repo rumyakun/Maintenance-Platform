@@ -1,0 +1,192 @@
+"""FastAPI transport boundary for the phase-5 backend."""
+
+from __future__ import annotations
+
+from fastapi import FastAPI, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+from maintenance_platform.contracts.enums import (
+    ErrorCategory,
+    ErrorCode,
+    InputDisposition,
+    Outcome,
+    RetryMode,
+)
+from maintenance_platform.contracts.transport import (
+    ErrorDetail,
+    FieldIssue,
+    RequestEnvelope,
+    ResponseEnvelope,
+)
+from maintenance_platform.services import CONTRACT_VERSION, SessionService
+
+
+MAX_REQUEST_BYTES = 256 * 1024
+
+
+def _error_envelope(
+    *,
+    code: ErrorCode,
+    category: ErrorCategory,
+    retry_mode: RetryMode,
+    field_issues: list[FieldIssue] | None = None,
+) -> ResponseEnvelope:
+    return ResponseEnvelope(
+        contract_version=CONTRACT_VERSION,
+        outcome=Outcome.FAILED,
+        allowed_actions=[],
+        effects=[],
+        input_disposition=InputDisposition.NOT_RECEIVED,
+        error=ErrorDetail(
+            code=code,
+            category=category,
+            message_key=f"error.{code.value.lower()}",
+            retryable=retry_mode == RetryMode.SAME_REQUEST,
+            retry_mode=retry_mode,
+            field_issues=field_issues,
+            recovery_actions=[],
+        ),
+        replayed=False,
+    )
+
+
+def _json_response(envelope: ResponseEnvelope, status_code: int) -> JSONResponse:
+    return JSONResponse(
+        status_code=status_code,
+        content=envelope.model_dump(mode="json", exclude_none=True),
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+def create_app(service: SessionService | None = None) -> FastAPI:
+    application = FastAPI(
+        title="Maintenance Platform API",
+        version="0.1.0",
+        docs_url=None,
+        redoc_url=None,
+    )
+    session_service = service or SessionService()
+    application.state.session_service = session_service
+
+    @application.middleware("http")
+    async def protect_transport(request: Request, call_next):  # type: ignore[no-untyped-def]
+        if request.url.path.startswith("/api/"):
+            content_type = request.headers.get("content-type", "")
+            if request.method == "POST" and not content_type.lower().startswith(
+                "application/json"
+            ):
+                return _json_response(
+                    _error_envelope(
+                        code=ErrorCode.UNSUPPORTED_MEDIA_TYPE,
+                        category=ErrorCategory.CONTRACT,
+                        retry_mode=RetryMode.NEW_REQUEST,
+                    ),
+                    415,
+                )
+            content_length = request.headers.get("content-length")
+            if content_length is not None:
+                try:
+                    too_large = int(content_length) > MAX_REQUEST_BYTES
+                except ValueError:
+                    too_large = True
+                if too_large:
+                    return _json_response(
+                        _error_envelope(
+                            code=ErrorCode.PAYLOAD_TOO_LARGE,
+                            category=ErrorCategory.CONTRACT,
+                            retry_mode=RetryMode.NEW_REQUEST,
+                        ),
+                        413,
+                    )
+            body = await request.body()
+            if len(body) > MAX_REQUEST_BYTES:
+                return _json_response(
+                    _error_envelope(
+                        code=ErrorCode.PAYLOAD_TOO_LARGE,
+                        category=ErrorCategory.CONTRACT,
+                        retry_mode=RetryMode.NEW_REQUEST,
+                    ),
+                    413,
+                )
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+    @application.exception_handler(RequestValidationError)
+    async def request_validation_handler(
+        _request: Request, exc: RequestValidationError
+    ) -> JSONResponse:
+        issues = []
+        # FastAPI's wrapper does not expose Pydantic's ``include_input``
+        # option.  Read only location/type and never serialize the error dict.
+        for error in exc.errors():
+            location_parts = tuple(str(part) for part in error["loc"])
+            if location_parts and location_parts[0] == "body":
+                location_parts = location_parts[1:]
+            field_key = ".".join(location_parts) or "request"
+            issues.append(
+                FieldIssue(
+                    field_key=field_key,
+                    issue_code="REQUEST_MALFORMED",
+                )
+            )
+        return _json_response(
+            _error_envelope(
+                code=ErrorCode.REQUEST_MALFORMED,
+                category=ErrorCategory.CONTRACT,
+                retry_mode=RetryMode.NEW_REQUEST,
+                field_issues=issues,
+            ),
+            422,
+        )
+
+    @application.exception_handler(Exception)
+    async def internal_error_handler(
+        _request: Request, _exc: Exception
+    ) -> JSONResponse:
+        return _json_response(
+            _error_envelope(
+                code=ErrorCode.TEMPORARY_PROCESSING_FAILURE,
+                category=ErrorCategory.TEMPORARY,
+                retry_mode=RetryMode.SAME_REQUEST,
+            ),
+            500,
+        )
+
+    @application.post(
+        "/api/v1/sessions/start",
+        response_model=ResponseEnvelope,
+        response_model_exclude_none=True,
+    )
+    def start_session(request: RequestEnvelope, response: Response) -> ResponseEnvelope:
+        result = session_service.start(request)
+        response.status_code = result.status_code
+        return result.response
+
+    @application.post(
+        "/api/v1/session-operations",
+        response_model=ResponseEnvelope,
+        response_model_exclude_none=True,
+    )
+    def session_operation(
+        request: RequestEnvelope, response: Response
+    ) -> ResponseEnvelope:
+        result = session_service.operate(request)
+        response.status_code = result.status_code
+        return result.response
+
+    @application.post(
+        "/api/v1/sessions/end",
+        response_model=ResponseEnvelope,
+        response_model_exclude_none=True,
+    )
+    def end_session(request: RequestEnvelope, response: Response) -> ResponseEnvelope:
+        result = session_service.end(request)
+        response.status_code = result.status_code
+        return result.response
+
+    return application
+
+
+app = create_app()

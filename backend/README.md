@@ -1,6 +1,6 @@
 # Backend
 
-5-1의 데이터·전송 계약, 5-2의 결정론적 R-01 안전·제품 경계 규칙과 5-3의 R-02 상황·세션 규칙을 구현한 Python 백엔드 기반입니다. 실제 HTTP 엔드포인트와 저장소는 아직 없습니다.
+5-1의 데이터·전송 계약, 5-2∼5-4의 결정론적 규칙과 5-5의 FastAPI·단일 프로세스 메모리 세션을 구현한 Python 백엔드입니다. 실제 자료·데이터베이스·외부 서비스와는 연결하지 않습니다.
 
 ## 실행 환경
 
@@ -23,6 +23,22 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest
 ```
 
+개발용 API는 저장소 루트가 아니라 `backend/`에서 다음과 같이 실행합니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn maintenance_platform.app:app --app-dir src --host 127.0.0.1 --port 8000
+```
+
+단일 프로세스 메모리 세션이므로 worker를 여러 개 사용하지 않습니다. 프로세스를 종료하면 모든 세션이 사라지며 복구하지 않습니다.
+
+## HTTP 경계
+
+- `POST /api/v1/sessions/start`: 새 세션 시작
+- `POST /api/v1/session-operations`: 상황·요약·지식·근거·보고 연산
+- `POST /api/v1/sessions/end`: 세션의 모든 임시 객체 폐기
+
+세션 ID와 사용자 내용은 URL·쿼리·쿠키에 넣지 않고 JSON 본문에서만 받습니다. 모든 API 응답에는 `Cache-Control: no-store`가 적용됩니다.
+
 ## 구조
 
 ```text
@@ -33,15 +49,22 @@ src/maintenance_platform/contracts/
 └─ transport.py  # 공통 요청·응답·오류 봉투
 src/maintenance_platform/rules/
 ├─ policy.py     # 순수 R-01 안전·범위·금지정보 판정
-└─ session.py    # 순수 R-02 완성도·상태·버전·멱등성 계획
-tests/           # 환경, 계약 불변조건 및 규칙 테스트
+├─ session.py    # 순수 R-02 완성도·상태·버전·멱등성 계획
+├─ knowledge.py  # 순수 K-01 조회·접근 판정
+└─ report.py     # 순수 R-03 보고 참조 배열 계획
+src/maintenance_platform/knowledge/  # 읽기 전용 완전 가상 fixture
+src/maintenance_platform/store/      # 단일 프로세스 메모리 SessionStore
+src/maintenance_platform/services/   # A-01 연산 조정과 엄격한 payload
+src/maintenance_platform/app.py      # FastAPI·오류 정제·no-store 경계
+tests/                               # 계약, 규칙, 저장소 및 HTTP 테스트
 ```
 
-계약 계층과 규칙 계층은 FastAPI를 import하지 않습니다. 규칙 판정은 시간·난수·저장소에 의존하지 않으며 입력 원문을 결과에 포함하지 않습니다. R-02는 상태 변경을 직접 적용하지 않고 불변 계획만 반환합니다. HTTP 상태, 시간·식별자 생성과 계획의 원자적 반영은 5-5 API·메모리 저장소 경계의 책임입니다.
+계약 계층과 규칙 계층은 FastAPI를 import하지 않습니다. 규칙 판정은 시간·난수·저장소에 의존하지 않으며 입력 원문을 결과에 포함하지 않습니다. A-01은 복사한 세션에서 계획을 실행하고 성공할 때만 전체 세션을 교체하므로 충돌·검증 실패·예외에서 부분 변경을 반영하지 않습니다.
 
 ## 현재 제외 범위
 
-- K-01 지식 fixture·조회 및 R-03 보고 구성
-- FastAPI 애플리케이션과 실제 엔드포인트
-- 메모리 세션 저장소
-- 프런트엔드 연결, 데이터베이스, 외부 서비스, 인증 및 배포
+- 프런트엔드 연결과 브라우저 종단 통합
+- 실제 지식자료·원문 접근과 데이터베이스
+- 다중 worker·공유 세션·프로세스 재시작 복구
+- 파일 업로드·보고서 다운로드·외부 전송
+- 외부 LLM·업무 서비스, 인증 및 배포
