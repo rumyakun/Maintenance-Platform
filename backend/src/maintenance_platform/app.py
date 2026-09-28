@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
+from contextlib import asynccontextmanager, suppress
+
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -21,6 +24,7 @@ from maintenance_platform.contracts.transport import (
     ResponseEnvelope,
 )
 from maintenance_platform.services import CONTRACT_VERSION, SessionService
+from maintenance_platform.contracts.errors import sanitized_issues
 
 
 MAX_REQUEST_BYTES = 256 * 1024
@@ -62,14 +66,34 @@ def _json_response(envelope: ResponseEnvelope, status_code: int) -> JSONResponse
     )
 
 
-def create_app(service: SessionService | None = None) -> FastAPI:
+def create_app(service: SessionService | None = None, *, cleanup_interval: float = 30.0) -> FastAPI:
+    if cleanup_interval <= 0:
+        raise ValueError("cleanup_interval must be positive")
+    session_service = service or SessionService()
+
+    @asynccontextmanager
+    async def lifespan(_application: FastAPI):
+        async def expire_sessions() -> None:
+            while True:
+                session_service.store.sweep_expired(now=session_service.clock())
+                await asyncio.sleep(cleanup_interval)
+
+        cleanup = asyncio.create_task(expire_sessions())
+        try:
+            yield
+        finally:
+            cleanup.cancel()
+            with suppress(asyncio.CancelledError):
+                await cleanup
+            session_service.store.clear()
+
     application = FastAPI(
         title="Maintenance Platform API",
         version="0.1.0",
         docs_url=None,
         redoc_url=None,
+        lifespan=lifespan,
     )
-    session_service = service or SessionService()
     application.state.session_service = session_service
 
     @application.middleware("http")
@@ -120,20 +144,7 @@ def create_app(service: SessionService | None = None) -> FastAPI:
     async def request_validation_handler(
         _request: Request, exc: RequestValidationError
     ) -> JSONResponse:
-        issues = []
-        # FastAPI's wrapper does not expose Pydantic's ``include_input``
-        # option.  Read only location/type and never serialize the error dict.
-        for error in exc.errors():
-            location_parts = tuple(str(part) for part in error["loc"])
-            if location_parts and location_parts[0] == "body":
-                location_parts = location_parts[1:]
-            field_key = ".".join(location_parts) or "request"
-            issues.append(
-                FieldIssue(
-                    field_key=field_key,
-                    issue_code="REQUEST_MALFORMED",
-                )
-            )
+        issues = sanitized_issues(exc.errors(), RequestEnvelope, prefix="", code="REQUEST_MALFORMED")
         return _json_response(
             _error_envelope(
                 code=ErrorCode.REQUEST_MALFORMED,

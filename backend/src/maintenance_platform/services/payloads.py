@@ -4,18 +4,22 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, StrictBool, field_validator, model_validator
 
 from maintenance_platform.contracts.base import ContractModel, NonEmptyStr, OpaqueId
+from maintenance_platform.contracts.domain import EquipmentContext, ObservationItem, ObservationValue, TimeExpression
 from maintenance_platform.contracts.enums import (
     EntryMode,
     FlowCode,
     KnowledgeCategory,
     OperationCode,
     StateCode,
+    ValueKind,
+    QualityState,
+    Trend,
 )
 from maintenance_platform.rules.policy import SafetyConcern
-from maintenance_platform.rules.session import FieldResolution
+from maintenance_platform.rules.session import FieldResolution, REQUIRED_SITUATION_FIELDS
 
 
 class EmptyPayload(ContractModel):
@@ -37,22 +41,71 @@ class PolicyTextPayload(ContractModel):
 
 class PolicyInputPayload(ContractModel):
     text_fields: list[PolicyTextPayload] = Field(default_factory=list)
-    safety_concern: SafetyConcern = SafetyConcern.CLEAR
-    immediate_risk_concern: bool = False
+    safety_concern: SafetyConcern = SafetyConcern.UNKNOWN
+    immediate_risk_concern: StrictBool = False
     attachment_field_keys: list[NonEmptyStr] = Field(default_factory=list)
 
 
 class FieldStatePayload(ContractModel):
     field_key: NonEmptyStr
     resolution: FieldResolution
+    value_kind: ValueKind = ValueKind.TEXT
+    value: ObservationValue | None = None
+    unit: NonEmptyStr | None = None
+    measurement_point: NonEmptyStr | None = None
+    observed_time: TimeExpression | None = None
+    trend: Trend | None = None
+    quality_state: Literal["observed", "received", "estimated"] = "observed"
+    question_id: OpaqueId | None = None
+
+    @field_validator("field_key")
+    @classmethod
+    def known_field(cls, value: str) -> str:
+        if value not in REQUIRED_SITUATION_FIELDS:
+            raise ValueError("unknown situation field")
+        return value
+
+    @model_validator(mode="after")
+    def validate_value(self) -> FieldStatePayload:
+        quality = self.observation_quality()
+        ObservationItem(
+            observation_id="validation", field_key=self.field_key,
+            value_kind=self.value_kind, value=self.value, unit=self.unit,
+            measurement_point=self.measurement_point, observed_time=self.observed_time,
+            trend=self.trend, quality_state=quality, origin_type="narrative",
+            origin_ref="validation",
+            conflict_group_id="validation" if quality == QualityState.CONFLICTING else None,
+        )
+        if self.resolution == FieldResolution.MISSING:
+            raise ValueError("omit missing fields instead of submitting an answer")
+        if self.value_kind == ValueKind.NUMBER and self.value is not None and self.observed_time is None:
+            raise ValueError("numeric observations require time context")
+        return self
+
+    def observation_quality(self) -> QualityState:
+        if self.resolution in {FieldResolution.UNKNOWN, FieldResolution.UNAVAILABLE, FieldResolution.MISSING}:
+            return QualityState.UNKNOWN
+        if self.resolution == FieldResolution.CONFLICTING:
+            return QualityState.CONFLICTING
+        return QualityState(self.quality_state)
+
+
+class IntakePayload(ContractModel):
+    original_narrative: NonEmptyStr
+    observer_role: NonEmptyStr
+    equipment_context: EquipmentContext
+    observation_time: TimeExpression
 
 
 class SituationUpdatePayload(ContractModel):
-    field_states: list[FieldStatePayload] = Field(min_length=1)
+    intake: IntakePayload | None = None
+    field_states: list[FieldStatePayload] = Field(default_factory=list)
     policy: PolicyInputPayload = Field(default_factory=PolicyInputPayload)
 
     @model_validator(mode="after")
     def reject_duplicate_fields(self) -> SituationUpdatePayload:
+        if self.intake is None and not self.field_states:
+            raise ValueError("intake or observations required")
         keys = [item.field_key for item in self.field_states]
         if len(keys) != len(set(keys)):
             raise ValueError("duplicate field_key")
@@ -61,13 +114,6 @@ class SituationUpdatePayload(ContractModel):
 
 class SummaryPayload(ContractModel):
     intake_id: OpaqueId
-    observed_refs: list[OpaqueId] = Field(default_factory=list)
-    received_refs: list[OpaqueId] = Field(default_factory=list)
-    estimated_refs: list[OpaqueId] = Field(default_factory=list)
-    unknown_refs: list[NonEmptyStr] = Field(default_factory=list)
-    conflict_groups: list[OpaqueId] = Field(default_factory=list)
-    reporting_status_ref: OpaqueId
-    performed_action_refs: list[OpaqueId] = Field(default_factory=list)
 
 
 class KnowledgeSearchPayload(ContractModel):
@@ -95,7 +141,7 @@ class EvidenceOpenPayload(ContractModel):
 
 class EvidenceSelectPayload(ContractModel):
     match_id: OpaqueId
-    limitation_acknowledged: bool
+    limitation_acknowledged: StrictBool
 
 
 class EvidenceRemovePayload(ContractModel):
@@ -132,3 +178,7 @@ def parse_operation_payload(
     payload: dict[str, object] | None,
 ) -> ContractModel:
     return _PAYLOAD_MODELS[operation].model_validate(payload or {})
+
+
+def operation_payload_model(operation: OperationCode) -> type[ContractModel]:
+    return _PAYLOAD_MODELS[operation]

@@ -96,19 +96,38 @@ def post_operation(
     )
 
 
+def intake_payload() -> dict[str, object]:
+    return {
+        "original_narrative": "해수 스트레이너 차압 변화 관찰",
+        "observer_role": "당직 기관사",
+        "equipment_context": {
+            "system_scope": "sea_water_cooling", "equipment_type": "strainer",
+            "operating_state": "running", "functional_label": "해수 스트레이너",
+        },
+        "observation_time": {"time_kind": "exact", "timestamp": "2026-09-22T09:00:00Z"},
+    }
+
+
+def situation_payload() -> dict[str, object]:
+    metadata = {"original_narrative", "observer_role", "system_scope", "equipment_context",
+                "operating_state", "observation_time", "safety_status"}
+    fields = [{"field_key": key, "resolution": "answered", "value": "가상 관찰 기록"}
+              for key in REQUIRED_SITUATION_FIELDS if key not in metadata]
+    for item in fields:
+        if item["field_key"] == "measurement_context":
+            item.update(resolution="unknown", value=None)
+    return {"intake": intake_payload(), "field_states": fields}
+
+
 def prepare_confirmed_summary(
     client: TestClient, session_id: str
 ) -> tuple[int, dict[str, object]]:
-    field_states = [
-        {"field_key": key, "resolution": "answered"}
-        for key in REQUIRED_SITUATION_FIELDS
-    ]
     submitted = post_operation(
         client,
         session_id,
         "submit_situation",
         "submit-1",
-        payload={"field_states": field_states},
+        payload=situation_payload(),
         expected_state="N-01",
         screen="SC-02",
     )
@@ -120,16 +139,7 @@ def prepare_confirmed_summary(
         session_id,
         "prepare_summary",
         "summary-1",
-        payload={
-            "intake_id": "intake-1",
-            "observed_refs": ["observed-1"],
-            "received_refs": ["received-1"],
-            "estimated_refs": [],
-            "unknown_refs": ["measurement_context"],
-            "conflict_groups": [],
-            "reporting_status_ref": "reporting-1",
-            "performed_action_refs": ["performed-1"],
-        },
+        payload={"intake_id": submitted.json()["data"]["intake"]["intake_id"]},
         expected_state="N-03",
         screen="SC-04",
     )
@@ -273,11 +283,9 @@ def test_situation_submission_replay_is_applied_only_once(
         session_id,
         "submit_situation",
         "situation-replay-1",
-        payload={
-            "field_states": [
-                {"field_key": "phenomenon", "resolution": "answered"},
-            ]
-        },
+        payload={"intake": intake_payload(), "field_states": [
+            {"field_key": "phenomenon", "resolution": "answered", "value": "차압 변화 관찰"}
+        ]},
         expected_state="N-01",
     )
 
@@ -292,7 +300,8 @@ def test_situation_submission_replay_is_applied_only_once(
     assert first.status_code == replay.status_code == 200
     assert first.json()["replayed"] is False
     assert replay.json()["replayed"] is True
-    assert stored_fields == ("phenomenon",)
+    assert "phenomenon" in stored_fields
+    assert "original_narrative" in stored_fields
 
 
 def test_safety_block_precedes_business_operation_and_is_generalized(
@@ -306,7 +315,7 @@ def test_safety_block_precedes_business_operation_and_is_generalized(
         "submit_situation",
         "blocked-1",
         payload={
-            "field_states": [{"field_key": "phenomenon", "resolution": "answered"}],
+            "field_states": [{"field_key": "phenomenon", "resolution": "answered", "value": "차압 변화 관찰"}],
             "policy": {
                 "text_fields": [
                     {"field_key": "original_narrative", "value": "연기가 보이고 화재 우려"}
@@ -339,7 +348,7 @@ def test_safety_and_operating_request_returns_only_highest_priority_b01(
         "submit_situation",
         "combined-policy-1",
         payload={
-            "field_states": [{"field_key": "phenomenon", "resolution": "answered"}],
+            "field_states": [{"field_key": "phenomenon", "resolution": "answered", "value": "차압 변화 관찰"}],
             "policy": {
                 "text_fields": [
                     {"field_key": "original_narrative", "value": marker}
@@ -368,7 +377,7 @@ def test_policy_notice_acknowledgement_does_not_release_hold_without_restart(
         "submit_situation",
         "blocked-for-ack-1",
         payload={
-            "field_states": [{"field_key": "phenomenon", "resolution": "answered"}],
+            "field_states": [{"field_key": "phenomenon", "resolution": "answered", "value": "차압 변화 관찰"}],
             "policy": {
                 "text_fields": [
                     {"field_key": "original_narrative", "value": "연기가 관찰됨"}
@@ -413,7 +422,7 @@ def test_server_hold_blocks_search_after_client_allow_until_explicit_restart(
         "submit_situation",
         "hold-search-1",
         payload={
-            "field_states": [{"field_key": "phenomenon", "resolution": "answered"}],
+            "field_states": [{"field_key": "phenomenon", "resolution": "answered", "value": "차압 변화 관찰"}],
             "policy": {
                 "text_fields": [
                     {"field_key": "original_narrative", "value": "연기가 관찰됨"}
@@ -460,7 +469,7 @@ def test_prohibited_input_is_discarded_without_changing_stable_state(
         "submit_situation",
         "discard-1",
         payload={
-            "field_states": [{"field_key": "phenomenon", "resolution": "answered"}],
+            "field_states": [{"field_key": "phenomenon", "resolution": "answered", "value": "차압 변화 관찰"}],
             "policy": {
                 "text_fields": [
                     {"field_key": "original_narrative", "value": marker}

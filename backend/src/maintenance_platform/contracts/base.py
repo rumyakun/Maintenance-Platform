@@ -26,6 +26,7 @@ class ContractModel(BaseModel):
         extra="forbid",
         validate_assignment=True,
         use_enum_values=True,
+        allow_inf_nan=False,
     )
 
     @field_validator("*", mode="after")

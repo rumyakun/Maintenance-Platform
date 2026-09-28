@@ -45,4 +45,10 @@
 - [백엔드 구현 기록](./phase-05-backend/README.md): 5-1∼5-6 구현 범위, 하위 단계별 검증 결과와 다음 승인 경계
 - [5-6 계약 종합 검증 기록](./phase-05-backend/FINAL_VERIFICATION.md): 14개 계약 사례, OpenAPI·오류·데이터 노출 점검과 알려진 한계
 
+## 6단계 지식 모델과 자료 연결
+
+- [6단계 문서 안내](./phase-06-knowledge/README.md): 6-1∼6-5 진행안, 공통 범위와 승인 지점
+- [6-1 대표 질문·자료 범위·검토 책임](./phase-06-knowledge/KNOWLEDGE_QUESTIONS_SOURCE_SCOPE_AND_REVIEW.md): 역량질문, 자료 포함·제외 조건, 초기 표본 규모와 사용자 노출 검토 게이트
+- [자료 출처 후보 등록부](./SOURCE_REGISTER.md): 실제 자료 반입 전에 조사할 공식 사고자료·제조사·일반 참고자료 후보
+
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.

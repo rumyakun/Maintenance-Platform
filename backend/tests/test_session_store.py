@@ -109,7 +109,7 @@ def test_expiry_drops_session_and_start_cache_without_recovery_copy() -> None:
         )
 
     assert store.active_count() == 0
-    assert store.start_cache_entry("start-1") is None
+    assert not store._start_cache
 
 
 def test_failed_end_precondition_keeps_session_active() -> None:

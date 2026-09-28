@@ -20,8 +20,10 @@ from maintenance_platform.contracts.domain import (
     ReportDraft,
     SessionContext,
     SituationSummary,
+    SituationIntake,
+    ObservationItem,
+    FollowupExchange,
 )
-from maintenance_platform.contracts.enums import FlowCode
 from maintenance_platform.contracts.transport import ResponseEnvelope
 from maintenance_platform.rules.session import FieldResolution, SessionVersions
 
@@ -31,6 +33,10 @@ class SessionExpired(LookupError):
 
 
 class SessionUnavailable(LookupError):
+    pass
+
+
+class RequestIdConflict(ValueError):
     pass
 
 
@@ -46,6 +52,11 @@ class CachedOperation:
 @dataclass(slots=True)
 class MemorySession:
     context: SessionContext
+    intake: SituationIntake | None = None
+    observations: dict[str, ObservationItem] = field(default_factory=dict)
+    current_observation_ids: dict[str, str] = field(default_factory=dict)
+    followups: dict[str, FollowupExchange] = field(default_factory=dict)
+    pending_question_ids: dict[str, str] = field(default_factory=dict)
     field_resolutions: dict[str, FieldResolution] = field(default_factory=dict)
     summary: SituationSummary | None = None
     knowledge_query: KnowledgeQuery | None = None
@@ -55,6 +66,7 @@ class MemorySession:
     policy_decision: PolicyDecision | None = None
     selection_version: int | None = None
     next_summary_version: int = 1
+    next_draft_version: int = 1
     requests: dict[str, CachedOperation] = field(default_factory=dict)
 
     def versions(self) -> SessionVersions:
@@ -91,12 +103,11 @@ Transaction = Callable[[MemorySession], tuple[T, bool]]
 
 
 class SessionStore:
-    """Thread-safe, process-local T-data store with expiry tombstones only."""
+    """Thread-safe, process-local T-data store without recovery history."""
 
     def __init__(self) -> None:
         self._sessions: dict[str, MemorySession] = {}
         self._start_cache: dict[str, StartCacheEntry] = {}
-        self._expired_session_ids: set[str] = set()
         self._lock = RLock()
 
     def create(
@@ -108,6 +119,8 @@ class SessionStore:
         response: ResponseEnvelope,
     ) -> None:
         with self._lock:
+            if request_id in self._start_cache:
+                raise RequestIdConflict("request_id already exists")
             if session.context.session_id in self._sessions:
                 raise ValueError("duplicate session_id")
             self._sessions[session.context.session_id] = deepcopy(session)
@@ -117,15 +130,37 @@ class SessionStore:
                 response=response.model_copy(deep=True),
             )
 
-    def start_cache_entry(self, request_id: str) -> StartCacheEntry | None:
+    def start_once(
+        self, *, request_id: str, payload_fingerprint: str, now: datetime,
+        factory: Callable[[], tuple[MemorySession, ResponseEnvelope]],
+    ) -> ResponseEnvelope:
+        """Lookup, expiry, conflict check and creation share one lock."""
         with self._lock:
             entry = self._start_cache.get(request_id)
-            if entry is None:
-                return None
-            if entry.session_id not in self._sessions:
+            if entry is not None:
+                self._active_session(entry.session_id, now)
+                if entry.payload_fingerprint != payload_fingerprint:
+                    raise RequestIdConflict("request_id already exists")
+                return entry.response.model_copy(update={"replayed": True}, deep=True)
+            session, response = factory()
+            self.create(request_id=request_id, payload_fingerprint=payload_fingerprint,
+                        session=session, response=response)
+            return response
+
+    def sweep_expired(self, *, now: datetime) -> int:
+        """Physically discard abandoned sessions without retaining tombstones."""
+        with self._lock:
+            expired = [key for key, item in self._sessions.items()
+                       if now >= min(item.context.idle_expires_at, item.context.absolute_expires_at)]
+            for key in expired:
+                self._discard(key)
+            return len(expired)
+
+    def _discard(self, session_id: str) -> None:
+        self._sessions.pop(session_id, None)
+        for request_id, entry in tuple(self._start_cache.items()):
+            if entry.session_id == session_id:
                 self._start_cache.pop(request_id, None)
-                return None
-            return deepcopy(entry)
 
     def transact(
         self,
@@ -178,16 +213,10 @@ class SessionStore:
     def _active_session(self, session_id: str, now: datetime) -> MemorySession:
         live = self._sessions.get(session_id)
         if live is None:
-            if session_id in self._expired_session_ids:
-                raise SessionExpired(session_id)
             raise SessionUnavailable(session_id)
         context = live.context
         if now >= context.idle_expires_at or now >= context.absolute_expires_at:
-            self._sessions.pop(session_id, None)
-            self._expired_session_ids.add(session_id)
-            for request_id, entry in tuple(self._start_cache.items()):
-                if entry.session_id == session_id:
-                    self._start_cache.pop(request_id, None)
+            self._discard(session_id)
             raise SessionExpired(session_id)
         return live
 
@@ -197,4 +226,3 @@ class SessionStore:
         with self._lock:
             self._sessions.clear()
             self._start_cache.clear()
-            self._expired_session_ids.clear()
