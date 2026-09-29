@@ -49,6 +49,7 @@
 
 - [6단계 문서 안내](./phase-06-knowledge/README.md): 6-1∼6-5 진행안, 공통 범위와 승인 지점
 - [6-1 대표 질문·자료 범위·검토 책임](./phase-06-knowledge/KNOWLEDGE_QUESTIONS_SOURCE_SCOPE_AND_REVIEW.md): 역량질문, 자료 포함·제외 조건, 초기 표본 규모와 사용자 노출 검토 게이트
+- [6-2 최소 지식 모델과 관계 설계](./phase-06-knowledge/MINIMUM_KNOWLEDGE_MODEL.md): 출처·근거 구간·주장·검토 관계, 통제어휘, 관련성·상태 규칙과 11개 질문 추적표
 - [자료 출처 후보 등록부](./SOURCE_REGISTER.md): 실제 자료 반입 전에 조사할 공식 사고자료·제조사·일반 참고자료 후보
 
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.
