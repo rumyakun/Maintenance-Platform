@@ -22,10 +22,10 @@
 | SR-C06 | 제조사 자료 | 스트레이너 제조사의 공식 제품 페이지·설명서. 초기 탐색 예: [Eaton duplex basket strainer](https://www.eaton.com/gb/en-gb/catalog/filters-strainers/model-570-multi-basket-8-24-inch-basket-strainer.html), [PERKO duplex intake water strainer](https://www.perko.com/catalog/underwater_hardware/41/duplex_intake_water_strainer/) | 스트레이너 형식, 구성요소, 적용 유체, 차압계·스위치 연결과 적용 제한 | 정확한 모델·문서 버전, 제조사 원문 여부, 저장·요약 권리, 특정 모델 정보를 일반 기준으로 확대하지 않을 조건 | 후보만 등록 |
 | SR-C07 | 일반 기술 참고 | [ABS Rules and Guides](https://ww2.eagle.org/en/rules-and-resources.html) | 해수 흡입·냉각수 계통의 설계·검사 맥락과 공식 용어 | 최신판·개정 상태, 적용 선종·등급, 공개 이용조건, 스트레이너 직접 관련 조항 | 후보만 등록 |
 
-## 3. 우선 확인할 직접 관련 단서
+## 3. 추가 검토 단서와 6-3 기록
 
-- NTSB 조사번호 `DCA25FM026`, 보고서 번호 `MIR-26-03`: 해수 냉각계통의 복식 스트레이너와 기관실 침수가 직접 연결된 공개 조사자료 후보다. 현재는 조사번호와 접근 경로만 기록하며 원문·인용문·선박 식별정보는 저장하지 않는다. 접근: [NTSB investigation DCA25FM026](https://www.ntsb.gov/investigations/Pages/DCA25FM026.aspx)
-- 이 자료도 6단계에서 관련 구간, 발행 상태, 권리, 식별정보 제외 방법 및 전문가 검토 책임을 확인한 뒤에만 `SourceRecord` 후보로 전환한다.
+- NTSB 조사번호 `DCA25FM026`, 보고서 번호 `MIR-26-03`: 복식 스트레이너와 기관실 침수를 다루지만 사고 수역은 **담수 호수**다. 해수 냉각 직접 사례로 분류하지 않으며 범위 구분의 유보 후보다. 접근: [NTSB investigation DCA25FM026](https://www.ntsb.gov/investigations/Pages/DCA25FM026.aspx)
+- 6-3의 실제 첫 표본 5건과 유보 이유는 [표본 검토 기록](./phase-06-knowledge/REAL_SOURCE_SAMPLE_REVIEW.md)에 기록했다. 이 후보 목록은 제품 `SourceRecord` 등록부가 아니다.
 
 ## 4. 초기 검색어
 

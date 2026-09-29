@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI, Request, Response
@@ -24,6 +25,7 @@ from maintenance_platform.contracts.transport import (
     ResponseEnvelope,
 )
 from maintenance_platform.services import CONTRACT_VERSION, SessionService
+from maintenance_platform.knowledge import SqliteSyntheticKnowledgeRepository
 from maintenance_platform.contracts.errors import sanitized_issues
 
 
@@ -69,7 +71,10 @@ def _json_response(envelope: ResponseEnvelope, status_code: int) -> JSONResponse
 def create_app(service: SessionService | None = None, *, cleanup_interval: float = 30.0) -> FastAPI:
     if cleanup_interval <= 0:
         raise ValueError("cleanup_interval must be positive")
-    session_service = service or SessionService()
+    catalog_path = os.environ.get("MAINTENANCE_SYNTHETIC_CATALOG_DB")
+    session_service = service or SessionService(
+        repository=(SqliteSyntheticKnowledgeRepository(catalog_path) if catalog_path else None)
+    )
 
     @asynccontextmanager
     async def lifespan(_application: FastAPI):

@@ -234,7 +234,15 @@ def test_phase5_has_no_persistent_or_external_write_dependency() -> None:
 
     banned_imports = {"sqlite3", "sqlalchemy", "psycopg", "redis", "requests", "boto3"}
     banned_calls = {"open", "print"}
+    phase6_catalog_modules = {
+        SOURCE_ROOT / "knowledge" / "sqlite_repository.py",
+        SOURCE_ROOT / "knowledge" / "create_catalog.py",
+    }
     for source_path in SOURCE_ROOT.rglob("*.py"):
+        # The phase-6 synthetic catalog is intentionally persistent. Keep the
+        # phase-5 non-persistence audit on the session and original rule paths.
+        if source_path in phase6_catalog_modules:
+            continue
         tree = ast.parse(source_path.read_text(encoding="utf-8"))
         imported = {
             alias.name.split(".")[0]
