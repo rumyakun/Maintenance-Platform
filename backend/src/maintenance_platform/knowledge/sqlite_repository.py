@@ -103,42 +103,21 @@ class SqliteSyntheticKnowledgeRepository:
     def __init__(self, path: str | Path) -> None:
         self._path = Path(path).expanduser().resolve()
         # Validate before accepting the repository as a search source.
+        self._read_validated_catalog()
+
+    def _read_validated_catalog(self) -> tuple[str, tuple[SyntheticKnowledgeRecord, ...]]:
+        """Reject changes to the fixed catalog, including changes after startup."""
+
         with closing(self._connect()) as connection:
-            row = connection.execute(
+            metadata = connection.execute(
                 "SELECT catalog_version, material_kind FROM catalog_meta WHERE singleton = 1"
             ).fetchone()
-            if row != (SYNTHETIC_CATALOG_VERSION, "synthetic_validation"):
+            if metadata != (SYNTHETIC_CATALOG_VERSION, "synthetic_validation"):
                 raise ValueError("unsupported or invalid synthetic catalog")
-            count = connection.execute("SELECT COUNT(*) FROM synthetic_knowledge").fetchone()[0]
-            if count != len(_SYNTHETIC_RECORDS):
-                raise ValueError("synthetic catalog contents are incomplete")
-        expected = tuple(sorted(_SYNTHETIC_RECORDS, key=lambda item: item.knowledge_id))
-        if self.list_active() != expected:
-            raise ValueError("synthetic catalog differs from approved fixtures")
-
-    def _connect(self) -> sqlite3.Connection:
-        if not self._path.is_file():
-            raise FileNotFoundError("synthetic catalog does not exist")
-        connection = sqlite3.connect(f"{self._path.as_uri()}?mode=ro", uri=True)
-        connection.execute("PRAGMA query_only = ON")
-        return connection
-
-    @property
-    def catalog_version(self) -> str:
-        with closing(self._connect()) as connection:
-            row = connection.execute(
-                "SELECT catalog_version FROM catalog_meta WHERE singleton = 1"
-            ).fetchone()
-            if row is None or row[0] != SYNTHETIC_CATALOG_VERSION:
-                raise ValueError("synthetic catalog version changed")
-            return row[0]
-
-    def list_active(self) -> tuple[SyntheticKnowledgeRecord, ...]:
-        with closing(self._connect()) as connection:
             rows = connection.execute(
-                f"SELECT {_COLUMNS} FROM synthetic_knowledge WHERE record_status = 'active' ORDER BY knowledge_id"
+                f"SELECT {_COLUMNS} FROM synthetic_knowledge ORDER BY knowledge_id"
             ).fetchall()
-        return tuple(
+        records = tuple(
             SyntheticKnowledgeRecord(
                 knowledge_id=row[0],
                 record_version=row[1],
@@ -155,3 +134,23 @@ class SqliteSyntheticKnowledgeRepository:
             )
             for row in rows
         )
+        expected = tuple(sorted(_SYNTHETIC_RECORDS, key=lambda item: item.knowledge_id))
+        if records != expected:
+            raise ValueError("synthetic catalog differs from approved fixtures")
+        return metadata[0], records
+
+    def _connect(self) -> sqlite3.Connection:
+        if not self._path.is_file():
+            raise FileNotFoundError("synthetic catalog does not exist")
+        connection = sqlite3.connect(f"{self._path.as_uri()}?mode=ro", uri=True)
+        connection.execute("PRAGMA query_only = ON")
+        return connection
+
+    @property
+    def catalog_version(self) -> str:
+        version, _ = self._read_validated_catalog()
+        return version
+
+    def list_active(self) -> tuple[SyntheticKnowledgeRecord, ...]:
+        _, records = self._read_validated_catalog()
+        return tuple(record for record in records if record.record_status == RecordStatus.ACTIVE)

@@ -88,6 +88,28 @@ def test_invalid_catalog_fails_closed(tmp_path) -> None:
         SqliteSyntheticKnowledgeRepository(modified)
 
 
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "UPDATE synthetic_knowledge SET summary_text = 'unapproved' WHERE knowledge_id = 'fixture-strainer-observation-001'",
+        "UPDATE synthetic_knowledge SET record_status = 'withdrawn' WHERE knowledge_id = 'fixture-strainer-observation-001'",
+        "DELETE FROM synthetic_knowledge WHERE knowledge_id = 'fixture-strainer-observation-001'",
+        "UPDATE catalog_meta SET catalog_version = 'unapproved' WHERE singleton = 1",
+    ],
+)
+def test_catalog_changed_after_startup_fails_closed(tmp_path, mutation: str) -> None:
+    path = tmp_path / "catalog.sqlite3"
+    create_synthetic_catalog(path)
+    repository = SqliteSyntheticKnowledgeRepository(path)
+    assert search_knowledge(_query(), repository).outcome == Outcome.COMPLETED
+
+    with sqlite3.connect(path) as connection:
+        connection.execute(mutation)
+
+    with pytest.raises(ValueError, match="synthetic catalog"):
+        search_knowledge(_query(), repository)
+
+
 def test_api_can_opt_in_to_persistent_catalog(tmp_path, monkeypatch) -> None:
     path = tmp_path / "catalog.sqlite3"
     create_synthetic_catalog(path)
