@@ -1,0 +1,53 @@
+"""Public contract surface for domain and transport models."""
+
+from .domain import (
+    EquipmentContext,
+    EvidenceMatch,
+    EvidenceSelection,
+    FollowupExchange,
+    KnowledgeQuery,
+    KnowledgeRecord,
+    ObservationItem,
+    PolicyDecision,
+    ReportDraft,
+    ReviewRecord,
+    SessionContext,
+    SituationIntake,
+    SituationSummary,
+    SourceRecord,
+    TimeExpression,
+)
+from .transport import (
+    CurrentVersions,
+    ErrorDetail,
+    ExpectedVersions,
+    FieldIssue,
+    ObjectEffect,
+    RequestEnvelope,
+    ResponseEnvelope,
+)
+
+__all__ = [
+    "CurrentVersions",
+    "EquipmentContext",
+    "ErrorDetail",
+    "EvidenceMatch",
+    "EvidenceSelection",
+    "ExpectedVersions",
+    "FieldIssue",
+    "FollowupExchange",
+    "KnowledgeQuery",
+    "KnowledgeRecord",
+    "ObjectEffect",
+    "ObservationItem",
+    "PolicyDecision",
+    "ReportDraft",
+    "RequestEnvelope",
+    "ResponseEnvelope",
+    "ReviewRecord",
+    "SessionContext",
+    "SituationIntake",
+    "SituationSummary",
+    "SourceRecord",
+    "TimeExpression",
+]

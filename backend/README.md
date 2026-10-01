@@ -1,6 +1,86 @@
 # Backend
 
-API, 입력 검증, 업무 규칙 및 안전 검사를 위한 공간입니다.
+5-1의 데이터·전송 계약, 5-2∼5-4의 결정론적 규칙과 5-5의 FastAPI·단일 프로세스 메모리 세션을 구현한 Python 백엔드입니다. 6-4에서 완전 가상 지식 카탈로그의 선택적 SQLite 저장·검색 연결을 추가했습니다. 실제 사고자료·제조사 자료 및 외부 서비스와는 연결하지 않습니다.
 
-시스템 구조와 API 계약이 승인되기 전에는 서버 프레임워크나 데이터베이스를 구성하지 않습니다.
+## 실행 환경
 
+- Python 3.12.14 (`.python-version`)
+- FastAPI 0.141.1
+- Pydantic 2.13.5
+- Uvicorn 0.53.0
+- pytest 9.1.1, HTTPX 0.28.1
+
+직접 의존성은 `pyproject.toml`, 검증 당시의 전이 의존성은 `requirements.lock.txt`에 고정되어 있습니다.
+
+## 설치와 검증
+
+PowerShell 기준입니다.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
+.\.venv\Scripts\python.exe -m pip install --no-deps -e .
+.\.venv\Scripts\python.exe -m pytest
+```
+
+개발용 API는 저장소 루트가 아니라 `backend/`에서 다음과 같이 실행합니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn maintenance_platform.app:app --app-dir src --host 127.0.0.1 --port 8000
+```
+
+단일 프로세스 메모리 세션이므로 worker를 여러 개 사용하지 않습니다. 프로세스를 종료하면 모든 세션이 사라지며 복구하지 않습니다.
+
+## 6-4 가상 지식 저장·검색 선택 연결
+
+기본 실행은 기존 읽기 전용 메모리 fixture 2건을 사용합니다. 로컬 SQLite 파일에서 같은 가상 카탈로그를 읽어 검색하려면 패키지 설치 후 다음처럼 **새 파일을 한 번 생성**합니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m maintenance_platform.knowledge.create_catalog .\local-catalog.sqlite3
+$env:MAINTENANCE_SYNTHETIC_CATALOG_DB = (Resolve-Path .\local-catalog.sqlite3).Path
+.\.venv\Scripts\python.exe -m uvicorn maintenance_platform.app:app --app-dir src --host 127.0.0.1 --port 8000
+```
+
+기존 파일을 덮어쓰지 않으며 런타임은 읽기 전용입니다. 이 파일은 Git에서 제외합니다. 실제 자료와 사용자 상황은 저장하지 않고, 검색 결과도 계속 `synthetic_only`입니다. 선택 이유와 남은 자료 연결 조건은 [6-4 구현 기록](../docs/phase-06-knowledge/STORAGE_AND_SEARCH_IMPLEMENTATION.md)에 있습니다.
+
+## HTTP 경계
+
+- `POST /api/v1/sessions/start`: 새 세션 시작
+- `POST /api/v1/session-operations`: 상황·요약·지식·근거·보고 연산
+- `POST /api/v1/sessions/end`: 세션의 모든 임시 객체 폐기
+
+세션 ID와 사용자 내용은 URL·쿼리·쿠키에 넣지 않고 JSON 본문에서만 받습니다. 모든 API 응답에는 `Cache-Control: no-store`가 적용됩니다.
+
+독립 검토 보완 후 상황 입력은 실제 접수·관찰값을 받고 서버가 요약 참조를 구성합니다. 값 없는 `answered` 및 임의의 요약 참조 목록은 거부합니다. 연산별 상태·버전 필수 조건과 예시는 [보완 API 계약](../docs/phase-05-backend/REMEDIATION_AND_API_CONTRACT.md)을 참고하세요.
+
+앱 lifespan은 기본 30초마다 만료 세션과 캐시를 정리하고 종료 시 모두 폐기합니다. 요청 시에는 만료를 즉시 검사합니다. TestClient에서 이 동작을 검증하려면 컨텍스트 매니저를 사용합니다. 6-4 연결 후 전체 백엔드 테스트 189개가 통과했습니다.
+
+## 구조
+
+```text
+src/maintenance_platform/contracts/
+├─ base.py       # 공통 엄격 검증과 기본 타입
+├─ enums.py      # 승인된 상태·행동·오류 코드
+├─ domain.py     # 15개 핵심 업무 객체
+└─ transport.py  # 공통 요청·응답·오류 봉투
+src/maintenance_platform/rules/
+├─ policy.py     # 순수 R-01 안전·범위·금지정보 판정
+├─ session.py    # 순수 R-02 완성도·상태·버전·멱등성 계획
+├─ knowledge.py  # 순수 K-01 조회·접근 판정
+└─ report.py     # 순수 R-03 보고 참조 배열 계획
+src/maintenance_platform/knowledge/  # 읽기 전용 완전 가상 fixture·선택적 SQLite 카탈로그
+src/maintenance_platform/store/      # 단일 프로세스 메모리 SessionStore
+src/maintenance_platform/services/   # A-01 연산 조정과 엄격한 payload
+src/maintenance_platform/app.py      # FastAPI·오류 정제·no-store 경계
+tests/                               # 계약, 규칙, 저장소 및 HTTP 테스트
+```
+
+계약 계층과 규칙 계층은 FastAPI를 import하지 않습니다. 규칙 판정은 시간·난수·저장소에 의존하지 않으며 입력 원문을 결과에 포함하지 않습니다. A-01은 복사한 세션에서 계획을 실행하고 성공할 때만 전체 세션을 교체하므로 충돌·검증 실패·예외에서 부분 변경을 반영하지 않습니다.
+
+## 현재 제외 범위
+
+- 프런트엔드 연결과 브라우저 종단 통합
+- 실제 지식자료·원문 접근과 운영 데이터베이스
+- 다중 worker·공유 세션·프로세스 재시작 복구
+- 파일 업로드·보고서 다운로드·외부 전송
+- 외부 LLM·업무 서비스, 인증 및 배포

@@ -146,7 +146,7 @@ function App() {
       </header>
       <div className="prototype-banner" role="note">
         <strong>모의 화면</strong>
-        <span>실제 검색·저장·전송 기능과 연결되어 있지 않습니다.</span>
+        <span>화면 검증용 가상 자료를 사용하며, 실제 검색·저장·전송 기능과 연결되어 있지 않습니다.</span>
       </div>
       <main id="main-content" className="main-content">{screen}</main>
       <p className="sr-only" aria-live={state.screen === 'safety' ? 'assertive' : 'polite'} aria-atomic="true">{state.announcement}</p>
@@ -164,9 +164,13 @@ function StartScreen({ onSituation, onKnowledge }: { onSituation: () => void; on
       <section className="hero-panel">
         <div className="eyebrow">OBSERVE · ORGANIZE · VERIFY</div>
         <h1 data-screen-title tabIndex={-1}>무엇을 도와드릴까요?</h1>
-        <p className="hero-copy">관찰한 상황을 정리하거나 출처가 표시된 스트레이너 고장·정비 지식을 찾아보세요.</p>
+        <p className="hero-copy">관찰한 상황을 정리하거나 스트레이너 관련 자료의 출처와 적용 범위를 살펴보세요.</p>
+        <div className="scope-notice" role="note" aria-label="현재 지원 범위">
+          <strong>현재 지원 범위</strong>
+          <p>현재는 해수 냉각 스트레이너와 직접 관련된 상황 정리와 지식 탐색을 지원합니다.</p>
+        </div>
         <ProductBoundary />
-        <div className="scope-strip" aria-label="지원 범위">
+        <div className="scope-strip" aria-label="지원하는 활동">
           <span><b>01</b> 관찰 상황 정리</span>
           <span><b>02</b> 관련 근거 확인</span>
           <span><b>03</b> 책임자 전달 준비</span>
@@ -214,7 +218,7 @@ function IntakeScreen({ state, validationAttempted, onChange, onBack, onSubmit }
   }
 
   return (
-    <ScreenFrame label="SITUATION INTAKE" title="관찰한 상황을 적어 주세요" description="보고한 표현을 그대로 보존하고, 다음 단계에서 빠진 정보를 확인합니다." progress={1}>
+    <ScreenFrame label="SITUATION INTAKE" title="관찰한 상황을 적어 주세요" description="해수 냉각 스트레이너와 직접 관련된 관찰을 입력하세요. 보고한 표현을 그대로 보존하고, 다음 단계에서 빠진 정보를 확인합니다." progress={1}>
       {validationAttempted && (descriptionError || safetyError) && (
         <div id="intake-validation-error" className="alert alert--error" role="alert" tabIndex={-1}>
           <strong>입력 내용을 확인해 주세요.</strong>
@@ -237,7 +241,7 @@ function IntakeScreen({ state, validationAttempted, onChange, onBack, onSubmit }
             rows={8}
             aria-describedby={`description-help${descriptionError ? ' intake-validation-error' : ''}${state.intakeIssue === 'insufficient' ? ' intake-context-error' : ''}`}
             aria-invalid={descriptionError}
-            placeholder="예: 해수 스트레이너 전후 차압계의 표시가 이전보다 커졌고, 같은 시점에 냉각수 온도 상승 경보를 확인했습니다."
+            placeholder="예: 해수 냉각 스트레이너 전후 차압계의 표시가 이전보다 커졌고, 같은 시점에 냉각수 온도 상승 경보를 확인했습니다."
             value={state.intake.description}
             onChange={(event) => onChange('description', event.target.value)}
             autoComplete="off"
@@ -255,7 +259,7 @@ function IntakeScreen({ state, validationAttempted, onChange, onBack, onSubmit }
           <div className="field-grid">
             <label>
               <span className="field-label">장비명 또는 위치</span>
-              <input className="field-control" value={state.intake.equipment} placeholder="일반화된 표현만 입력" onChange={(event) => onChange('equipment', event.target.value)} autoComplete="off" />
+              <input className="field-control" value={state.intake.equipment} placeholder="예: 기관실 해수 냉각 스트레이너 (일반화된 표현)" onChange={(event) => onChange('equipment', event.target.value)} autoComplete="off" />
             </label>
             <label>
               <span className="field-label">관찰 시점</span>
@@ -284,7 +288,7 @@ function IntakeScreen({ state, validationAttempted, onChange, onBack, onSubmit }
           <section className="content-card compact-note">
             <h2>지원 범위와 입력 제한</h2>
             <ul className="check-list">
-              <li>스트레이너와 직접 연관된 관찰만 지원</li>
+              <li>해수 냉각 스트레이너와 직접 관련된 관찰만 지원</li>
               <li>실제 선박·개인 식별정보 입력 금지</li>
               <li>원인 판단이나 작업 순서 미제공</li>
             </ul>
@@ -474,9 +478,9 @@ function KnowledgeScreen({ state, onQuery, onSearch, onEvidence, onSituation, on
       <ProductBoundary compact />
       <form className="search-panel" onSubmit={submit} autoComplete="off">
         <label className="field-label" htmlFor="query">찾고 싶은 내용</label>
-        <span id="query-help" className="field-help">고장 또는 정비와 관련해 확인하려는 내용을 입력하세요. 작업 순서나 조작 판단은 제공하지 않습니다.</span>
+        <span id="query-help" className="field-help">해수 냉각 스트레이너와 직접 관련해 확인하려는 내용을 입력하세요. 작업 순서나 조작 판단은 제공하지 않습니다.</span>
         <div className="search-row">
-          <input id="query" className="field-control" aria-describedby={state.searchStatus === 'empty' ? 'query-help query-error' : 'query-help'} aria-invalid={state.searchStatus === 'empty'} value={state.query} placeholder="예: 스트레이너 차압 변화와 함께 확인할 관찰 항목" onChange={(event) => onQuery(event.target.value)} autoComplete="off" />
+          <input id="query" className="field-control" aria-describedby={state.searchStatus === 'empty' ? 'query-help query-error' : 'query-help'} aria-invalid={state.searchStatus === 'empty'} value={state.query} placeholder="예: 해수 냉각 스트레이너 차압 변화와 함께 확인할 관찰 항목" onChange={(event) => onQuery(event.target.value)} autoComplete="off" />
           <button className="button button--primary" type="submit">관련 자료 찾기</button>
         </div>
       </form>

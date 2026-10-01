@@ -25,6 +25,7 @@ test-results/
 # Logs and temporary files
 *.log
 *.tmp
+*.sqlite3
 .cache/
 .sites-runtime/
 .wrangler/

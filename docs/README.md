@@ -37,6 +37,22 @@
 
 ## 4단계 구현
 
-- [프런트엔드 실행 및 검증 안내](../frontend/README.md): 승인된 7개 화면, 모의 상황 정리 흐름, 테스트와 현재 제외 범위
+- [4단계 프런트엔드 구현 기록](./phase-04-frontend/README.md): 구현 범위, 주요 파일, 모의 데이터 경계, 검증 결과 및 후속 단계 인계
+- [프런트엔드 실행 안내](../frontend/README.md): 로컬 실행·검증 명령과 현재 제외 범위
+
+## 5단계 구현
+
+- [백엔드 구현 기록](./phase-05-backend/README.md): 5-1∼5-6 구현 범위, 하위 단계별 검증 결과와 다음 승인 경계
+- [5-6 계약 종합 검증 기록](./phase-05-backend/FINAL_VERIFICATION.md): 14개 계약 사례, OpenAPI·오류·데이터 노출 점검과 알려진 한계
+
+## 6단계 지식 모델과 자료 연결
+
+- [6단계 문서 안내](./phase-06-knowledge/README.md): 6-1∼6-5 진행안, 공통 범위와 승인 지점
+- [6-1 대표 질문·자료 범위·검토 책임](./phase-06-knowledge/KNOWLEDGE_QUESTIONS_SOURCE_SCOPE_AND_REVIEW.md): 역량질문, 자료 포함·제외 조건, 초기 표본 규모와 사용자 노출 검토 게이트
+- [6-2 최소 지식 모델과 관계 설계](./phase-06-knowledge/MINIMUM_KNOWLEDGE_MODEL.md): 출처·근거 구간·주장·검토 관계, 통제어휘, 관련성·상태 규칙과 11개 질문 추적표
+- [6-3 실제 자료 표본과 근거 카드](./phase-06-knowledge/REAL_SOURCE_SAMPLE_REVIEW.md): 내부 원문 대조 표본과 카드 초안으로 연결되는 검토 기록
+- [6-3 후속 검토·권리 확인 자리표](./phase-06-knowledge/REVIEW_AND_RIGHTS_PLACEHOLDERS.md): 아직 수행하지 않은 검토와 판단의 빈 기록란
+- [6-4 로컬 저장·검색 구현](./phase-06-knowledge/STORAGE_AND_SEARCH_IMPLEMENTATION.md): 가상 카탈로그의 선택적 SQLite 연결과 실제 자료 노출 보류 경계
+- [자료 출처 후보 등록부](./SOURCE_REGISTER.md): 실제 자료 반입 전에 조사할 공식 사고자료·제조사·일반 참고자료 후보
 
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.
