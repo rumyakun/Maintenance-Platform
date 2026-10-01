@@ -55,4 +55,9 @@
 - [6-4 로컬 저장·검색 구현](./phase-06-knowledge/STORAGE_AND_SEARCH_IMPLEMENTATION.md): 가상 카탈로그의 선택적 SQLite 연결과 실제 자료 노출 보류 경계
 - [자료 출처 후보 등록부](./SOURCE_REGISTER.md): 실제 자료 반입 전에 조사할 공식 사고자료·제조사·일반 참고자료 후보
 
+## 7단계 통합과 사용자 검증
+
+- [7단계 문서 안내](./phase-07-integration/README.md): 7-1 설계 작성 상태와 후속 하위 단계 승인 경계
+- [7-1 통합 설계](./phase-07-integration/INTEGRATION_DESIGN.md): 화면·API 매핑, 입력·검색·보고·복구, 응답 보완 후보와 검증 계획
+
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.
