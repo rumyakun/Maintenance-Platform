@@ -111,6 +111,7 @@ from .payloads import (
     operation_payload_model,
     FieldStatePayload,
 )
+from .session_projection import context_actions, current_snapshot
 
 
 CONTRACT_VERSION = "v1"
@@ -264,7 +265,8 @@ class SessionService:
             current_screen=ScreenCode.SC_01,
             allowed_actions=list(allowed_actions_for(StateCode.N_01)),
             session=context,
-            data={"flow": FlowCode(payload.initial_flow).value},
+            data={"flow": FlowCode(payload.initial_flow).value,
+                  "current_versions": _current_versions(MemorySession(context=context).versions()).model_dump(mode="json")},
             effects=[
                 ObjectEffect(
                     effect="created",
@@ -275,7 +277,9 @@ class SessionService:
             input_disposition=InputDisposition.ACCEPTED,
             replayed=False,
         )
-        return MemorySession(context=context), response
+        session = MemorySession(context=context)
+        response.allowed_actions = list(context_actions(session))
+        return session, response
 
     def operate(self, request: RequestEnvelope) -> ServiceResult:
         if request.operation in {OperationCode.START_SESSION, OperationCode.END_SESSION}:
@@ -579,7 +583,7 @@ class SessionService:
             outcome=plan.outcome,
             state_code=plan.state_code,
             current_screen=plan.screen,
-            allowed_actions=list(plan.allowed_actions),
+            allowed_actions=list(context_actions(session)),
             policy_decision=policy_decision,
             session=session.context,
             data={**(plan.data or {}), "current_versions": _current_versions(session.versions()).model_dump(mode="json")},
@@ -1471,13 +1475,24 @@ class SessionService:
 
     def _sync(self, session: MemorySession) -> OperationPlan:
         state = StateCode(session.context.state_code)
+        snapshot = current_snapshot(session)
+        if snapshot is not None and snapshot.matches:
+            # Revalidate the current references; never recover stale catalog results.
+            records = {r.knowledge_id: r for r in self.repository.list_active()}
+            if self.repository.catalog_version != session.context.knowledge_catalog_version:
+                raise self._knowledge_conflict("catalog_version")
+            if any(m.knowledge_id not in records or
+                   records[m.knowledge_id].record_version != m.knowledge_version
+                   for m in snapshot.matches):
+                raise self._knowledge_conflict("knowledge_version")
         return OperationPlan(
             outcome=Outcome.COMPLETED,
             state_code=state,
             screen=ScreenCode(session.context.current_screen),
             allowed_actions=allowed_actions_for(state),
             input_disposition=InputDisposition.NOT_COMMITTED,
-            data={"current_versions": _current_versions(session.versions()).model_dump(mode="json")},
+            data={"current_versions": _current_versions(session.versions()).model_dump(mode="json"),
+                  "snapshot": snapshot.model_dump(mode="json") if snapshot is not None else None},
         )
 
     def _evaluate_operation_policy(
@@ -1706,7 +1721,7 @@ class SessionService:
                 ),
                 state_code=state,
                 current_screen=session.context.current_screen,
-                allowed_actions=list(allowed_actions_for(state)),
+                allowed_actions=list(context_actions(session)),
                 policy_decision=policy_decision,
                 session=session.context,
                 effects=[],
@@ -1719,7 +1734,7 @@ class SessionService:
                     retry_mode=retry_mode,
                     field_issues=field_issues,
                     current_versions=_current_versions(session.versions()),
-                    recovery_actions=list(allowed_actions_for(state)),
+                    recovery_actions=list(context_actions(session)),
                 ),
                 replayed=False,
             ),
