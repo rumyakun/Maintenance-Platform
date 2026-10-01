@@ -240,6 +240,7 @@ class KnowledgeQuery(ContractModel):
     entry_mode: EntryMode
     question_text: NonEmptyStr | None = None
     knowledge_category: KnowledgeCategory
+    query_terms: list[NonEmptyStr] = Field(default_factory=list)
     summary_id: OpaqueId | None = None
     summary_version: PositiveVersion | None = None
     context_observation_refs: list[OpaqueId] | None = None

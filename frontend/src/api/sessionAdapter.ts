@@ -15,7 +15,8 @@ export interface ConnectionState {
 }
 const empty = (): ConnectionState => ({ phase: 'idle', response: null, snapshot: null, versions: null, issue: null, canRetry: false })
 interface Pending { request: RequestEnvelope; body: string; generation: number }
-const situationOperations = new Set<Operation>(['submit_situation', 'answer_followup', 'prepare_summary', 'confirm_summary', 'revise_situation'])
+const snapshotOperations = new Set<Operation>(['submit_situation', 'answer_followup', 'prepare_summary', 'confirm_summary', 'revise_situation',
+  'search_knowledge', 'open_evidence', 'select_evidence', 'remove_evidence', 'build_report_draft'])
 
 export class SessionAdapter {
   private state = empty()
@@ -98,7 +99,8 @@ export class SessionAdapter {
       }
       // These operations return different partial projections. Recover the complete
       // current object set through sync before a screen can continue business work.
-      if (situationOperations.has(request.operation) && response.error === null) currentSnapshot = null
+      if (snapshotOperations.has(request.operation) && response.error === null) currentSnapshot = null
+      if (request.operation === 'acknowledge_draft_review' && response.error === null && response.data?.review_acknowledged !== true) throw new InvalidResponse()
       if (held || response.input_disposition === 'discarded') currentSnapshot = null
       const currentVersions = response.data?.current_versions
         ? versions(response.data.current_versions) : response.error?.current_versions ?? prior.versions
@@ -125,8 +127,8 @@ export class SessionAdapter {
   private async chooseAfterStart(flow: Flow) {
     if (this.state.phase === 'ready') await this.send(this.envelope('choose_flow', { flow }))
   }
-  private async recoverSituation(operation: Operation) {
-    if (situationOperations.has(operation) && this.state.phase === 'ready' && !this.state.response?.state_code?.startsWith('B-')) {
+  private async recoverObjects(operation: Operation) {
+    if (snapshotOperations.has(operation) && this.state.phase === 'ready' && !this.state.response?.state_code?.startsWith('B-')) {
       await this.send(this.envelope('sync_session_state', {}))
     }
   }
@@ -148,7 +150,8 @@ export class SessionAdapter {
       if (!this.state.canRetry || !pending) return
       await this.send(pending.request, pending)
       if (pending.request.operation === 'start_session') await this.chooseAfterStart(pending.request.payload.initial_flow as Flow)
-      await this.recoverSituation(pending.request.operation)
+      if (pending.request.operation === 'acknowledge_draft_review' && this.state.phase === 'ready') await this.endCurrent()
+      else await this.recoverObjects(pending.request.operation)
     })
   }
   sync() {
@@ -159,11 +162,31 @@ export class SessionAdapter {
   }
   end() {
     return this.exclusive(async () => {
-      if (!this.sessionId) return
-      const request = this.envelope('end_session', {})
-      this.generation += 1
-      this.sessionId = null
-      await this.send(request)
+      await this.endCurrent()
+    })
+  }
+  private async endCurrent() {
+    if (!this.sessionId) return
+    const request = this.envelope('end_session', {})
+    this.generation += 1
+    this.sessionId = null
+    await this.send(request)
+  }
+  finishReport() {
+    return this.exclusive(async () => {
+      if (!this.canOperate() || !this.state.snapshot?.report_draft || !this.state.response?.allowed_actions.includes('review_draft')) return
+      await this.send(this.envelope('acknowledge_draft_review', {}, 'SC-07'))
+      if (this.state.phase === 'ready') await this.endCurrent()
+    })
+  }
+  changeToSituation() {
+    return this.exclusive(async () => {
+      if (!this.canOperate() || this.state.response?.session?.current_flow !== 'knowledge') return
+      await this.endCurrent()
+      if (!['ended', 'expired'].includes(this.state.phase)) return
+      this.generation += 1; this.publish(empty())
+      await this.send(this.envelope('start_session', { initial_flow: 'situation' }))
+      await this.chooseAfterStart('situation')
     })
   }
   resetUnavailable() {
@@ -176,7 +199,7 @@ export class SessionAdapter {
     return this.exclusive(async () => {
       if (!this.canOperate() || !this.state.response?.session) return
       await this.send(this.envelope(operation, payload, screen))
-      await this.recoverSituation(operation)
+      await this.recoverObjects(operation)
     })
   }
   restartSituation() {

@@ -79,8 +79,8 @@ def test_search_snapshot_and_actions_reflect_summary_context(api, mode):
     snapshot = response["data"]["snapshot"]
     assert snapshot["knowledge_query"]["query_id"] == result["data"]["query_id"]
     assert len(snapshot["matches"]) == 1
-    # Card display fields belong to 7-4 and are not fabricated from frontend mocks.
-    assert "title" not in snapshot["matches"][0]
+    # Phase 7-4 projects same-version display data from the server repository.
+    assert snapshot["matches"][0]["title"] == result["data"]["matches"][0]["title"]
 
 
 def test_selection_report_and_removed_objects_recover_consistently(api):

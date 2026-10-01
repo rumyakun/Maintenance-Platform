@@ -3,7 +3,7 @@
 from maintenance_platform.contracts.enums import (
     AllowedAction as A, ConfirmationState, EntryMode, FlowCode, StateCode,
 )
-from maintenance_platform.contracts.transport import SessionSnapshot
+from maintenance_platform.contracts.transport import EvidenceCard, SessionSnapshot
 from maintenance_platform.rules import allowed_actions_for, evaluate_situation_progress, SituationFieldState
 from maintenance_platform.store import MemorySession
 
@@ -49,7 +49,7 @@ def context_actions(session: MemorySession) -> tuple[A, ...]:
     return tuple(dict.fromkeys(actions))
 
 
-def current_snapshot(session: MemorySession) -> SessionSnapshot | None:
+def current_snapshot(session: MemorySession, cards: list[EvidenceCard]) -> SessionSnapshot | None:
     if StateCode(session.context.state_code) in {StateCode.B_01, StateCode.B_02, StateCode.B_03}:
         return None
     current_ids = set(session.current_observation_ids.values())
@@ -62,6 +62,6 @@ def current_snapshot(session: MemorySession) -> SessionSnapshot | None:
         current_observation_ids=dict(session.current_observation_ids),
         followups=sorted(followups, key=lambda q: (q.priority, q.question_id)),
         summary=session.summary, knowledge_query=session.knowledge_query,
-        matches=sorted(session.evidence_matches.values(), key=lambda m: m.display_order),
+        matches=cards,
         selections=list(session.evidence_selections.values()), report_draft=session.report_draft,
     )

@@ -39,6 +39,17 @@
 .summary-group { margin: 26px 0; }
 .summary-group h3 { font-size: 16px; color: var(--navy); }
 .preserve-lines { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
+.workspace-nav { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; border: 1px solid var(--line); background: var(--paper); }
+.knowledge-cards { display: grid; gap: 20px; }
+.knowledge-card { padding: 22px; border: 1px solid var(--line); background: var(--paper); overflow-wrap: anywhere; }
+.knowledge-card h3, .evidence-detail h3 { color: var(--navy); font-size: 20px; margin: 18px 0 12px; }
+.knowledge-card p, .knowledge-card li, .evidence-detail li { line-height: 1.8; }
+.context-choice { display: flex; align-items: flex-start; gap: 12px; margin: 14px 0; line-height: 1.7; overflow-wrap: anywhere; }
+.context-choice input { margin-top: 6px; width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--teal); }
+.search-context { margin: 16px 0; padding: 16px; background: var(--paper); border: 1px solid var(--line); }
+.search-context summary { cursor: pointer; font-weight: 700; }
+.selected-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.evidence-selection { padding: 16px 0; }
 
 * { box-sizing: border-box; }
 

@@ -169,7 +169,7 @@ function StartScreen({ onSituation, onKnowledge, connected = false }: { onSituat
         <p className="hero-copy">{connected ? '관찰한 상황을 입력하고, 추가 질문에 답한 뒤 미확인 정보가 구분된 요약을 검토하세요.' : '관찰한 상황을 정리하거나 스트레이너 관련 자료의 출처와 적용 범위를 살펴보세요.'}</p>
         <div className="scope-notice" role="note" aria-label="현재 지원 범위">
           <strong>현재 지원 범위</strong>
-          <p>{connected ? '해수 냉각 스트레이너의 상황 입력·추가 질문·요약 확인을 지원합니다. 지식 검색·근거 선택·보고 화면 연결은 다음 단계 승인 대기입니다.' : '현재는 해수 냉각 스트레이너와 직접 관련된 상황 정리와 지식 탐색을 지원합니다.'}</p>
+          <p>{connected ? '해수 냉각 스트레이너의 상황 정리·가상 자료 검색·보고 초안 검토를 지원합니다. 실제 사고자료·제조사 근거는 아직 제공하지 않습니다.' : '현재는 해수 냉각 스트레이너와 직접 관련된 상황 정리와 지식 탐색을 지원합니다.'}</p>
         </div>
         <ProductBoundary />
         <div className="scope-strip" aria-label="지원하는 활동">
@@ -191,7 +191,7 @@ function StartScreen({ onSituation, onKnowledge, connected = false }: { onSituat
           <span className="card-index">02 / KNOWLEDGE</span>
           <div className="choice-icon" aria-hidden="true">⌕</div>
           <h2>지식 찾기</h2>
-          <p>{connected ? '현재는 서버 세션 연결만 확인할 수 있습니다. 검색 화면은 다음 단계에서 연결합니다.' : '출처, 관련성, 적용 범위 및 검토 상태를 구분해 화면 검증용 자료를 살펴봅니다.'}</p>
+          <p>{connected ? '입력한 범주와 검색어로 가상 검증자료를 찾고 제한사항을 확인합니다. 실제 근거 검색이 아닙니다.' : '출처, 관련성, 적용 범위 및 검토 상태를 구분해 화면 검증용 자료를 살펴봅니다.'}</p>
           <button className="button button--secondary" type="button" onClick={onKnowledge}>지식 찾기 시작 <span aria-hidden="true">→</span></button>
         </article>
       </section>

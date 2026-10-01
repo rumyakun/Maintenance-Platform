@@ -45,6 +45,7 @@ from maintenance_platform.contracts.enums import (
 )
 from maintenance_platform.contracts.transport import (
     CurrentVersions,
+    EvidenceCard,
     ErrorDetail,
     ExpectedVersions,
     FieldIssue,
@@ -1065,6 +1066,7 @@ class SessionService:
             entry_mode=payload.entry_mode,
             question_text=payload.question_text,
             knowledge_category=payload.knowledge_category,
+            query_terms=payload.query_terms,
             summary_id=(summary.summary_id if payload.entry_mode == EntryMode.FROM_SUMMARY and summary else None),
             summary_version=(summary.summary_version if payload.entry_mode == EntryMode.FROM_SUMMARY and summary else None),
             context_observation_refs=(payload.context_observation_refs or None),
@@ -1080,7 +1082,6 @@ class SessionService:
                 effect="created", object_type="knowledge_query", object_id=query_id
             )
         ]
-        match_data: list[dict[str, object]] = []
         for item in evaluation.matches:
             match_id = self.id_factory("match")
             match = EvidenceMatch(
@@ -1104,18 +1105,8 @@ class SessionService:
                     object_version=match.knowledge_version,
                 )
             )
-            match_data.append(
-                {
-                    "match_id": match_id,
-                    "knowledge_id": match.knowledge_id,
-                    "knowledge_version": match.knowledge_version,
-                    "relevance_level": match.relevance_level,
-                    "applicability_display": match.applicability_display,
-                    "display_order": match.display_order,
-                    "limitation_refs": match.limitation_refs,
-                }
-            )
         session.evidence_matches = matches
+        match_data = [card.model_dump(mode="json") for card in self._evidence_cards(session)]
         return OperationPlan(
             outcome=evaluation.outcome,
             state_code=evaluation.state_code,
@@ -1132,17 +1123,7 @@ class SessionService:
         match = session.evidence_matches.get(payload.match_id)
         if match is None:
             raise self._knowledge_conflict("match_id")
-        record = next(
-            (
-                item
-                for item in self.repository.list_active()
-                if item.knowledge_id == match.knowledge_id
-                and item.record_version == match.knowledge_version
-            ),
-            None,
-        )
-        if record is None:
-            raise self._knowledge_conflict("knowledge_version")
+        card = next(item for item in self._evidence_cards(session) if item.match_id == match.match_id)
         access = evaluate_evidence_access(
             EvidenceAccessRequest(material_kind=MaterialKind.SYNTHETIC_VALIDATION)
         )
@@ -1152,17 +1133,7 @@ class SessionService:
             screen=ScreenCode.SC_06,
             allowed_actions=access.allowed_actions,
             input_disposition=access.input_disposition,
-            data={
-                "match_id": match.match_id,
-                "knowledge_id": record.knowledge_id,
-                "knowledge_version": record.record_version,
-                "title": record.title,
-                "summary_text": record.summary_text,
-                "material_kind": MaterialKind.SYNTHETIC_VALIDATION.value,
-                "review_state": "synthetic_only",
-                "limitations": list(record.limitations),
-                "source_access_applicable": access.source_access_applicable,
-            },
+            data=card.model_dump(mode="json"),
         )
 
     def _select_evidence(
@@ -1173,12 +1144,12 @@ class SessionService:
     ) -> OperationPlan:
         if session.summary is None or session.summary.confirmation_state != ConfirmationState.CONFIRMED:
             raise self._summary_conflict()
+        if session.knowledge_query is None or session.knowledge_query.entry_mode != EntryMode.FROM_SUMMARY:
+            raise self._knowledge_conflict("query_id")
         match = session.evidence_matches.get(payload.match_id)
         if match is None:
             raise self._knowledge_conflict("match_id")
-        if not any(record.knowledge_id == match.knowledge_id and record.record_version == match.knowledge_version
-                   for record in self.repository.list_active()):
-            raise self._knowledge_conflict("knowledge_version")
+        self._evidence_cards(session)
         if not payload.limitation_acknowledged:
             raise OperationRejected(
                 status_code=422,
@@ -1404,6 +1375,7 @@ class SessionService:
         )
         if expected != session.report_draft.draft_version:
             raise self._summary_conflict("draft_version")
+        self._evidence_cards(session)
         return OperationPlan(
             outcome=Outcome.COMPLETED,
             state_code=StateCode.N_03,
@@ -1475,16 +1447,8 @@ class SessionService:
 
     def _sync(self, session: MemorySession) -> OperationPlan:
         state = StateCode(session.context.state_code)
-        snapshot = current_snapshot(session)
-        if snapshot is not None and snapshot.matches:
-            # Revalidate the current references; never recover stale catalog results.
-            records = {r.knowledge_id: r for r in self.repository.list_active()}
-            if self.repository.catalog_version != session.context.knowledge_catalog_version:
-                raise self._knowledge_conflict("catalog_version")
-            if any(m.knowledge_id not in records or
-                   records[m.knowledge_id].record_version != m.knowledge_version
-                   for m in snapshot.matches):
-                raise self._knowledge_conflict("knowledge_version")
+        held = state in {StateCode.B_01, StateCode.B_02, StateCode.B_03}
+        snapshot = current_snapshot(session, [] if held else self._evidence_cards(session))
         return OperationPlan(
             outcome=Outcome.COMPLETED,
             state_code=state,
@@ -1494,6 +1458,22 @@ class SessionService:
             data={"current_versions": _current_versions(session.versions()).model_dump(mode="json"),
                   "snapshot": snapshot.model_dump(mode="json") if snapshot is not None else None},
         )
+
+    def _evidence_cards(self, session: MemorySession) -> list[EvidenceCard]:
+        if not session.evidence_matches:
+            return []
+        records = {record.knowledge_id: record for record in self.repository.list_active()}
+        if self.repository.catalog_version != session.context.knowledge_catalog_version:
+            raise self._knowledge_conflict("catalog_version")
+        cards = []
+        for match in sorted(session.evidence_matches.values(), key=lambda item: item.display_order):
+            record = records.get(match.knowledge_id)
+            if record is None or record.record_version != match.knowledge_version:
+                raise self._knowledge_conflict("knowledge_version")
+            cards.append(EvidenceCard(**match.model_dump(), title=record.title, summary_text=record.summary_text,
+                                      material_kind="synthetic_validation", review_state="synthetic_only",
+                                      limitations=list(record.limitations), source_access_applicable=False))
+        return cards
 
     def _evaluate_operation_policy(
         self, payload: object, now: datetime

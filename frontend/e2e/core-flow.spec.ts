@@ -15,11 +15,11 @@ for (const [label, flow] of [['상황 정리 시작', '상황 정리'], ['지식
     await expect(page.getByRole('button', { name: '현재 상태 확인' })).toBeEnabled()
     await page.getByRole('button', { name: '현재 상태 확인' }).click()
     await expect(page.getByText('현재 세션 상태를 확인했습니다.')).toBeVisible()
-    await expect(page.getByText(flow === '상황 정리' ? '상황 입력·질문·요약' : '지식 검색 화면은 7-4 승인 대기', { exact: true })).toBeVisible()
-    await expect(page.getByLabel('찾고 싶은 내용')).toHaveCount(0)
+    await expect(page.getByText(flow === '상황 정리' ? '상황 정리·가상 검색·보고 초안' : '가상 자료 직접 검색', { exact: true })).toBeVisible()
+    await expect(page.getByLabel('찾고 싶은 내용', { exact: true })).toHaveCount(flow === '상황 정리' ? 0 : 1)
     await expect(page.getByLabel('관찰한 내용')).toHaveCount(flow === '상황 정리' ? 1 : 0)
-    await page.screenshot({ path: `test-results/phase73-${flow === '상황 정리' ? 'situation' : 'knowledge'}.png`, fullPage: true })
-    await page.getByRole('button', { name: '세션 종료' }).click()
+    await page.screenshot({ path: `test-results/phase74-${flow === '상황 정리' ? 'situation' : 'knowledge'}.png`, fullPage: true })
+    await page.getByRole('button', { name: '세션 종료', exact: true }).click()
     await expect(page.getByText('서버 세션을 종료했습니다. 이전 입력은 복원되지 않습니다.')).toBeVisible()
     const unavailable = await page.evaluate(async sessionId => {
       const response = await fetch('/api/v1/session-operations', {

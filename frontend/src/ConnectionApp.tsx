@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { SessionAdapter } from './api/sessionAdapter'
 import type { Flow } from './api/contracts'
-import { SituationWorkspace } from './situation/SituationWorkspace'
+import { ConnectedWorkspace } from './knowledge/KnowledgeWorkspace'
 import { fieldLabels } from './situation/model'
 
 export function ConnectionApp({ renderStart, adapter: supplied }: {
@@ -19,9 +19,6 @@ export function ConnectionApp({ renderStart, adapter: supplied }: {
   const idle = ['idle', 'ended', 'expired'].includes(state.phase)
   const busy = state.phase === 'busy'
   const allowed = state.response?.allowed_actions ?? []
-  const canShowSituation = session?.current_flow === 'situation' && !held &&
-    !['uncertain', 'conflict'].includes(state.phase) && state.response?.input_disposition !== 'discarded' &&
-    (state.snapshot !== null || session.state_code === 'N-01')
   const heldCopy: Record<string, string> = {
     'B-01': '위험 우려로 상황 정리를 보류합니다. 현장 안전 확보와 책임자 보고를 우선하세요. 이 도구는 운전 판단이나 조작 지시를 제공하지 않습니다.',
     'B-02': '조작·정비 절차 또는 운전 판단 요청은 제공 범위에 포함되지 않습니다. 관찰한 상황 정리만 지원합니다.',
@@ -31,9 +28,9 @@ export function ConnectionApp({ renderStart, adapter: supplied }: {
     <a className="skip-link" href="#main-content">본문으로 바로가기</a>
     <header className="app-header">
       <div className="brand"><span className="brand-mark" aria-hidden="true">S</span><span><strong>Strainer Compass</strong><small>해수 냉각 스트레이너 지식지원</small></span></div>
-      <div className="header-meta"><span className="status-dot" /><span>7-3 · 로컬 상황 정리</span></div>
+      <div className="header-meta"><span className="status-dot" /><span>7-4 · 로컬 통합 검토</span></div>
     </header>
-    <div className="prototype-banner" role="note"><strong>로컬 검증 단계</strong><span>상황 입력·서버 질문·요약 확인을 지원합니다. 지식 검색·근거 선택·보고 화면 연결은 다음 단계입니다.</span></div>
+    <div className="prototype-banner" role="note"><strong>로컬 검증 단계</strong><span>상황 정리·가상 자료 검색·보고 초안 검토를 지원합니다. 실제 자료의 검색·출처 제공은 보류 상태입니다.</span></div>
     <main id="main-content" className="main-content" aria-busy={busy}>
       {idle ? <>
         {state.phase === 'ended' && <p role="status">서버 세션을 종료했습니다. 이전 입력은 복원되지 않습니다.</p>}
@@ -58,7 +55,7 @@ export function ConnectionApp({ renderStart, adapter: supplied }: {
         {session && <dl className="summary-list">
           <div><dt>선택한 경로</dt><dd>{session.current_flow === 'situation' ? '상황 정리' : '지식 찾기'}</dd></div>
           <div><dt>서버 상태</dt><dd>{state.response?.state_code}</dd></div>
-          <div><dt>연결 범위</dt><dd>{session.current_flow === 'situation' ? '상황 입력·질문·요약' : '지식 검색 화면은 7-4 승인 대기'}</dd></div>
+          <div><dt>연결 범위</dt><dd>{session.current_flow === 'situation' ? '상황 정리·가상 검색·보고 초안' : '가상 자료 직접 검색'}</dd></div>
         </dl>}
         {state.snapshot && <p role="status">현재 세션 상태를 확인했습니다.</p>}
         <div className="form-actions">
@@ -72,7 +69,7 @@ export function ConnectionApp({ renderStart, adapter: supplied }: {
         {!hasSession && state.phase === 'error' && !state.canRetry && <p>서버 종료를 확인하지 못한 세션은 서버의 만료 정책에 따라 정리됩니다.</p>}
         {held && !allowed.includes('restart_situation') && <p className="field-help">새 상황을 입력하려면 세션을 종료한 뒤 시작해 주세요.</p>}
       </section>
-        {canShowSituation && <SituationWorkspace key={session.session_id} adapter={adapter} state={state} />}
+        {session && <ConnectedWorkspace key={session.session_id} adapter={adapter} state={state} />}
       </div>}
     </main>
     <footer className="app-footer"><span>활성 세션은 브라우저와 로컬 서버 메모리에서 임시 처리됩니다. 새로고침 후 복원하지 않습니다.</span><span>실제 근거자료·외부 업무 시스템 미연결</span></footer>

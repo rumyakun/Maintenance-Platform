@@ -95,7 +95,7 @@ function AnswerFields({ label, draft, set }: { label: string; draft: AnswerDraft
     </>}
   </>
 }
-function Observation({ observation, snapshot }: { observation: WireObject; snapshot: Snapshot }) {
+export function Observation({ observation, snapshot }: { observation: WireObject; snapshot: Snapshot }) {
   const completed = snapshot.followups.find(q => Array.isArray(q.observation_refs) && q.observation_refs.includes(observation.observation_id))
   return <div className="connected-observation"><dt>{fieldLabels[observation.field_key as string] ?? '지원하지 않는 항목'}</dt>
     <dd><span className="quality-tag">{completed?.response_state === 'unavailable' ? '현재 확인 불가' : qualityLabels[observation.quality_state as string]}</span>
@@ -143,7 +143,7 @@ function Summary({ snapshot, disabled, adapter, allowed }: { snapshot: Snapshot;
       {!confirmed && allowed.includes('confirm_summary') && <button className="button button--primary" disabled={disabled} onClick={() => { void adapter.operate('confirm_summary', {}, 'SC-04') }}>요약 확인</button>}
       {allowed.includes('edit_situation') && <button className="button button--secondary" disabled={disabled} onClick={() => { void adapter.operate('revise_situation', {}, 'SC-04') }}>상황 수정</button>}
     </div>
-    {confirmed && <p className="alert alert--info">상황 정리가 완료되었습니다. 지식 검색·근거 선택·보고 화면 연결은 7-4 승인 대기입니다.</p>}
+    {confirmed && <p className="alert alert--info">상황 정리가 완료되었습니다. 현재 요약으로 가상 자료를 검색하거나 근거 없이 보고 초안을 만들 수 있습니다.</p>}
   </section>
 }
 

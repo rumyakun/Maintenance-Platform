@@ -61,5 +61,6 @@
 - [7-1 통합 설계](./phase-07-integration/INTEGRATION_DESIGN.md): 화면·API 매핑, 입력·검색·보고·복구, 응답 보완 후보와 검증 계획
 - [7-2 API 연결 기반 구현](./phase-07-integration/API_FOUNDATION_IMPLEMENTATION.md): 로컬 세션 연결, 현재 객체 동기화·허용 행동 보완과 검증 결과
 - [7-3 상황 입력·질문·요약 연결](./phase-07-integration/SITUATION_INTEGRATION_IMPLEMENTATION.md): 실제 접수·서버 질문·품질별 요약·수정과 검증 결과
+- [7-4 가상 검색·선택·보고 연결](./phase-07-integration/KNOWLEDGE_REPORT_INTEGRATION_IMPLEMENTATION.md): 같은 버전 카드 표시·명시적 선택·현재 참조 보고·무효화와 검증 결과
 
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.

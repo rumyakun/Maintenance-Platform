@@ -137,6 +137,16 @@ function recordList(value: unknown, idKey: string, validate: (v: WireObject) => 
     ids.add(id); return v
   })
 }
+export function validateEvidenceCard(value: unknown): WireObject {
+  const m = object(value)
+  text(m.match_id); text(m.query_id); text(m.knowledge_id); positive(m.knowledge_version); positive(m.display_order)
+  oneOf(m.relevance_level, ['direct', 'similar', 'reference'])
+  oneOf(m.applicability_display, ['equipment_match', 'partial_match', 'unknown', 'not_directly_applicable'])
+  strings(m.match_reason_codes); strings(m.limitation_refs)
+  text(m.title); text(m.summary_text); strings(m.limitations)
+  if (!(m.limitations as string[]).length || m.material_kind !== 'synthetic_validation' || m.review_state !== 'synthetic_only' || m.source_access_applicable !== false) throw new InvalidResponse()
+  return m
+}
 export function snapshot(value: unknown): Snapshot {
   const v = object(value)
   nullable(v.intake, value => {
@@ -182,12 +192,19 @@ export function snapshot(value: unknown): Snapshot {
   nullable(v.knowledge_query, value => {
     const q = object(value); text(q.query_id); text(q.catalog_version)
     oneOf(q.entry_mode, ['direct', 'from_summary']); oneOf(q.knowledge_category, ['fault_knowledge', 'maintenance_knowledge'])
+    strings(q.query_terms)
+    if (q.entry_mode === 'direct') { text(q.question_text); if (q.summary_id != null || q.summary_version != null) throw new InvalidResponse() }
+    else {
+      const summary = object(v.summary)
+      if (summary.confirmation_state !== 'confirmed' || summary.summary_id !== q.summary_id || summary.summary_version !== q.summary_version) throw new InvalidResponse()
+    }
+    if (q.context_observation_refs != null) {
+      strings(q.context_observation_refs)
+      if ((q.context_observation_refs as string[]).some(id => !byId.has(id))) throw new InvalidResponse()
+    }
   })
   const matches = recordList(v.matches, 'match_id', m => {
-    text(m.query_id); text(m.knowledge_id); positive(m.knowledge_version); positive(m.display_order)
-    oneOf(m.relevance_level, ['direct', 'similar', 'reference'])
-    oneOf(m.applicability_display, ['equipment_match', 'partial_match', 'unknown', 'not_directly_applicable'])
-    strings(m.match_reason_codes); strings(m.limitation_refs)
+    validateEvidenceCard(m)
     if (object(v.knowledge_query).query_id !== m.query_id) throw new InvalidResponse()
   })
   const selections = recordList(v.selections, 'selection_id', s => {
@@ -201,11 +218,58 @@ export function snapshot(value: unknown): Snapshot {
     oneOf(d.draft_state, ['review_only', 'invalidated'])
     const s = object(v.summary)
     if (s.confirmation_state !== 'confirmed' || s.summary_id !== d.summary_id || s.summary_version !== d.summary_version) throw new InvalidResponse()
-    Object.values(object(d.rendered_sections)).forEach(text)
   })
-  return { intake: v.intake as WireObject | null, observations, current_observation_ids: current as Record<string, string>, followups,
+  const result = { intake: v.intake as WireObject | null, observations, current_observation_ids: current as Record<string, string>, followups,
     summary: v.summary as WireObject | null, knowledge_query: v.knowledge_query as WireObject | null,
     matches, selections, report_draft: v.report_draft as WireObject | null }
+  if (result.report_draft) reportSections(result)
+  return result
+}
+
+export interface ReportSection { key: string; title: string; observations: WireObject[]; cards: WireObject[] }
+export function reportSections(state: Snapshot): ReportSection[] {
+  const draft = object(state.report_draft), summary = object(state.summary)
+  if (draft.draft_state !== 'review_only' || summary.confirmation_state !== 'confirmed' ||
+      summary.summary_id !== draft.summary_id || summary.summary_version !== draft.summary_version) throw new InvalidResponse()
+  const spec: [string, string, string[]][] = [
+    ['report.observed_refs', '직접 관찰', summary.observed_refs as string[]],
+    ['report.received_refs', '전달받은 정보', summary.received_refs as string[]],
+    ['report.estimated_refs', '추정', summary.estimated_refs as string[]],
+    ['report.unknown_refs', '미확인·확인 불가', summary.unknown_refs as string[]],
+    ['report.conflict_refs', '모순', summary.conflict_groups as string[]],
+    ['report.reporting_status_ref', '책임자 보고 여부', [summary.reporting_status_ref as string]],
+    ['report.performed_action_refs', '이미 수행된 승인 조치와 결과', summary.performed_action_refs as string[]],
+    ['report.reviewed_evidence_refs', '검토된 실제 근거', []],
+    ['report.synthetic_validation_refs', '가상 검증자료·실제 근거 아님', state.selections.map(s => s.selection_id as string)],
+  ]
+  const rendered = object(draft.rendered_sections)
+  if (Object.keys(rendered).some(key => !spec.some(([known]) => key === known))) throw new InvalidResponse()
+  function same(value: unknown, expected: string[]) { strings(value); if (JSON.stringify(value) !== JSON.stringify(expected)) throw new InvalidResponse() }
+  same(draft.observation_refs, [...summary.observed_refs as string[], ...summary.received_refs as string[], ...summary.estimated_refs as string[]])
+  same(draft.unknown_refs, [...summary.unknown_refs as string[], ...summary.conflict_groups as string[]])
+  same(draft.performed_action_refs, summary.performed_action_refs as string[])
+  same(draft.evidence_selection_refs ?? [], state.selections.map(s => s.selection_id as string))
+  return spec.map(([key, title, expected]) => {
+    const value = rendered[key] ?? ''
+    if (typeof value !== 'string') throw new InvalidResponse()
+    const refs = value === '' ? [] : value.split(',')
+    same(refs, expected)
+    if (key === 'report.synthetic_validation_refs') {
+      const cards = refs.map(id => {
+        const selection = state.selections.find(s => s.selection_id === id)
+        const card = state.matches.find(m => m.match_id === selection?.match_id)
+        if (!card || selection?.summary_id !== summary.summary_id || selection.summary_version !== summary.summary_version || selection.limitation_acknowledged !== true) throw new InvalidResponse()
+        return validateEvidenceCard(card)
+      })
+      return { key, title, observations: [], cards }
+    }
+    const observations = refs.map(id => {
+      const o = key === 'report.conflict_refs' ? state.observations.find(o => o.conflict_group_id === id) : state.observations.find(o => o.observation_id === id)
+      if (!o || state.current_observation_ids[o.field_key as string] !== o.observation_id) throw new InvalidResponse()
+      return o
+    })
+    return { key, title, observations, cards: [] }
+  })
 }
 
 export function parseResponse(value: unknown): ResponseEnvelope {
@@ -242,6 +306,8 @@ export function parseResponse(value: unknown): ResponseEnvelope {
     const d = object(value)
     if ('current_versions' in d) versions(d.current_versions)
     if ('snapshot' in d && d.snapshot !== null) snapshot(d.snapshot)
+    if ('matches' in d) recordList(d.matches, 'match_id', validateEvidenceCard)
+    if ('source_access_applicable' in d) validateEvidenceCard(d)
   })
   nullable(v.error, value => {
     const e = object(value); text(e.code); text(e.message_key)
