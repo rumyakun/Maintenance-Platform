@@ -300,7 +300,7 @@
 | 8-2 | 모델·제공자 또는 로컬 실행 방식, 데이터 처리·비용·평가 계획 결정 | 선택 근거, 전송·보존 범위, 비용 한도와 검증 기준을 승인받음 | EXAONE+원문 규칙 연구용 기준 지정 완료(D-056). 당시 누적최대375회/관리375회 잔여0회. 품질 합격 미판정 |
 | 8-3 | 승인된 모델의 백엔드 해석 어댑터와 검증 구현 | 출력 계약·원문 대조·기존 안전 경계, 시간 초과·잘못된 출력·연결 실패 처리 검증 | 사용자 직접 요청·구현/모의·제한 실제 검증 완료(D-057). pytest292·기존 frontend52 통과. 실제 v2 정상4/실패처리2 통과, 초기 출력 검증 실패 별도 보존. 새 한도8회 중 최대7회·잔여1회, 전체 최대382/관리383회 |
 | 8-4 | 해석 초안 확인·수정 화면과 기존 업무 흐름 연결 | 사용자 확인 전 업무 반영 금지, 수정·재해석 시 과거 후보 폐기와 수동 입력 복귀 검증 | 사용자 직접 요청·구현/검증 완료(D-058). backend299·frontend78·새Chrome12/기존33 통과. 모의 추론+실제 업무 API, 추가 실제 모델 호출0회 |
-| 8-5 | 해석 품질·안전·실패·종단 기술 검증과 한계 기록 | 승인한 평가 기준의 결과, 반복 실행 편차·실패·잔여 한계를 기록하고 수정 범위를 판단 | 계획 편입·미착수, 별도 검증 승인 필요 |
+| 8-5 | 해석 품질·안전·실패·종단 기술 검증과 한계 기록 | 승인한 평가 기준의 결과, 반복 실행 편차·실패·잔여 한계를 기록하고 수정 범위를 판단 | 실행 계획 문서 확장 완료(D-059). 자료/정답/도구 준비·실제 평가·새 예산은 미승인/미실행 |
 
 각 하위 단계가 끝나면 결과를 보고하고 멈춘다. 실제 모델 호출을 포함한 시험은 승인된 모델·데이터·비용 범위 안에서만 수행한다. 참여자 없는 가상 평가와 자동 검증은 실제 사용자 관찰 또는 전문가 지식 검토를 대신하지 않는다.
 
@@ -316,14 +316,15 @@
 - [EXAONE 기준 모델 지정·다음 단계](./phase-08-llm-interpretation/BASELINE_MODEL_SELECTION_2026-10-07.md): 사용자 기준 모델 결정·고정 자산·미해결 누락·8-3 목적/파일 후보/제외/완료 기준. 전체 선정안·품질 합격·후속 예산의 일괄 승인과 구분
 - [8-3 해석 백엔드 구현·검증](./phase-08-llm-interpretation/BACKEND_INTERPRETATION_IMPLEMENTATION.md): 내부 선택/서버 원문 처리·별도 API·확인 적용·수명·한도·모의/실제 결과와 남은 품질 한계
 - [8-4 해석 확인·수정 화면 구현·검증](./phase-08-llm-interpretation/FRONTEND_INTERPRETATION_IMPLEMENTATION.md): 세 진입점·항목별 근거/확인·수동 복귀·수명/유실·필요한 계약 연결 보완과 모의 추론/실제 API 검증
-- [8-2 평가 계획](./phase-08-llm-interpretation/EVALUATION_PLAN.md): M 60문항×3회·T 24사례×2회, LI-01∼LI-12 대응과 지표·반복·실패·비보관 검증. 전 사례 미실행
+- [평가 기준](./phase-08-llm-interpretation/EVALUATION_PLAN.md): M 60문항×3회·T 24사례×2회, LI-01∼LI-12 대응과 지표·반복·실패·비보관 검증. 전 사례 미실행
+- [8-5 실행 계획](./phase-08-llm-interpretation/PHASE_85_EXECUTION_PLAN.md): 최신 계약의 책임별 채점·독립 M자료 분배·T24/E6·제품/시험 seed·준비/실행 순서·새 최대240회 제안·중단/보고. 문서만 작성, 준비와 실제 실행은 별도 승인
 - [Qwen3·Qwen3.5 예비 비교](./phase-08-llm-interpretation/MODEL_COMPARISON.md): 고정 자산·독립 가상 호출, 호환성 실패와 수정 후 중단·분모·자원·예산. 전체 M/T/제품 구현과 구분
 - [시험 설계 v2](./phase-08-llm-interpretation/TEST_PROTOCOL_V2.md)·[결과 요약](./phase-08-llm-interpretation/TEST_RESULTS_SUMMARY.md): 실패를 반영한 사전 확인·타입/채점·중단/보고 설계. 2026-10-07 요청으로 독립 v2.1/P2 도구 구현·재시험 수행, [새 실행 기록](./phase-08-llm-interpretation/RETEST_2026-10-07.md)에 근거 실패와 미실행 범위를 분리
 - [파트별 진단 설계](./phase-08-llm-interpretation/DIAGNOSTIC_PROTOCOL_2026-10-07.md)·[역할 수정 기준](./phase-08-llm-interpretation/ROLE_DIAGNOSTIC_CORRECTION_2026-10-07.md)·[진단 결과](./phase-08-llm-interpretation/DIAGNOSTIC_RESULTS_2026-10-07.md): 사용자 후속 요청으로 문구/사실/맥락/역할의 기본·보완을 비교. 총140회·초기 역할24회 점수 제외/별도24회 수정검증, 일부 개선·통합 오류 잔존·잔여37회·제품 미구현
 - [근거 ID 사전 기준](./phase-08-llm-interpretation/CITATION_ID_PROTOCOL_2026-10-07.md)·[결과](./phase-08-llm-interpretation/CITATION_ID_RESULTS_2026-10-07.md): 최신36회 모두 실행·복사53/53·해석 반복 오류·추가 prompt만으로 안정화 어려움·누적최대239회/잔여1회·제품 미구현
 - [평가기준 재검토](./phase-08-llm-interpretation/TEST_DESIGN_REVIEW.md)·[대안 조사](./phase-08-llm-interpretation/ALTERNATIVE_MODEL_REVIEW.md): 오늘 재시험 보류 후 v2.1 수치/준비 조건 확인과 공식 모델 후보 비교. 추가 호출·최종 선정 아님
 - 8-3/8-4 완료: 기존 backend의 해석 어댑터·별도 계약·검증과 frontend의 확인·수정 흐름·관련 테스트. 8-5 평가는 별도 승인 대상이다.
-- 8-5 승인 후: 평가 기록과 잔여 한계, `CURRENT_STATUS.md` 및 `DECISION_LOG.md`
+- 8-5 문서 확장 이후: 무호출 자료/정답/도구 준비와 고정 자산의 실제 평가를 각각 구체적 요청/승인으로 진행한다. 실제 평가 결과·잔여 한계와 `CURRENT_STATUS.md`·`DECISION_LOG.md`를 기록하며 문서 작성만으로 새 예산이나 평가 합격을 확정하지 않는다.
 
 ### 제외 범위
 

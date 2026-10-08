@@ -2,6 +2,8 @@
 
 현재 [8-4 해석 초안 확인·수정 화면과 연결 검증](./phase-08-llm-interpretation/FRONTEND_INTERPRETATION_IMPLEMENTATION.md)을 완료했습니다(D-058). backend299·frontend78·새Chrome12/기존33 통과, 새12건은 모의 추론+실제 API입니다. 추가 실제 모델 호출0회·잔여1회·전체누적 최대382/관리383회 유지. 다음8-5 전체 평가는 별도 요청/승인 대상이며 API/화면 검증을 품질 합격으로 계산하지 않습니다.
 
+2026-10-08 사용자 요청으로 [8-5 실행 계획](./phase-08-llm-interpretation/PHASE_85_EXECUTION_PLAN.md)을 문서로 확장했습니다(D-059). 자료/정답/도구 준비와 실제 평가·새 예산은 미승인/미실행이며 모델 호출0회·기존 잔여1회를 유지합니다.
+
 문서는 다음 순서로 읽는다.
 
 1. [프로젝트 기준서](./PROJECT_CHARTER.md): 목적, 사용자, 범위 및 제품 경계
@@ -74,10 +76,11 @@
 
 ## 8단계 LLM 질문 해석 도입
 
-- [8단계 안내](./phase-08-llm-interpretation/README.md): 역할·8-1∼8-5·승인 경계. 8-1 설계·8-2 선정/평가안과 두 모델 예비 실행 완료·최종 선정 보류·제품 미구현이다.
+- [8단계 안내](./phase-08-llm-interpretation/README.md): 역할·8-1∼8-5·승인 경계. EXAONE+원문 규칙 기준 지정·8-3/8-4 구현/연결 검증·8-5 실행 계획 문서 확장 완료, 전체 평가·품질 합격은 미판정이다.
 - [8-1 해석 상세 설계](./phase-08-llm-interpretation/INTERPRETATION_DESIGN.md): 원문·후보·확인 계약, 사용자 확인, 안전·수명·실패·수동 복귀, 기존 계약·API 보완 후보와 후속 평가 사례. 로컬 실행과 추가 학습 없이 시작하는 방향을 기록했다.
 - [8-2 모델·실행·데이터 선정안](./phase-08-llm-interpretation/MODEL_RUNTIME_AND_DATA_PLAN.md): 초기 후보·정적 자산·최소 입력·비보관·자원·비용·중단 기준. 추가 예비 비교 후 최종 선정 보류
-- [8-2 평가 계획](./phase-08-llm-interpretation/EVALUATION_PLAN.md): 가상 자료 규격, LI-01∼LI-12 대응, 품질·반복·안전·실패·수명·시간·자원·비보관 합격 기준. 전 사례 미실행
+- [평가 기준과 8-5 연결](./phase-08-llm-interpretation/EVALUATION_PLAN.md): 기존 M/T·LI-01∼LI-12·합격 수치 제안과 최신 실행 계획 연결. 전체 평가 미실행
+- [8-5 실행 계획](./phase-08-llm-interpretation/PHASE_85_EXECUTION_PLAN.md): 최신 책임별 채점·독립 M60×3·T24×2·실제 화면 E6×2·준비/실행·seed·새 최대240회 제안·중단/비보관/보고. 문서 작성만 완료
 - [Qwen3·Qwen3.5 로컬 예비 비교](./phase-08-llm-interpretation/MODEL_COMPARISON.md): 두 4B Q4_K_M의 실제 실행·스키마 전달 수정·원문 충실성 중단, 시간/메모리·내용 없는 기록·잔여 한계
 - [시험 결과 요약](./phase-08-llm-interpretation/TEST_RESULTS_SUMMARY.md): 기존 설정 오류·실제 채점·미실행을 구분한 비교표. 모델 우열·최종 선정은 보류
 - [Qwen3 모델별 결과](./phase-08-llm-interpretation/model-reports/QWEN3_4B.md)·[Qwen3.5 모델별 결과](./phase-08-llm-interpretation/model-reports/QWEN35_4B.md): 실행한 버전·문항·중단 이유·시간/자원과 미검증 범위
