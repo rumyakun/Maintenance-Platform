@@ -396,6 +396,8 @@ class SessionService:
         fingerprint: str,
         now: datetime,
     ) -> tuple[ServiceResult, bool]:
+        if request.request_id in session.interpretation_receipts:
+            return self._request_reuse_error(request, session), False
         existing = session.requests.get(request.request_id)
         if existing is not None:
             if (
@@ -566,6 +568,9 @@ class SessionService:
         now: datetime,
         policy_decision: PolicyDecision | None,
     ) -> ServiceResult:
+        if request.operation != OperationCode.SYNC_SESSION_STATE:
+            session.interpretation_generation += 1
+            session.interpretation_draft = None
         idle_expiry = min(
             now + timedelta(minutes=60), session.context.absolute_expires_at
         )

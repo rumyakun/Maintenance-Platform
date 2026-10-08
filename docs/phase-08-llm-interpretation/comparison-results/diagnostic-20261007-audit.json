@@ -1,0 +1,14 @@
+{
+  "frozen_hashes_initial": 17,
+  "frozen_hashes_correction": 16,
+  "protected_baseline_unchanged": 1643,
+  "actual_calls": 140,
+  "uncertain_calls": 0,
+  "excluded_role_attempts": 24,
+  "planned_pairs_complete": true,
+  "remaining": 37,
+  "runtime_instances_cleaned": 144,
+  "content_free": true,
+  "documents": 15,
+  "links": 267
+}

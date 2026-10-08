@@ -1,4 +1,6 @@
 import { createSender, type Sender } from './client'
+import { InterpretationAdapter } from '../interpretation/adapter'
+import type { InterpretationResult, InterpretationSender } from '../interpretation/contracts'
 import {
   InvalidResponse, snapshot, versions, type Flow, type Operation, type RequestEnvelope,
   type ResponseEnvelope, type ScreenCode, type Snapshot, type Versions, type WireObject,
@@ -26,17 +28,29 @@ export class SessionAdapter {
   private generation = 0
   private disposed = false
   private sessionId: string | null = null
-  constructor(private readonly sender: Sender = createSender(), private readonly makeId: () => string = () => crypto.randomUUID()) {}
+  private resolutionRefs: NonNullable<Snapshot['resolution_refs']> = {}
+  readonly interpretation: InterpretationAdapter
+  constructor(private readonly sender: Sender = createSender(), private readonly makeId: () => string = () => crypto.randomUUID(), interpretationSender?: InterpretationSender) {
+    this.interpretation = new InterpretationAdapter(this, interpretationSender, makeId)
+  }
   getState = () => this.state
   hasSession = () => this.sessionId !== null
   subscribe = (callback: () => void) => { this.listeners.add(callback); return () => { this.listeners.delete(callback) } }
   private publish(state: ConnectionState) {
+    if (['idle', 'ended', 'expired'].includes(state.phase) || state.response?.state_code?.startsWith('B-')) this.resolutionRefs = {}
+    if (state.snapshot && Object.keys(this.resolutionRefs).length) {
+      const current = new Set(Object.values(state.snapshot.current_observation_ids))
+      this.resolutionRefs = Object.fromEntries(Object.entries(this.resolutionRefs).filter(([id]) => current.has(id)))
+      state = { ...state, snapshot: { ...state.snapshot, resolution_refs: { ...this.resolutionRefs } } }
+    }
     this.state = state
     this.listeners.forEach(fn => fn())
   }
   dispose() {
+    this.interpretation.dispose()
     this.disposed = true; this.generation += 1; this.pending = null
     this.sessionId = null
+    this.resolutionRefs = {}
     this.state = empty(); this.listeners.clear()
   }
   private async exclusive(task: () => Promise<void>) {
@@ -65,6 +79,8 @@ export class SessionAdapter {
     return request
   }
   private async send(request: RequestEnvelope, replay?: Pending) {
+    if (request.operation === 'sync_session_state' && this.interpretation.active()) await this.interpretation.close()
+    this.interpretation.invalidate()
     const ending = request.operation === 'end_session'
     const prior = ending ? empty() : this.state
     const pending = replay ?? { request: structuredClone(request), body: JSON.stringify(request), generation: this.generation }
@@ -132,8 +148,27 @@ export class SessionAdapter {
       await this.send(this.envelope('sync_session_state', {}))
     }
   }
-  canOperate = () => this.state.phase === 'ready' || (this.state.phase === 'error' &&
-    this.state.response?.error?.retry_mode === 'new_request' && this.state.response.input_disposition !== 'discarded')
+  canOperate = () => !this.interpretation.active() && (this.state.phase === 'ready' || (this.state.phase === 'error' &&
+    this.state.response?.error?.retry_mode === 'new_request' && this.state.response.input_disposition !== 'discarded'))
+  /** Accept only the nested, already validated v1 result; recover complete objects. */
+  acceptInterpretation(result: InterpretationResult) {
+    return this.exclusive(async () => {
+      if (result.status === 410) {
+        this.generation++; this.pending = null; this.sessionId = null
+        this.publish({ ...empty(), phase: 'expired' }); return
+      }
+      const response = result.response.business_result
+      if (response && response.session?.session_id !== this.sessionId) return
+      if (response) {
+        this.resolutionRefs = result.response.resolution_refs ?? {}
+        const currentVersions = response.data?.current_versions ? versions(response.data.current_versions) : response.error?.current_versions ?? this.state.versions
+        this.pending = null
+        this.publish({ phase: response.error ? 'error' : 'ready', response, snapshot: null, versions: currentVersions,
+          issue: response.error ? 'server' : null, canRetry: false })
+      }
+      if (this.sessionId) await this.send(this.envelope('sync_session_state', {}))
+    })
+  }
   start(flow: Flow) {
     return this.exclusive(async () => {
       if (!['idle', 'ended', 'expired'].includes(this.state.phase)) return
@@ -170,6 +205,7 @@ export class SessionAdapter {
     const request = this.envelope('end_session', {})
     this.generation += 1
     this.sessionId = null
+    this.resolutionRefs = {}
     await this.send(request)
   }
   finishReport() {

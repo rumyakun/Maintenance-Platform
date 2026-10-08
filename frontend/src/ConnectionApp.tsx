@@ -10,6 +10,7 @@ export function ConnectionApp({ renderStart, adapter: supplied }: {
 }) {
   const [adapter] = useState(() => supplied ?? new SessionAdapter())
   const state = useSyncExternalStore(adapter.subscribe, adapter.getState)
+  const interpretation = useSyncExternalStore(adapter.interpretation.subscribe, adapter.interpretation.getState)
   useEffect(() => {
     if (state.phase !== 'busy') Array.from(document.querySelectorAll<HTMLElement>('[data-screen-title]')).at(-1)?.focus()
   }, [state.phase, state.response?.current_screen, state.snapshot?.summary?.summary_id])
@@ -28,10 +29,10 @@ export function ConnectionApp({ renderStart, adapter: supplied }: {
     <a className="skip-link" href="#main-content">본문으로 바로가기</a>
     <header className="app-header">
       <div className="brand"><span className="brand-mark" aria-hidden="true">S</span><span><strong>Strainer Compass</strong><small>해수 냉각 스트레이너 지식지원</small></span></div>
-      <div className="header-meta"><span className="status-dot" /><span>7-4 · 로컬 통합 검토</span></div>
+      <div className="header-meta"><span className="status-dot" /><span>8-4 · 로컬 해석 확인</span></div>
     </header>
     <div className="prototype-banner" role="note"><strong>로컬 검증 단계</strong><span>상황 정리·가상 자료 검색·보고 초안 검토를 지원합니다. 실제 자료의 검색·출처 제공은 보류 상태입니다.</span></div>
-    <main id="main-content" className="main-content" aria-busy={busy}>
+    <main id="main-content" className="main-content" aria-busy={busy || ['loading', 'applying', 'closing'].includes(interpretation.phase)}>
       {idle ? <>
         {state.phase === 'ended' && <p role="status">서버 세션을 종료했습니다. 이전 입력은 복원되지 않습니다.</p>}
         {state.phase === 'expired' && <p role="status">세션이 만료되었거나 사용할 수 없습니다. 빈 세션으로 다시 시작하세요.</p>}

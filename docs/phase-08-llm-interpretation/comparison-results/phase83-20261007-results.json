@@ -1,0 +1,43 @@
+{
+  "version": "phase83-research-v1",
+  "limit": 8,
+  "records": [
+    {
+      "case": "B83-01",
+      "target": "situation_intake",
+      "http_status": 200,
+      "interpretation_status": "unavailable",
+      "runtime": {
+        "state": "completed",
+        "actual_call": true,
+        "process_terminated": true,
+        "port_released": true,
+        "energy": "unmeasured",
+        "seed": 11,
+        "input_tokens": 251,
+        "completion_tokens": 110,
+        "gpu_peak_mib": 2619,
+        "gpu_delta_peak_mib": 1883,
+        "runtime_peak_ws_bytes": 1916727296,
+        "runtime_peak_private_bytes": 2484842496,
+        "system_min_available_bytes": 21267951616,
+        "resource_samples": 4,
+        "error_code": null,
+        "total_seconds": 2.203,
+        "cleanup_seconds": 0.093
+      },
+      "no_store": true,
+      "pass": false,
+      "failure_code": "DRAFT_NOT_READY"
+    }
+  ],
+  "counts": {
+    "reserved_calls": 1,
+    "confirmed_calls": 1,
+    "uncertain_calls": 0,
+    "remaining": 7
+  },
+  "all_planned_passed": false,
+  "content_retained": false,
+  "quality_evaluation": "not performed"
+}

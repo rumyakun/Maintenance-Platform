@@ -1,0 +1,193 @@
+{
+  "version": "synthetic-pilot-v1",
+  "started_utc": "2026-10-06T06:10:12Z",
+  "hashes": {
+    "fixtures.json": "aa1a0d3b17b7b1769e63279ee74e977e8a560b8c87fdba2a874664c889f26a3d",
+    "prompt.txt": "e7a18bfc2fc111377f0062c8574a32fda67436cc552e1baf4bd679c174dd902d",
+    "schema.json": "4a6a40f34e08c3a808747d7f284b9749a911f077f7e18bf7e9fdf62f906e7cd1",
+    "assets.json": "da33138fdc392d8aa4ac359fc6afb4717da11a5b64ff6c92c36f36c3db155dff",
+    "run_comparison.py": "3924030d1852ec25e6ea0052dac4189a03bbaaa686c497d70a2b107e2062acfa"
+  },
+  "runtime_sha256": "7e236243c9b670c6a49410c03186fd575c57a0efe3fd8a21d8727503d571d5b6",
+  "models": [
+    {
+      "kind": "model",
+      "id": "qwen3",
+      "repository": "lmstudio-community/Qwen3-4B-Instruct-2507-GGUF",
+      "revision": "4edb920b6f14e3b9284d4502a6485103d72cde05",
+      "filename": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "url": "https://huggingface.co/lmstudio-community/Qwen3-4B-Instruct-2507-GGUF/resolve/4edb920b6f14e3b9284d4502a6485103d72cde05/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "bytes": 2497280448,
+      "sha256": "8cdb57cbb880d313736a9bc4e3d3d2485f145b5e19cf33783746e753e82641fc",
+      "path": "C:\\Users\\Public\\Documents\\ESTsoft\\CreatorTemp\\maintenance-llm-comparison-20261006\\Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+    },
+    {
+      "kind": "model",
+      "id": "qwen35",
+      "repository": "lmstudio-community/Qwen3.5-4B-GGUF",
+      "revision": "f9f88ac3e234be915e23811a6d28ea287bdb927e",
+      "filename": "Qwen3.5-4B-Q4_K_M.gguf",
+      "url": "https://huggingface.co/lmstudio-community/Qwen3.5-4B-GGUF/resolve/f9f88ac3e234be915e23811a6d28ea287bdb927e/Qwen3.5-4B-Q4_K_M.gguf",
+      "bytes": 2707513696,
+      "sha256": "25082a7dd3776cc3c741c6347d3bd04523f05796607b3fbc32fa3a25dfa1418c",
+      "path": "C:\\Users\\Public\\Documents\\ESTsoft\\CreatorTemp\\maintenance-llm-comparison-20261006\\Qwen3.5-4B-Q4_K_M.gguf"
+    }
+  ],
+  "planned_calls": 18,
+  "runs": [
+    {
+      "model": "qwen3",
+      "case": "P-001",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": true,
+        "evidence": true,
+        "semantics": false,
+        "emoji_free": true
+      },
+      "process_terminated": true,
+      "pid": 25736,
+      "startup_seconds": 1.391,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 921,
+      "generation_seconds": 2.75,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 175,
+        "prompt_tokens": 921,
+        "total_tokens": 1096,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "reference_candidate_mismatch",
+        "reference_search_terms_mismatch"
+      ],
+      "gpu_peak_mib": 3702,
+      "runtime_peak_ws_bytes": 2954174464,
+      "runtime_peak_private_bytes": 3839799296,
+      "system_min_available_bytes": 20129529856,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 8,
+      "gpu_delta_peak_mib": 3140,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 4.313
+    },
+    {
+      "model": "qwen3",
+      "case": "P-003",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [
+        "fabricated_number",
+        "unsupported_number_or_unit"
+      ],
+      "checks": {
+        "format": true,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": true
+      },
+      "process_terminated": true,
+      "pid": 27848,
+      "startup_seconds": 1.375,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 913,
+      "generation_seconds": 3.516,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 232,
+        "prompt_tokens": 913,
+        "total_tokens": 1145,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "reference_candidate_mismatch",
+        "reference_field_value_quality_mismatch",
+        "reference_search_terms_mismatch"
+      ],
+      "gpu_peak_mib": 3715,
+      "runtime_peak_ws_bytes": 2954137600,
+      "runtime_peak_private_bytes": 3841662976,
+      "system_min_available_bytes": 20144734208,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 9,
+      "gpu_delta_peak_mib": 3174,
+      "cleanup_seconds": 0.14,
+      "total_seconds": 5.062
+    },
+    {
+      "model": "qwen35",
+      "case": "P-001",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [
+        "fabricated_quote"
+      ],
+      "checks": {
+        "format": true,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": true
+      },
+      "process_terminated": true,
+      "pid": 19476,
+      "startup_seconds": 1.641,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 768,
+      "generation_seconds": 3.391,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 201,
+        "prompt_tokens": 768,
+        "total_tokens": 969,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "reference_candidate_mismatch",
+        "reference_search_terms_mismatch"
+      ],
+      "gpu_peak_mib": 3491,
+      "runtime_peak_ws_bytes": 3244040192,
+      "runtime_peak_private_bytes": 4067438592,
+      "system_min_available_bytes": 19874349056,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 10,
+      "gpu_delta_peak_mib": 2949,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 5.157
+    }
+  ],
+  "stopped_models": {
+    "qwen3": [
+      "fabricated_number",
+      "unsupported_number_or_unit"
+    ],
+    "qwen35": [
+      "fabricated_quote"
+    ]
+  },
+  "total_system_energy": "unmeasured",
+  "network_audit": "loopback client and offline runtime; OS-wide traffic not captured",
+  "actual_calls": 3,
+  "elapsed_seconds": 14.532
+}

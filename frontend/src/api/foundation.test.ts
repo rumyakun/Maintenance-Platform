@@ -36,6 +36,31 @@ function error(code: string, retryMode = 'new_request') {
 }
 
 describe('7-2 API 연결 기반', () => {
+  it('7-5: 25초 타임아웃은 미반영 성공으로 처리하지 않고 동일 시작 봉투를 재전달한다', async () => {
+    vi.useFakeTimers()
+    try {
+      const bodies: string[] = []
+      const fetcher: typeof fetch = async (_url, init) => {
+        bodies.push(init!.body as string)
+        if (bodies.length === 1) return new Promise((_resolve, reject) => {
+          init!.signal!.addEventListener('abort', () => reject(new Error('private-timeout-detail')), { once: true })
+        })
+        return Response.json(wire(JSON.parse(init!.body as string)))
+      }
+      let id = 0
+      const adapter = new SessionAdapter(createSender(fetcher), () => `timeout-${++id}`)
+      const started = adapter.start('situation')
+      await vi.advanceTimersByTimeAsync(25000)
+      await started
+      expect(adapter.getState()).toMatchObject({ phase: 'uncertain', issue: 'transport', snapshot: null, canRetry: true })
+      expect(JSON.stringify(adapter.getState())).not.toContain('private-timeout-detail')
+      await adapter.retry()
+      expect(bodies[1]).toBe(bodies[0])
+      expect(bodies.map(b => JSON.parse(b).operation)).toEqual(['start_session', 'start_session', 'choose_flow'])
+      expect(adapter.getState().phase).toBe('ready')
+      expect(vi.getTimerCount()).toBe(0)
+    } finally { vi.useRealTimers() }
+  })
   it('상황 변경 뒤 현재 snapshot을 동기화하고 이중 제출을 막는다', async () => {
     const { adapter, bodies } = harness()
     await adapter.start('situation')

@@ -12,6 +12,8 @@ from datetime import datetime
 from threading import RLock
 from typing import Callable, TypeVar
 
+from maintenance_platform.contracts.interpretation import InterpretationDraft
+
 from maintenance_platform.contracts.domain import (
     EvidenceMatch,
     EvidenceSelection,
@@ -68,6 +70,12 @@ class MemorySession:
     next_summary_version: int = 1
     next_draft_version: int = 1
     requests: dict[str, CachedOperation] = field(default_factory=dict)
+    interpretation_generation: int = 0
+    interpretation_draft: InterpretationDraft | None = None
+    # Content-free receipts survive invalidation, preventing deleted-input replay.
+    interpretation_receipts: dict[str, dict[str, object]] = field(default_factory=dict)
+    interpretation_call_count: int = 0
+    interpretation_last_started_at: datetime | None = None
 
     def versions(self) -> SessionVersions:
         knowledge_version = None

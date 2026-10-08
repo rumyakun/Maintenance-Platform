@@ -1,0 +1,18 @@
+{
+  "version": "phase83-audit-v1",
+  "current_frozen_hashes_checked": 13,
+  "current_frozen_hashes_changed": [],
+  "existing_frontend_tools_files_checked": 91,
+  "existing_frontend_tools_changed": [],
+  "relative_links_checked": 596,
+  "missing_links": [],
+  "content_key_violations": [],
+  "reserved_calls": 7,
+  "confirmed_calls": 5,
+  "uncertain_calls": 2,
+  "all_seven_processes_terminated": true,
+  "all_seven_ports_released": true,
+  "v2_all_six_checks_passed": true,
+  "backend_tests_passed": 292,
+  "frontend_tests_passed": 52
+}

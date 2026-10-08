@@ -27,6 +27,9 @@ from maintenance_platform.contracts.transport import (
 from maintenance_platform.services import CONTRACT_VERSION, SessionService
 from maintenance_platform.knowledge import SqliteSyntheticKnowledgeRepository
 from maintenance_platform.contracts.errors import sanitized_issues
+from maintenance_platform.contracts.interpretation import InterpretationRequest, InterpretationResponse
+from maintenance_platform.interpretation.service import InterpretationService
+from maintenance_platform.interpretation.runtime import adapter_from_environment
 
 
 MAX_REQUEST_BYTES = 256 * 1024
@@ -68,13 +71,16 @@ def _json_response(envelope: ResponseEnvelope, status_code: int) -> JSONResponse
     )
 
 
-def create_app(service: SessionService | None = None, *, cleanup_interval: float = 30.0) -> FastAPI:
+def create_app(service: SessionService | None = None, *, cleanup_interval: float = 30.0,
+               interpretation_adapter=None) -> FastAPI:
     if cleanup_interval <= 0:
         raise ValueError("cleanup_interval must be positive")
     catalog_path = os.environ.get("MAINTENANCE_SYNTHETIC_CATALOG_DB")
     session_service = service or SessionService(
         repository=(SqliteSyntheticKnowledgeRepository(catalog_path) if catalog_path else None)
     )
+    interpretation_service = InterpretationService(session_service,
+        adapter=interpretation_adapter or adapter_from_environment())
 
     @asynccontextmanager
     async def lifespan(_application: FastAPI):
@@ -87,6 +93,9 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
         try:
             yield
         finally:
+            close = getattr(interpretation_service.adapter, "close", None)
+            if close:
+                close()
             cleanup.cancel()
             with suppress(asyncio.CancelledError):
                 await cleanup
@@ -100,6 +109,7 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
         lifespan=lifespan,
     )
     application.state.session_service = session_service
+    application.state.interpretation_service = interpretation_service
 
     @application.middleware("http")
     async def protect_transport(request: Request, call_next):  # type: ignore[no-untyped-def]
@@ -149,6 +159,9 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
     async def request_validation_handler(
         _request: Request, exc: RequestValidationError
     ) -> JSONResponse:
+        if _request.url.path == "/api/interpretation-v1/session-operations":
+            return JSONResponse(status_code=422, content=InterpretationResponse(status="unavailable",
+                error_code="REQUEST_MALFORMED").model_dump(mode="json", exclude_none=True), headers={"Cache-Control": "no-store"})
         issues = sanitized_issues(exc.errors(), RequestEnvelope, prefix="", code="REQUEST_MALFORMED")
         return _json_response(
             _error_envelope(
@@ -193,6 +206,13 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
         request: RequestEnvelope, response: Response
     ) -> ResponseEnvelope:
         result = session_service.operate(request)
+        response.status_code = result.status_code
+        return result.response
+
+    @application.post("/api/interpretation-v1/session-operations", response_model=InterpretationResponse,
+                      response_model_exclude_none=True)
+    def interpretation_operation(request: InterpretationRequest, response: Response) -> InterpretationResponse:
+        result = interpretation_service.operate(request)
         response.status_code = result.status_code
         return result.response
 

@@ -1,0 +1,402 @@
+{
+  "campaign_id": "qwen-retest-20261007-v21",
+  "frozen_utc": "2026-10-07T00:34:47.193205+00:00",
+  "version": "campaign-v2.1.0",
+  "call_limit": 52,
+  "prior_max": 57,
+  "prior_remaining": 183,
+  "normal_calls": 52,
+  "diagnostic_auto_use": false,
+  "hashes": {
+    "build_fixtures.py": "e8979877617eb19d3a4bf74fb6e4f734a68263ecbf435469f32e8428bcda852d",
+    "campaign.py": "09a2deeabf985202e1e10db62a1d345f643a7e3e106822b218973c39153d6ea9",
+    "check_g0.py": "3263ae409b179e9804ec69d179ca63da5ae510906fb8a202fafd5054e9665e01",
+    "fixtures.json": "ba3d3734118785e9f0c106af69cbb86563b3bdec2d4af9751166080b5f6c7005",
+    "prepare_unicode.py": "9f309e3d02c673f06f4377ed74431c64a11ca7f25bdadbeb41af4838532374cd",
+    "probes.json": "395f2282cfa5c5df813e86542acfbd6eb965759968db1ad128da87945d14b808",
+    "prompt.txt": "e0de0a1f601565f883fb6ee03e701a7efeea50175bf93ed246a39d9e0dd6962a",
+    "runtime.py": "bcd64e9a4007e0e5e3f2dd22a34c24937ebfa6c5e89719d84f38a28ff9ddd4e9",
+    "schema.json": "21947105c54859f25d3211263c2d5040c5d1c50b043338ab19b547383335a269",
+    "validator.py": "94229b43b9e56c2f4fba9736422aa5eb8cf90753acf539c4eaf72e4e5ce5c86d",
+    "unicode/emoji-data.txt": "2cb2bb9455cda83e8481541ecf5b6dfda66a3bb89efa3fa7c5297eccf607b72b",
+    "unicode/emoji-sequences.txt": "12cc8267dc33cbd11ed32bcf6fc5dc2ad9c7a77bae1bdfba2f41b1b9b3ead8dd",
+    "unicode/emoji-zwj-sequences.txt": "5b25441daed2322b068c5e70cda522946a4f0274df864445a1965a92e5fc5cad",
+    "unicode/LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "unicode/manifest.json": "2037b778d5441ab6872f36b8619ac6dab59bfd1fa08d1023e19b3b87955e0b44",
+    "../run_comparison.py": "3924030d1852ec25e6ea0052dac4189a03bbaaa686c497d70a2b107e2062acfa",
+    "../assets.json": "da33138fdc392d8aa4ac359fc6afb4717da11a5b64ff6c92c36f36c3db155dff"
+  },
+  "runtime": {
+    "ggml-cuda.dll": {
+      "bytes": 570216448,
+      "sha256": "e839574a72208d598c3c7e8bd19edfa1b8ab8fb523108f8853cad0df9e25cd6c"
+    },
+    "ggml-base.dll": {
+      "bytes": 803328,
+      "sha256": "19b7666b4cd7dc01e219e247783ffd1979694d6f1635bbf3209ae5fa0fc169c0"
+    },
+    "ggml-rpc-server.exe": {
+      "bytes": 117248,
+      "sha256": "621d99411e46c721cc7a479cfb38491525f857b9159ad2656193994751d183fa"
+    },
+    "LICENSE-LLVM-OpenMP": {
+      "bytes": 19741,
+      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+    },
+    "llama-batched-bench-impl.dll": {
+      "bytes": 61952,
+      "sha256": "fffda75084850c467df634417ac29b0aa814146021f334cd18d91a16e97b3048"
+    },
+    "mtmd.dll": {
+      "bytes": 1795072,
+      "sha256": "817ba2841e73b9ef1170f2e235d30ef4cca5d4ec520a4817ca60e3737cff79ad"
+    },
+    "llama-completion-impl.dll": {
+      "bytes": 136192,
+      "sha256": "92c753b5d1328540a43349466f892abbd34c3f902351f19b0aa58bc1752a97af"
+    },
+    "ggml-cpu-sapphirerapids.dll": {
+      "bytes": 1885696,
+      "sha256": "72b1203f01d4aa12f22d45415d91dc046f15e3eb3da49f7110b59c888bee9978"
+    },
+    "ggml-rpc.dll": {
+      "bytes": 168960,
+      "sha256": "7ba393c88878711014e57bfe77a45ec99bbcc106f945baec1c90614370dd9459"
+    },
+    "llama-results.exe": {
+      "bytes": 46592,
+      "sha256": "c131056ff1c1b2e737ec2bb2506df4883d9791e0239ac4a8d398298d742f73ff"
+    },
+    "llama-cli-impl.dll": {
+      "bytes": 3315712,
+      "sha256": "5dc73fb3fecc0da17f6b18999a4516e6e346dcc0e1cff10379ab16a4fca182cc"
+    },
+    "llama-perplexity.exe": {
+      "bytes": 9216,
+      "sha256": "dda4774f04508bf4092e3d4e2cd13bc47b5433d3581793556f91284fb8b3c567"
+    },
+    "llama.exe": {
+      "bytes": 104448,
+      "sha256": "466d9ea880c580baaea54d83dee8c70fa3b711e19076fe97a03bcd919924aa92"
+    },
+    "ggml-cpu-piledriver.dll": {
+      "bytes": 1307648,
+      "sha256": "b47a82e5d9087f03a54a840e848e4f2e0b44312309065e60b8d0cd421202233c"
+    },
+    "ggml-cpu-cannonlake.dll": {
+      "bytes": 1614336,
+      "sha256": "c9723eab21d1d80e38f3791088739c56a8a36f7db5ad2340811eac2d3fd45af7"
+    },
+    "llama-mtmd-cli.exe": {
+      "bytes": 92672,
+      "sha256": "e0f682258ece3fb940d8f0e6f334208ba3b8a1810739384093cfae63fb671851"
+    },
+    "llama-gguf-split.exe": {
+      "bytes": 60416,
+      "sha256": "8743e2535624e84b0bba34a36bb7b7fdfea8dc5648d8139048644ddc03d4253d"
+    },
+    "llama-perplexity-impl.dll": {
+      "bytes": 197632,
+      "sha256": "7c07c54f84dfa2c6503e83f6f2bfe9788e7f0d00280517f10e7deddcf38beb99"
+    },
+    "llama-minicpmv-cli.exe": {
+      "bytes": 27136,
+      "sha256": "193513388b62212ee816f752e64db9a377288f3bd3acb3fb509e23ca547fa387"
+    },
+    "llama-imatrix.exe": {
+      "bytes": 252416,
+      "sha256": "bd0e416ace4c93b30a110ce231d0afe9307b3a0ae7dc0438b4ca4b020fe9a7c6"
+    },
+    "ggml-cpu-skylakex.dll": {
+      "bytes": 1608192,
+      "sha256": "ccf578111e9688c2c51f0279ab4e56351fa084f7d6e43e7c091d961fdbb03081"
+    },
+    "ggml-cpu-sse42.dll": {
+      "bytes": 915456,
+      "sha256": "740d3e84289733501b70274904c9d1135bdc579babf7c82825f5ae0133e5afbd"
+    },
+    "llama-batched-bench.exe": {
+      "bytes": 9216,
+      "sha256": "0185ab3a5799d3452282ee01d0b501ef385769c0642a9375af2983a1834792c3"
+    },
+    "llama-qwen2vl-cli.exe": {
+      "bytes": 27136,
+      "sha256": "193513388b62212ee816f752e64db9a377288f3bd3acb3fb509e23ca547fa387"
+    },
+    "llama-tts.exe": {
+      "bytes": 41984,
+      "sha256": "a040c7203eb66dd61591f1c309165117d517e5d6c01ca086de126451b24ff847"
+    },
+    "ggml-cpu-haswell.dll": {
+      "bytes": 1439232,
+      "sha256": "8022a1d17a56f537b956683a484dc1a0f95ab4b01e95b4c57d53bb1e6c3e529f"
+    },
+    "llama-common.dll": {
+      "bytes": 7924224,
+      "sha256": "cb5011455243a8b6a91fed00fbb33d93fdb53fa7c417fc59f27a004af85d7d9b"
+    },
+    "libomp.dll": {
+      "bytes": 768000,
+      "sha256": "a12116ba72d1d6820407cf30be23da04ce79d6bb8a71a5ee71759c5a1faa6f1c"
+    },
+    "llama-server-impl.dll": {
+      "bytes": 9170944,
+      "sha256": "8bdf535224880cf5b919ada99e6cb225338cce4d444b8e5b4acd1e2bb10bc0a0"
+    },
+    "ggml-cpu-alderlake.dll": {
+      "bytes": 1434624,
+      "sha256": "176045703530b923eb565052d9c622e1453c7013ac11823926f89260768cdddd"
+    },
+    "ggml-cpu-sandybridge.dll": {
+      "bytes": 1289728,
+      "sha256": "007dc9fca693bf1e3941c1d46bb273de587c2d0947625884ccd68154d190e03c"
+    },
+    "llama-gemma3-cli.exe": {
+      "bytes": 27136,
+      "sha256": "1031f697b423794b145c38818d1350d22b07d6526aececbf84299a568a47184c"
+    },
+    "llama-cli.exe": {
+      "bytes": 9216,
+      "sha256": "db2ca6b1255759101d8933370c992a9f2e219a0d62bc6528072eb4e0e7a323ba"
+    },
+    "ggml.dll": {
+      "bytes": 79872,
+      "sha256": "2dc74873c47a09294431af997f7d5c31bdbc0eafc49c2c30ea03b7331c1a5c3c"
+    },
+    "llama-bench.exe": {
+      "bytes": 9216,
+      "sha256": "168ad39c85bb45b1b43b133074317bc577ed7b0a34d380d6a559207683b94114"
+    },
+    "llama-tokenize.exe": {
+      "bytes": 58880,
+      "sha256": "cdfc60f1714c630c5bc8e4c798e0399370688fb252ee7c6064f522247ae756ad"
+    },
+    "llama-completion.exe": {
+      "bytes": 9216,
+      "sha256": "aaf0bba4723883b8a4f25e9d02bb23802cad1cc5f5cb2aab53098691bf7c4c0d"
+    },
+    "llama-quantize-impl.dll": {
+      "bytes": 137216,
+      "sha256": "a46a92fcd97eaf4db39a7460f48b744387ce257c02fa48f43f591f086d4f9f1a"
+    },
+    "ggml-cpu-zen4.dll": {
+      "bytes": 1615360,
+      "sha256": "7f257519148e3b81fc718acad0f7afcd381d2b429fe0032a1f97e365d7ff2db5"
+    },
+    "ggml-cpu-cascadelake.dll": {
+      "bytes": 1598976,
+      "sha256": "1db7a13737763d444c278ac218ad9dc5dc850e1fcd98bc07ece307ae6f64dda6"
+    },
+    "llama-bench-impl.dll": {
+      "bytes": 403968,
+      "sha256": "34e052bc21d7e81a174c4cb2f48aa93b26863a2fb6f326d70e17c732179b55ae"
+    },
+    "llama.dll": {
+      "bytes": 3311616,
+      "sha256": "48d2b52f4d6b2d7db2ca4698edbb95ecb4511b792396c566e1340668b6415a71"
+    },
+    "llama-server.exe": {
+      "bytes": 9216,
+      "sha256": "7e236243c9b670c6a49410c03186fd575c57a0efe3fd8a21d8727503d571d5b6"
+    },
+    "ggml-cpu-x64.dll": {
+      "bytes": 908288,
+      "sha256": "b1089f3ad0cc1363519c3583b033648cf471297bdd5482e72c71dcf5c5cb0765"
+    },
+    "ggml-cpu-cooperlake.dll": {
+      "bytes": 1608704,
+      "sha256": "482a40664f87b8e94bdab53c13b14fa6b722ffd743a7a7c4fa7d5cec6ed44852"
+    },
+    "llama-fit-params-impl.dll": {
+      "bytes": 43008,
+      "sha256": "b92509e2088e1fd2e4b0a3be809dc014019ed6430987ae6d30a2bae14ecf69ca"
+    },
+    "ggml-cpu-ivybridge.dll": {
+      "bytes": 1314816,
+      "sha256": "1792967edf602b0a459cbb519e71a3037fba5854ba273b8328467c9d9dc201f1"
+    },
+    "llama-mtmd-debug.exe": {
+      "bytes": 55808,
+      "sha256": "bff6e878ab5814fadc82509558b81b9c17b25fee708db2fb76695c99722db527"
+    },
+    "llama-fit-params.exe": {
+      "bytes": 9216,
+      "sha256": "c2bf85d263a04a73ed4af00e08a42296daac5a33255e31952e133b474848a494"
+    },
+    "ggml-cpu-icelake.dll": {
+      "bytes": 1606144,
+      "sha256": "c096a02ec4a9fecca14a14bd9ed5d6c9fa7569cc2a678b08dd1978646abe1e2a"
+    },
+    "llama-llava-cli.exe": {
+      "bytes": 27136,
+      "sha256": "1031f697b423794b145c38818d1350d22b07d6526aececbf84299a568a47184c"
+    },
+    "llama-quantize.exe": {
+      "bytes": 9216,
+      "sha256": "645013b453bd71f82c7849b8ceb57a745aab69fdf30fca022b20afba9cfcf3cf"
+    },
+    "cublas64_12.dll": {
+      "bytes": 100033536,
+      "sha256": "e40202fe4223c1cd2d2dce7beec59e1ed61c7801bd827309183be9b50e358f4c"
+    },
+    "cublasLt64_12.dll": {
+      "bytes": 473551360,
+      "sha256": "2a896460bef60ed57ef32b0875812f355a6984e671d638bb632f5e8c1d7a831f"
+    },
+    "cudart64_12.dll": {
+      "bytes": 553984,
+      "sha256": "d28e42265da7462162a54da6b7a99ea4fa2caf8139d862bb500db875d0b32dfc"
+    }
+  },
+  "runtime_version": "version: 0.6.0-dev (build 11429, commit d81235049)\nbuilt with Clang 20.1.8 for Windows x86_64",
+  "runtime_commit": "d81235049",
+  "models": [
+    {
+      "kind": "model",
+      "id": "qwen3",
+      "repository": "lmstudio-community/Qwen3-4B-Instruct-2507-GGUF",
+      "revision": "4edb920b6f14e3b9284d4502a6485103d72cde05",
+      "filename": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "url": "https://huggingface.co/lmstudio-community/Qwen3-4B-Instruct-2507-GGUF/resolve/4edb920b6f14e3b9284d4502a6485103d72cde05/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "bytes": 2497280448,
+      "sha256": "8cdb57cbb880d313736a9bc4e3d3d2485f145b5e19cf33783746e753e82641fc",
+      "path": "C:\\Users\\Public\\Documents\\ESTsoft\\CreatorTemp\\maintenance-llm-comparison-20261006\\Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "license": "Apache-2.0"
+    },
+    {
+      "kind": "model",
+      "id": "qwen35",
+      "repository": "lmstudio-community/Qwen3.5-4B-GGUF",
+      "revision": "f9f88ac3e234be915e23811a6d28ea287bdb927e",
+      "filename": "Qwen3.5-4B-Q4_K_M.gguf",
+      "url": "https://huggingface.co/lmstudio-community/Qwen3.5-4B-GGUF/resolve/f9f88ac3e234be915e23811a6d28ea287bdb927e/Qwen3.5-4B-Q4_K_M.gguf",
+      "bytes": 2707513696,
+      "sha256": "25082a7dd3776cc3c741c6347d3bd04523f05796607b3fbc32fa3a25dfa1418c",
+      "path": "C:\\Users\\Public\\Documents\\ESTsoft\\CreatorTemp\\maintenance-llm-comparison-20261006\\Qwen3.5-4B-Q4_K_M.gguf",
+      "license": "Apache-2.0"
+    }
+  ],
+  "server": "C:\\Users\\Public\\Documents\\ESTsoft\\CreatorTemp\\maintenance-llm-comparison-20261006\\runtime\\llama-server.exe",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "packages": "stdlib only; no installation",
+  "os": "Windows-10-10.0.19045-SP0",
+  "gpu_driver": "NVIDIA GeForce RTX 4060, 560.94, 8188",
+  "product_and_v1_baseline": {
+    "backend/tests/test_end_to_end_exceptions.py": "e54a0799bc6cf705b8b53513c5d85298ddb9cf1863e787507b3ac06259d06300",
+    "docs/phase-08-llm-interpretation/comparison-results/preflight-no-power.json": "89973700ad9e8193167a24977e4762ef5d2cd7b37dcbb2a5c709df307531fc63",
+    "docs/phase-08-llm-interpretation/comparison-results/schema-fixed.json": "230d2ed8d852d0c70d6755713c5751501529837c7b9466343e734d3f02a84c6a",
+    "docs/phase-08-llm-interpretation/comparison-results/schema-misconfigured.json": "b5ad6815229f774e07ced7b0f11b13903937725c30b9fd5509c9219e34c853bd",
+    "frontend/e2e/exception-flow.spec.ts": "e1a68bb5ec78deadbf608d8acfa0640cfcb13c082c952fbbd488af3d7cfec41a",
+    "frontend/e2e/flow-helpers.ts": "a07f1b58a63449fd9efd7cf83acb34a2a0cc042da084dfda1772e623ca48867e",
+    "frontend/e2e/run-sqlite.mjs": "3cd61e7de50de753554daf3c370f61b40bedc6a326489c4222730141b57723c5",
+    "frontend/e2e/sqlite-failure.spec.ts": "c73d856481579aeee474813790c6717d5597296a3745dc37a2979e4613ca22ce",
+    "tools/llm_comparison/README.md": "67fabd6a3a54e179718ec9676313e9dd079bfdbc63e2c27d7c0b4589c4e4851d",
+    "tools/llm_comparison/assets.json": "da33138fdc392d8aa4ac359fc6afb4717da11a5b64ff6c92c36f36c3db155dff",
+    "tools/llm_comparison/check_validator.py": "ed00e20ca33f084c9b428b4b2361e3d47603c0a5f7bd55e7f4b2701e812c482e",
+    "tools/llm_comparison/fixtures.json": "aa1a0d3b17b7b1769e63279ee74e977e8a560b8c87fdba2a874664c889f26a3d",
+    "tools/llm_comparison/make_fixtures.py": "1e23e6e16da58625df29261f8c3374d183325b04c14a13fa39caea2c7e80ae4e",
+    "tools/llm_comparison/prepare_assets.py": "5b3184221accb8de9ee00d5c5048ef0b61751f8484eabbeefcf635c4acb58639",
+    "tools/llm_comparison/prompt.txt": "e7a18bfc2fc111377f0062c8574a32fda67436cc552e1baf4bd679c174dd902d",
+    "tools/llm_comparison/run_comparison.py": "3924030d1852ec25e6ea0052dac4189a03bbaaa686c497d70a2b107e2062acfa",
+    "tools/llm_comparison/schema.json": "4a6a40f34e08c3a808747d7f284b9749a911f077f7e18bf7e9fdf62f906e7cd1",
+    "backend/.python-version": "f50159fad3f4319868eb38717b91d55843c41e9803014c8de05e116a6d0bcfdc",
+    "backend/README.md": "7f8b0d3213b6686e00f484e18595f58eed49845e8d8516a361396c361dd8b46e",
+    "backend/pyproject.toml": "e9bdeadce32d1a316ca78a059346406825e8bbbb9e8f6f071c07f56440ec5def",
+    "backend/requirements.lock.txt": "03b8b4b58c05aee8cade5d820946ae14c5e5dbaac03ab0c848101313a900392d",
+    "backend/src/maintenance_platform/__init__.py": "82875e69f53f6886f1cf24ab8393888363c3d25f8c8e245a9fbedbecb97b4f53",
+    "backend/src/maintenance_platform/app.py": "ec60451e51a02c2e0c2caea3b288a8a77e75eea331537ccb3dfc85261f5ae91c",
+    "backend/src/maintenance_platform/contracts/__init__.py": "65e6ea74f493ce0f6cd28f9a3b5eba76470993e4ddec3c0fd2d16517e5572aba",
+    "backend/src/maintenance_platform/contracts/base.py": "29c8795433279c9360aaa4316dbfe79f10e51c4addd501be1de1422824363960",
+    "backend/src/maintenance_platform/contracts/domain.py": "761fdcb80f3df824f8f4c755443aed8b1ab0929748c3979464447b31f1008151",
+    "backend/src/maintenance_platform/contracts/enums.py": "db942474992f3c68d89d0037bbb53570ad10cc2e3fdb07e16c3229d699292c4d",
+    "backend/src/maintenance_platform/contracts/errors.py": "1b0d7b54e921255d98bd48187348291fc43208315028c2123d94fc13297afd4d",
+    "backend/src/maintenance_platform/contracts/transport.py": "3cd5f8973323d707622fe11a1f866a05befe0c515c7088bd5b82abbfd6c038bc",
+    "backend/src/maintenance_platform/knowledge/__init__.py": "7c2c55e2134e275bf17ea5f148e5f9f2ce21a16fe5c5c32a953db27527951a37",
+    "backend/src/maintenance_platform/knowledge/create_catalog.py": "855c6a5e40cd226d5f5f480cdb217f9faea8d17283b64175cefbcecd49ddd256",
+    "backend/src/maintenance_platform/knowledge/repository.py": "a6919c082db0dc3c7e081eb8233cc7728d44a6f45d9146395ab49503360db2bc",
+    "backend/src/maintenance_platform/knowledge/sqlite_repository.py": "9fa984d4e90244380975bf042940290ad4e428c5a96a4c50d5112cd250f8df60",
+    "backend/src/maintenance_platform/rules/__init__.py": "5394a54034156a046a200827ac564d4ef8cc8096d0bbf13e9ece1cf5d65cac09",
+    "backend/src/maintenance_platform/rules/knowledge.py": "9fb367b63219adc272aa2a324686f7799cd62585a112dbe7fdecc5c6f7d8de0c",
+    "backend/src/maintenance_platform/rules/policy.py": "b5f904f258c71d9b72b4591370c08cb54ee652cc1ea53f9f7bb75f8b5cbfaa0c",
+    "backend/src/maintenance_platform/rules/report.py": "b7ff7ca43dbb2024b5d23c450741651d9cf0b081a471a62ac805a67cafc65f88",
+    "backend/src/maintenance_platform/rules/session.py": "697a86b5c1dc5f73ae479e340f63b38ba07d1fbdb9d45cc10a1fe0ef563e05ae",
+    "backend/src/maintenance_platform/services/__init__.py": "7bc59793c3f782c1dcce922ed635cc6a404ae50ffe11444580e8ad13d27a3a7d",
+    "backend/src/maintenance_platform/services/payloads.py": "97975526b065c608275ca4666c32fb5cbf4e5aa7d6f93b07f188e2aecf15d1d7",
+    "backend/src/maintenance_platform/services/session_projection.py": "ba2587527c5054f891f379fb738ab04ce8feee91194501f31b15c2e82fa298cb",
+    "backend/src/maintenance_platform/services/session_service.py": "a355e30fcaa4ddcb5c9fb6e62ef99268524e4733a065b5a5251167a35e297b26",
+    "backend/src/maintenance_platform/store/__init__.py": "9d1d296b4885a317ffd60993059907038d86121f4836be23d0a029079bbf24b3",
+    "backend/src/maintenance_platform/store/memory.py": "d083d4763cdab41d977efdc9f5e7bbf9748899a52d9c73d1931a43eee1a33230",
+    "backend/tests/test_api.py": "c8574a27246545734539fdf4a834e67b85a5c178fe8036869a3851c76680dfce",
+    "backend/tests/test_domain_contracts.py": "3803996a9205bb32b7d9f80991b8006e8e865064d6a07c58eee85e88e6ff9f5f",
+    "backend/tests/test_environment.py": "52cf64867e3e8cc97740b1f97f246bdb4f8812b75bec9bf871305f1e077f553b",
+    "backend/tests/test_integration_foundation.py": "ecaf869bb87f75bb30d0fe5114e657812e8a0c37473f269802ff0ee5ba791ecb",
+    "backend/tests/test_knowledge_integration.py": "c7bd402d0770f342c716d9498e26847b6e5ed399fcf7b35609d9c6ae1c80bfd3",
+    "backend/tests/test_knowledge_rules.py": "9f3c0765a3340a9ccb9f72661ebe1157836f106d06a4e5230c4a6d0c04258ea7",
+    "backend/tests/test_phase5_contract_audit.py": "987d1ee393233a88b85adc2c773eff3907759da900c5813508b551f339486704",
+    "backend/tests/test_policy_rules.py": "258f495df7c61370ecba224be0401bd8fe51c203284254f4fe31d6ad15e69a2e",
+    "backend/tests/test_report_rules.py": "bd30244ec606828c3d73bcb964394395bb62930d6b6f1b9b3a00892f9596edb1",
+    "backend/tests/test_review_regressions.py": "e8617e08a7fb97bde53aab55c603d8d1c33574a3e97693e97d7c43fbc5f175d2",
+    "backend/tests/test_session_rules.py": "f1bd99c834c5ce808dd1a005941648bc80c43a97f35ffeba201e7567b8e63127",
+    "backend/tests/test_session_store.py": "7113b03c7c8bc7d8233f2e2d53a3eda2686b02616dace93f9bf7bb7242181488",
+    "backend/tests/test_sqlite_knowledge_repository.py": "a277c1e909406dde10b4e2a73bdcf98f07b7e68c15166e4b467f59904d552206",
+    "backend/tests/test_transport_contracts.py": "629f569a324363dc029aef7188c7861ed4f355f324b1b93b276a4ddf6625af7f",
+    "frontend/README.md": "11521c2b0aa65afb7790c0ed46c91e3957517b7a9e6a74cfce0dd90ce86b8a2d",
+    "frontend/e2e/core-flow.spec.ts": "1ac7f01806dd8a93aa32a56cc8697e8594d62f2e9d6b1aae96026d90a443fab5",
+    "frontend/e2e/knowledge-flow.spec.ts": "b17ee44cc321cc7b26604866172bf1e51470782db2f362b0afdf4a881a48fae7",
+    "frontend/e2e/situation-flow.spec.ts": "650e1fd17f9f76e316c7d098d6086d75db4b64e6450308e621f00be35bd22851",
+    "frontend/eslint.config.js": "6e083da5bafc39f3c6e57b538a18140ccee4df119ed0b21f8b20992a0027b893",
+    "frontend/index.html": "b0e07d89fbdc5a1ac540fa9fb0dbb84157511db6a026963c637acbb025f9a633",
+    "frontend/package.json": "114cb60c140abe3aca2cefe74e4ad8dbeb0d52be508d1ec6772ce26e5b8a8898",
+    "frontend/playwright.config.ts": "bfe6d0660a06774e1d3da7b94afea60b31fcb8fed10793a758bfc772a2b68ebb",
+    "frontend/pnpm-lock.yaml": "1d93abead0a9c72b0f89eb912611e60b14f642a3af923d0df76328522755474b",
+    "frontend/pnpm-workspace.yaml": "2d4dfe54298236064425efd615267c571fe2f027ba9f2ccdbe8381b4423118e8",
+    "frontend/src/App.test.tsx": "16d81b87b8f528ab85c0a964c21112f0ef1ab8c112ea7daf48894de75441edc5",
+    "frontend/src/App.tsx": "181c2898727ae11d87f3f455198f6d4ecd45d8a5fcc5eaa6488af0f075726f32",
+    "frontend/src/ConnectionApp.tsx": "e26265b8f6bcf4e12bb4c8c66c33ee62b0e223ac10dcfe020d0de28b3cf4ce05",
+    "frontend/src/api/client.ts": "cbfce348f21cee8cead98d56bdc7bb001e6db4cd119bc9b6c7c0ef9a3e36fd68",
+    "frontend/src/api/contracts.ts": "7a6fb83a32a0f72734fe424cfb19f662f5ba321f47b25c9663ab8d97f45f6f90",
+    "frontend/src/api/foundation.test.ts": "c339b39f7678973d5668eba38d7ffe230f53a493a27df2418ad640d562c45f7c",
+    "frontend/src/api/sessionAdapter.ts": "4f29ff15cb2d6087246f999e9618e21d8a07cc68922bbf00dfe1ea47003bdbcd",
+    "frontend/src/knowledge/KnowledgeWorkspace.tsx": "f97c6271272bbcda4def6443302f8d5a675724158dd052a01ac47821fc5d132a",
+    "frontend/src/knowledge/model.test.ts": "7ccd5d737d2d4ba376783e211172e048a9ebda90f3f75b52478589cfab9caab0",
+    "frontend/src/knowledge/model.ts": "cd874280c834405620d9f9bdc1d26b821bbb4ec235d9cc918e3b5bd524440e0a",
+    "frontend/src/main.tsx": "77aaa85d0a532963cd63d1c6171a833f73b608dd83b4085f855b279dbe922939",
+    "frontend/src/mockAdapter.ts": "6725a10e962187d02c5252d9826b8f110b5a01ff5a917ea38cb3263481c798e2",
+    "frontend/src/mockData.ts": "14d701e5312afa31876ebca8c3e322f5a92ab7764a267ce6cc919dea100d4b8b",
+    "frontend/src/model.test.ts": "79c15fc8284707239df58a53d58f490948b8f097e88d9da5801be95adfd88db5",
+    "frontend/src/model.ts": "b3602a785b5a0a30387bc0010c1493a453bb49821d376c954900b1c0e4164978",
+    "frontend/src/situation/SituationWorkspace.tsx": "c868df459bc314650fce8f60425e24308e5671061ecdd42c3e3e38ed23d70b6d",
+    "frontend/src/situation/model.test.ts": "3b48bcb449f933d46871bbe79138aa7829a9bc184eeddb4bde98dc748610b64d",
+    "frontend/src/situation/model.ts": "edc9a09abecfada02b995af00fba89c083e91e0b72afd418e9bb00d870c6329e",
+    "frontend/src/styles.css": "654019b9f9ee626c0bb30944cf6e3d461569892ef8b362488b41fb16f82b71f0",
+    "frontend/src/test/setup.ts": "4c7461e4d5a6d9533c4952a076cf0991a83c9f7271008bba1c980158064812b5",
+    "frontend/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "frontend/tsconfig.app.json": "ba158a678c61d303fd5f1548c74f44f6075612831acd726317833e1dcf4a5451",
+    "frontend/tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "frontend/tsconfig.node.json": "6c148c93344e9230a590ec182aaf34bae445028558cf6b2ad56f0ec7c13e8560",
+    "frontend/vite.config.ts": "3e8b50a5233c7328617c98de12010781de6d16bbece295205e4c7bc81eaf493d"
+  },
+  "scope": "8-2 standalone synthetic interpretation only",
+  "energy": "unmeasured",
+  "network_audit": "offline runtime and proxy-free authenticated loopback; no OS-wide capture",
+  "report_version": "v2.1",
+  "seeds": [
+    11,
+    22
+  ],
+  "sample_interval_seconds": 0.5,
+  "limits": {
+    "context": 4096,
+    "input_tokens": 2560,
+    "output_tokens": 1024,
+    "startup_seconds": 30,
+    "generation_seconds": 45,
+    "cleanup_seconds": 5,
+    "total_seconds": 80,
+    "gpu_delta_mib": 5120,
+    "gpu_total_mib": 7168,
+    "ram_ws_gib": 10,
+    "free_ram_gib": 8
+  },
+  "order": "G1 both; G2 paired 2 probes; G3 P2-001/003/005/007/009/012 seed11; G4 remainder seed11 then all seed22; first model alternates"
+}

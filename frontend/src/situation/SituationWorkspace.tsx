@@ -7,12 +7,12 @@ import {
   type AnswerDraft, type IntakeDraft, type TimeDraft,
 } from './model'
 
-function Field({ label, help, children }: { label: string; help?: string; children: (id: string) => ReactNode }) {
+export function Field({ label, help, children }: { label: string; help?: string; children: (id: string) => ReactNode }) {
   const id = useId()
   return <div className="connected-field"><label className="field-label" htmlFor={id}>{label}</label>
     {help && <span id={`${id}-help`} className="field-help">{help}</span>}{children(id)}</div>
 }
-function TimeFields({ label, draft, set }: { label: string; draft: TimeDraft; set: (draft: TimeDraft) => void }) {
+export function TimeFields({ label, draft, set }: { label: string; draft: TimeDraft; set: (draft: TimeDraft) => void }) {
   return <div className="time-fields">
     <Field label={`${label} 정확도`}>{id => <select id={id} className="field-control" value={draft.kind} onChange={e => set({ kind: e.target.value as TimeDraft['kind'], value: '' })}>
       <option value="">선택해 주세요</option><option value="exact">정확한 시각</option><option value="approximate">대략적인 시각</option><option value="unknown">시각 미확인</option>
@@ -24,18 +24,19 @@ function TimeFields({ label, draft, set }: { label: string; draft: TimeDraft; se
 }
 function localError(error: unknown) { return error instanceof DraftError ? error.hint : '서버 객체를 확인하지 못했습니다. 현재 상태를 다시 확인해 주세요.' }
 
-function IntakeForm({ intake, disabled, onSubmit, onCancel }: {
+export function IntakeForm({ intake, disabled, onSubmit, onCancel, source, extraContent, title, submitLabel }: {
   intake: WireObject | null; disabled: boolean; onSubmit: (payload: WireObject) => void; onCancel?: () => void
+  source?: string; extraContent?: ReactNode; title?: string; submitLabel?: string
 }) {
-  const [draft, setDraft] = useState<IntakeDraft>(() => intakeDraft(intake))
+  const [draft, setDraft] = useState<IntakeDraft>(() => ({ ...intakeDraft(intake), ...(source !== undefined ? { narrative: source } : {}) }))
   const [hint, setHint] = useState('')
   const update = <K extends keyof IntakeDraft>(key: K, value: IntakeDraft[K]) => setDraft(prev => ({ ...prev, [key]: value }))
   return <section className="content-card connected-intake">
-    <h2 data-screen-title tabIndex={-1}>{intake ? '접수 정보 수정' : '상황 입력'}</h2>
+    <h2 data-screen-title tabIndex={-1}>{title ?? (intake ? '접수 정보 수정' : '상황 입력')}</h2>
     <p className="field-help">해수 냉각 스트레이너의 관찰 내용을 기록합니다. 원인·정상 여부를 판정하지 않습니다. 선박명·개인 이름·실제 장비 태그는 입력하지 마세요.</p>
     <form noValidate onSubmit={e => { e.preventDefault(); try { const payload = intakePayload(draft); setHint(''); onSubmit(payload) } catch (error) { setHint(localError(error)) } }}>
       <fieldset disabled={disabled} className="connected-fieldset">
-        <Field label="관찰한 내용" help="자연어는 그대로 전달됩니다. 현상·계측값을 자동 추출하지 않습니다.">{id => <textarea id={id} className="field-control" rows={4} value={draft.narrative} onChange={e => update('narrative', e.target.value)} />}</Field>
+        <Field label="관찰한 내용" help={source !== undefined ? '해석에 사용한 원문입니다. 내용을 바꾸려면 원문 수정·다시 해석을 선택하세요.' : '자연어는 그대로 전달됩니다. 현상·계측값을 자동 추출하지 않습니다.'}>{id => <textarea id={id} className="field-control" rows={4} readOnly={source !== undefined} value={draft.narrative} onChange={e => update('narrative', e.target.value)} />}</Field>
         <div className="field-grid">
           <Field label="관찰자 역할">{id => <select id={id} className="field-control" value={draft.role} onChange={e => update('role', e.target.value)}>
             <option value="">선택해 주세요</option>{['초급 기관사', '당직 기관사', '책임 기관사', '기타 기관 업무 역할'].map(role => <option key={role}>{role}</option>)}
@@ -57,8 +58,9 @@ function IntakeForm({ intake, disabled, onSubmit, onCancel }: {
           </select>}</Field>
         </div>
         {(draft.safety === 'observed' || draft.immediate === 'yes') && <p className="alert alert--warning" role="note">위험 우려를 표시했습니다. 현장 안전과 책임자 보고를 우선하세요. 아직 서버의 보류 판정은 받지 않았습니다.</p>}
+        {extraContent}
         {hint && <p className="alert alert--error" role="alert">{hint}</p>}
-        <div className="form-actions"><button className="button button--primary" type="submit">{intake ? '접수 수정 제출' : '상황 제출'}</button>
+        <div className="form-actions"><button className="button button--primary" type="submit">{submitLabel ?? (intake ? '접수 수정 제출' : '상황 제출')}</button>
           {onCancel && <button type="button" className="button button--ghost" onClick={onCancel}>질문으로 돌아가기</button>}
         </div>
       </fieldset>
@@ -66,7 +68,7 @@ function IntakeForm({ intake, disabled, onSubmit, onCancel }: {
   </section>
 }
 
-function AnswerFields({ label, draft, set }: { label: string; draft: AnswerDraft; set: (draft: AnswerDraft) => void }) {
+export function AnswerFields({ label, draft, set }: { label: string; draft: AnswerDraft; set: (draft: AnswerDraft) => void }) {
   const update = <K extends keyof AnswerDraft>(key: K, value: AnswerDraft[K]) => set({ ...draft, [key]: value })
   return <>
     <Field label={`${label} 답변 상태`}>{id => <select id={id} className="field-control" value={draft.resolution} onChange={e => set({ ...emptyAnswer(), resolution: e.target.value as AnswerDraft['resolution'] })}>
@@ -98,7 +100,7 @@ function AnswerFields({ label, draft, set }: { label: string; draft: AnswerDraft
 export function Observation({ observation, snapshot }: { observation: WireObject; snapshot: Snapshot }) {
   const completed = snapshot.followups.find(q => Array.isArray(q.observation_refs) && q.observation_refs.includes(observation.observation_id))
   return <div className="connected-observation"><dt>{fieldLabels[observation.field_key as string] ?? '지원하지 않는 항목'}</dt>
-    <dd><span className="quality-tag">{completed?.response_state === 'unavailable' ? '현재 확인 불가' : qualityLabels[observation.quality_state as string]}</span>
+    <dd><span className="quality-tag">{snapshot.resolution_refs?.[observation.observation_id as string] === 'unavailable' || completed?.response_state === 'unavailable' ? '현재 확인 불가' : qualityLabels[observation.quality_state as string]}</span>
       <span>{displayValue(observation.value)}{observation.value_kind === 'number' && <> {String(observation.unit)} · {String(observation.measurement_point)} · {displayValue(observation.observed_time)}</>}</span>
     </dd></div>
 }

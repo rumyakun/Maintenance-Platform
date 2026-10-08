@@ -1,4 +1,6 @@
-import { useEffect, useId, useState, type ReactNode } from 'react'
+import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { InterpretationPanel } from '../interpretation/InterpretationPanel'
+import type { Target } from '../interpretation/contracts'
 import { reportSections, type Snapshot, type WireObject } from '../api/contracts'
 import type { ConnectionState, SessionAdapter } from '../api/sessionAdapter'
 import { Observation, SituationWorkspace } from '../situation/SituationWorkspace'
@@ -119,6 +121,7 @@ function Report({ snapshot, adapter, disabled, allowed }: { snapshot: Snapshot; 
 
 type View = 'situation' | 'knowledge' | 'evidence' | 'report'
 export function ConnectedWorkspace({ adapter, state }: { adapter: SessionAdapter; state: ConnectionState }) {
+  const interpretation = useSyncExternalStore(adapter.interpretation.subscribe, adapter.interpretation.getState)
   const [navigation, setNavigation] = useState<{ key: string; view: View; matchId?: string } | null>(null)
   const session = state.response?.session, snapshot = state.snapshot, key = workspaceKey(snapshot)
   useEffect(() => {
@@ -139,6 +142,9 @@ export function ConnectedWorkspace({ adapter, state }: { adapter: SessionAdapter
     if (next.phase === 'ready' && next.snapshot?.matches.some(m => m.match_id === card.match_id)) setNavigation({ key: workspaceKey(next.snapshot), view: 'evidence', matchId: card.match_id as string })
   }
   const selectedCard = snapshot?.matches.find(m => m.match_id === navigation?.matchId)
+  const target: Target | null = view === 'situation' && !snapshot?.intake && session.state_code === 'N-01' && session.current_flow === 'situation'
+    ? 'situation_intake' : view === 'knowledge' && mode === 'direct' && ['N-01', 'E-03', 'E-04', 'E-05'].includes(session.state_code)
+      ? 'direct_search' : view === 'knowledge' && confirmed && ['N-03', 'N-04', 'E-03', 'E-04', 'E-05'].includes(session.state_code) ? 'summary_search' : null
   return <>
     {confirmed && <nav className="workspace-nav" aria-label="현재 상황의 화면 이동">
       <button className="button button--ghost" disabled={disabled} onClick={() => navigate('situation')}>상황 요약 보기</button>
@@ -147,8 +153,9 @@ export function ConnectedWorkspace({ adapter, state }: { adapter: SessionAdapter
       {snapshot.report_draft && allowed.includes('review_draft') && <button className="button button--ghost" disabled={disabled} onClick={() => navigate('report')}>현재 초안 보기</button>}
       {allowed.includes('edit_situation') && view !== 'situation' && <button className="button button--ghost" disabled={disabled} onClick={() => { void adapter.operate('revise_situation', {}, 'SC-04') }}>상황 수정</button>}
     </nav>}
-    {view === 'situation' && <SituationWorkspace adapter={adapter} state={state} />}
-    {view === 'knowledge' && <Search key={snapshot?.knowledge_query?.query_id as string ?? 'empty-search'} snapshot={snapshot} mode={mode} disabled={disabled} allowed={allowed}
+    <InterpretationPanel adapter={adapter} target={target} snapshot={snapshot} />
+    {interpretation.phase === 'closed' && view === 'situation' && <SituationWorkspace adapter={adapter} state={state} />}
+    {interpretation.phase === 'closed' && view === 'knowledge' && <Search key={snapshot?.knowledge_query?.query_id as string ?? 'empty-search'} snapshot={snapshot} mode={mode} disabled={disabled} allowed={allowed}
       onSubmit={payload => { void adapter.operate('search_knowledge', payload, 'SC-05') }} onOpen={card => { void openEvidence(card) }} />}
     {view === 'evidence' && snapshot && selectedCard && <Evidence key={selectedCard.match_id as string} snapshot={snapshot} card={selectedCard} adapter={adapter} disabled={disabled} allowed={allowed} onBack={() => navigate('knowledge')} />}
     {view === 'report' && snapshot && <Report key={snapshot.report_draft?.draft_id as string ?? 'no-draft'} snapshot={snapshot} adapter={adapter} disabled={disabled} allowed={allowed} />}

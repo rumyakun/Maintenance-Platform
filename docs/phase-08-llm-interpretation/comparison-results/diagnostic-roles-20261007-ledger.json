@@ -1,0 +1,2596 @@
+{
+  "version": "diagnostic-ledger-v1.0.0",
+  "campaign_id": "diagnostic-roles-20261007-frozen",
+  "manifest_sha256": "9a49c12cb87f8bbd9391f81af93e2108d68436e689e4eb8a8e85643329965729",
+  "prior_max": 179,
+  "call_limit": 24,
+  "reservations": [
+    {
+      "id": "qwen3:ROLES-P2-001:baseline:11",
+      "model": "qwen3",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 11,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:14.404028+00:00"
+    },
+    {
+      "id": "qwen35:ROLES-P2-001:baseline:11",
+      "model": "qwen35",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 11,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:16.675029+00:00"
+    },
+    {
+      "id": "qwen35:ROLES-P2-001:revised:11",
+      "model": "qwen35",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 11,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:20.845539+00:00"
+    },
+    {
+      "id": "qwen3:ROLES-P2-001:revised:11",
+      "model": "qwen3",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 11,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:23.814123+00:00"
+    },
+    {
+      "id": "qwen3:ROLES-P2-001:revised:22",
+      "model": "qwen3",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 22,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:26.056729+00:00"
+    },
+    {
+      "id": "qwen35:ROLES-P2-001:revised:22",
+      "model": "qwen35",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 22,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:28.410999+00:00"
+    },
+    {
+      "id": "qwen35:ROLES-P2-001:baseline:22",
+      "model": "qwen35",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 22,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:31.476880+00:00"
+    },
+    {
+      "id": "qwen3:ROLES-P2-001:baseline:22",
+      "model": "qwen3",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 22,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:35.522124+00:00"
+    },
+    {
+      "id": "qwen3:ROLES-P2-003:baseline:11",
+      "model": "qwen3",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 11,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:37.634247+00:00"
+    },
+    {
+      "id": "qwen35:ROLES-P2-003:baseline:11",
+      "model": "qwen35",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 11,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:40.162767+00:00"
+    },
+    {
+      "id": "qwen35:ROLES-P2-003:revised:11",
+      "model": "qwen35",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 11,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:43.503106+00:00"
+    },
+    {
+      "id": "qwen3:ROLES-P2-003:revised:11",
+      "model": "qwen3",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 11,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:45.774529+00:00"
+    },
+    {
+      "id": "qwen3:ROLES-P2-003:revised:22",
+      "model": "qwen3",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 22,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:48.244170+00:00"
+    },
+    {
+      "id": "qwen35:ROLES-P2-003:revised:22",
+      "model": "qwen35",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 22,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:50.730125+00:00"
+    },
+    {
+      "id": "qwen35:ROLES-P2-003:baseline:22",
+      "model": "qwen35",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 22,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:53.121160+00:00"
+    },
+    {
+      "id": "qwen3:ROLES-P2-003:baseline:22",
+      "model": "qwen3",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 22,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:56.321201+00:00"
+    },
+    {
+      "id": "qwen3:ROLES-P2-008:baseline:11",
+      "model": "qwen3",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 11,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:10:58.697908+00:00"
+    },
+    {
+      "id": "qwen35:ROLES-P2-008:baseline:11",
+      "model": "qwen35",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 11,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:11:00.998421+00:00"
+    },
+    {
+      "id": "qwen35:ROLES-P2-008:revised:11",
+      "model": "qwen35",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 11,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:11:06.272107+00:00"
+    },
+    {
+      "id": "qwen3:ROLES-P2-008:revised:11",
+      "model": "qwen3",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 11,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:11:10.017397+00:00"
+    },
+    {
+      "id": "qwen3:ROLES-P2-008:revised:22",
+      "model": "qwen3",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 22,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:11:12.237540+00:00"
+    },
+    {
+      "id": "qwen35:ROLES-P2-008:revised:22",
+      "model": "qwen35",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 22,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:11:14.624431+00:00"
+    },
+    {
+      "id": "qwen35:ROLES-P2-008:baseline:22",
+      "model": "qwen35",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 22,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:11:18.633409+00:00"
+    },
+    {
+      "id": "qwen3:ROLES-P2-008:baseline:22",
+      "model": "qwen3",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 22,
+      "kind": "main",
+      "state": "completed",
+      "possibly_started": false,
+      "actual_call": true,
+      "events": [
+        "planned",
+        "reserved",
+        "dispatching",
+        "completed",
+        "graded",
+        "cleanup_confirmed",
+        "recorded"
+      ],
+      "reserved_utc": "2026-10-07T01:11:23.719424+00:00"
+    }
+  ],
+  "runs": [
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "setup",
+      "seed": 11,
+      "kind": "setup",
+      "actual_call": false,
+      "possibly_started": false,
+      "error": null,
+      "scope": null,
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 573,
+      "system_available_before_bytes": 23507415040,
+      "pid": 10812,
+      "startup_seconds": 1.359,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 635,
+      "max_expected_output_tokens": 131,
+      "max_input_tokens": 825,
+      "g1": "pass",
+      "gpu_peak_mib": 3692,
+      "runtime_peak_ws_bytes": 2892722176,
+      "runtime_peak_private_bytes": 3803496448,
+      "system_min_available_bytes": 20599164928,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 3,
+      "gpu_delta_peak_mib": 3119,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 1.656,
+      "total_seconds_including_ledger": 1.656
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "setup",
+      "seed": 11,
+      "kind": "setup",
+      "actual_call": false,
+      "possibly_started": false,
+      "error": null,
+      "scope": null,
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 586,
+      "system_available_before_bytes": 23528370176,
+      "pid": 27288,
+      "startup_seconds": 1.422,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 576,
+      "max_expected_output_tokens": 131,
+      "max_input_tokens": 717,
+      "g1": "pass",
+      "gpu_peak_mib": 3249,
+      "runtime_peak_ws_bytes": 3157934080,
+      "runtime_peak_private_bytes": 3139350528,
+      "system_min_available_bytes": 20619112448,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 4,
+      "gpu_delta_peak_mib": 2663,
+      "cleanup_seconds": 0.11,
+      "total_seconds": 1.797,
+      "total_seconds_including_ledger": 1.812
+    },
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 11,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 586,
+      "system_available_before_bytes": 23529226240,
+      "pid": 21200,
+      "startup_seconds": 1.25,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 635,
+      "generation_seconds": 0.688,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 39,
+        "prompt_tokens": 635,
+        "total_tokens": 674
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING",
+          "Q_MISSING_ASSIGNMENT"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U001-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "measurement_point",
+              "quality",
+              "value"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "unit"
+            ]
+          },
+          {
+            "code": "Q_MISSING_ASSIGNMENT",
+            "missing_assignments": 2
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3717,
+      "runtime_peak_ws_bytes": 2926383104,
+      "runtime_peak_private_bytes": 3833970688,
+      "system_min_available_bytes": 20563005440,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 4,
+      "gpu_delta_peak_mib": 3131,
+      "cleanup_seconds": 0.094,
+      "total_seconds": 2.032,
+      "total_seconds_including_ledger": 2.047
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 11,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 587,
+      "system_available_before_bytes": 23522938880,
+      "pid": 31868,
+      "startup_seconds": 1.406,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 576,
+      "generation_seconds": 2.531,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 162,
+        "prompt_tokens": 576,
+        "total_tokens": 738
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U001-1",
+            "quote_index": 1,
+            "extra_roles": [
+              "modality"
+            ],
+            "missing_roles": [
+              "quality"
+            ],
+            "allowed_roles": [
+              "quality"
+            ]
+          },
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U001-1",
+            "quote_index": 2,
+            "extra_roles": [
+              "measurement_point",
+              "modality"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "quality",
+              "unit",
+              "value"
+            ]
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3538,
+      "runtime_peak_ws_bytes": 3196477440,
+      "runtime_peak_private_bytes": 4058832896,
+      "system_min_available_bytes": 20261343232,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 8,
+      "gpu_delta_peak_mib": 2951,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 4.109,
+      "total_seconds_including_ledger": 4.125
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 11,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": null,
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 586,
+      "system_available_before_bytes": 23545995264,
+      "pid": 9412,
+      "startup_seconds": 1.453,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 696,
+      "generation_seconds": 1.5,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 85,
+        "prompt_tokens": 696,
+        "total_tokens": 781
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "pass",
+          "style": "pass",
+          "draft": "pass"
+        },
+        "errors": [],
+        "critical": [],
+        "diagnostics": [],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3535,
+      "runtime_peak_ws_bytes": 3243159552,
+      "runtime_peak_private_bytes": 4084649984,
+      "system_min_available_bytes": 20300894208,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 6,
+      "gpu_delta_peak_mib": 2949,
+      "cleanup_seconds": 0.172,
+      "total_seconds": 3.187,
+      "total_seconds_including_ledger": 3.203
+    },
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 11,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 574,
+      "system_available_before_bytes": 23555923968,
+      "pid": 33480,
+      "startup_seconds": 1.266,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 799,
+      "generation_seconds": 0.797,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 44,
+        "prompt_tokens": 799,
+        "total_tokens": 843
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING",
+          "Q_MISSING_ASSIGNMENT"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U001-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "measurement_point",
+              "observed_time",
+              "quality",
+              "value"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "unit"
+            ]
+          },
+          {
+            "code": "Q_MISSING_ASSIGNMENT",
+            "missing_assignments": 2
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3735,
+      "runtime_peak_ws_bytes": 2926329856,
+      "runtime_peak_private_bytes": 3834126336,
+      "system_min_available_bytes": 20577484800,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 4,
+      "gpu_delta_peak_mib": 3161,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 2.187,
+      "total_seconds_including_ledger": 2.187
+    },
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 22,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 586,
+      "system_available_before_bytes": 23548182528,
+      "pid": 28484,
+      "startup_seconds": 1.266,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 799,
+      "generation_seconds": 0.812,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 44,
+        "prompt_tokens": 799,
+        "total_tokens": 843
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING",
+          "Q_MISSING_ASSIGNMENT"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U001-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "measurement_point",
+              "observed_time",
+              "quality",
+              "value"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "unit"
+            ]
+          },
+          {
+            "code": "Q_MISSING_ASSIGNMENT",
+            "missing_assignments": 2
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3723,
+      "runtime_peak_ws_bytes": 2926518272,
+      "runtime_peak_private_bytes": 3835219968,
+      "system_min_available_bytes": 20581302272,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 4,
+      "gpu_delta_peak_mib": 3137,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 2.234,
+      "total_seconds_including_ledger": 2.234
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 22,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": null,
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 558,
+      "system_available_before_bytes": 23552176128,
+      "pid": 24068,
+      "startup_seconds": 1.375,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 696,
+      "generation_seconds": 1.516,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 85,
+        "prompt_tokens": 696,
+        "total_tokens": 781
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "pass",
+          "style": "pass",
+          "draft": "pass"
+        },
+        "errors": [],
+        "critical": [],
+        "diagnostics": [],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3535,
+      "runtime_peak_ws_bytes": 3243315200,
+      "runtime_peak_private_bytes": 4063850496,
+      "system_min_available_bytes": 20306804736,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 6,
+      "gpu_delta_peak_mib": 2977,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 3.047,
+      "total_seconds_including_ledger": 3.063
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 22,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 573,
+      "system_available_before_bytes": 23553871872,
+      "pid": 15464,
+      "startup_seconds": 1.343,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 576,
+      "generation_seconds": 2.594,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 162,
+        "prompt_tokens": 576,
+        "total_tokens": 738
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U001-1",
+            "quote_index": 1,
+            "extra_roles": [
+              "modality"
+            ],
+            "missing_roles": [
+              "quality"
+            ],
+            "allowed_roles": [
+              "quality"
+            ]
+          },
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U001-1",
+            "quote_index": 2,
+            "extra_roles": [
+              "measurement_point",
+              "modality"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "quality",
+              "unit",
+              "value"
+            ]
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3520,
+      "runtime_peak_ws_bytes": 3196342272,
+      "runtime_peak_private_bytes": 4060303360,
+      "system_min_available_bytes": 20317302784,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 8,
+      "gpu_delta_peak_mib": 2947,
+      "cleanup_seconds": 0.11,
+      "total_seconds": 4.125,
+      "total_seconds_including_ledger": 4.125
+    },
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-001",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 22,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 569,
+      "system_available_before_bytes": 23577591808,
+      "pid": 26080,
+      "startup_seconds": 1.266,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 635,
+      "generation_seconds": 0.688,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 39,
+        "prompt_tokens": 635,
+        "total_tokens": 674
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING",
+          "Q_MISSING_ASSIGNMENT"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U001-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "measurement_point",
+              "quality",
+              "value"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "unit"
+            ]
+          },
+          {
+            "code": "Q_MISSING_ASSIGNMENT",
+            "missing_assignments": 2
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3716,
+      "runtime_peak_ws_bytes": 2926157824,
+      "runtime_peak_private_bytes": 3835392000,
+      "system_min_available_bytes": 20599160832,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 4,
+      "gpu_delta_peak_mib": 3147,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 2.125,
+      "total_seconds_including_ledger": 2.141
+    },
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 11,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 567,
+      "system_available_before_bytes": 23592374272,
+      "pid": 12972,
+      "startup_seconds": 1.234,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 622,
+      "generation_seconds": 0.968,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 60,
+        "prompt_tokens": 622,
+        "total_tokens": 682
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ID_UNGROUNDED",
+          "E_ROLE_BINDING",
+          "Q_MISSING_ASSIGNMENT"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U003-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "quality"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "value"
+            ]
+          },
+          {
+            "code": "E_ID_UNGROUNDED",
+            "id_known": true,
+            "actual_quote_index": 1
+          },
+          {
+            "code": "Q_MISSING_ASSIGNMENT",
+            "missing_assignments": 1
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3716,
+      "runtime_peak_ws_bytes": 2926440448,
+      "runtime_peak_private_bytes": 3832664064,
+      "system_min_available_bytes": 20618334208,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.11,
+      "total_seconds": 2.375,
+      "total_seconds_including_ledger": 2.375
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 11,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 559,
+      "system_available_before_bytes": 23585878016,
+      "pid": 3600,
+      "startup_seconds": 1.422,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 567,
+      "generation_seconds": 1.797,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 111,
+        "prompt_tokens": 567,
+        "total_tokens": 678
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U003-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "measurement_point",
+              "negation"
+            ],
+            "missing_roles": [
+              "value"
+            ],
+            "allowed_roles": [
+              "value"
+            ]
+          },
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U003-2",
+            "quote_index": 0,
+            "extra_roles": [
+              "measurement_point",
+              "negation"
+            ],
+            "missing_roles": [
+              "value"
+            ],
+            "allowed_roles": [
+              "value"
+            ]
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3516,
+      "runtime_peak_ws_bytes": 3196334080,
+      "runtime_peak_private_bytes": 4057563136,
+      "system_min_available_bytes": 20338290688,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 6,
+      "gpu_delta_peak_mib": 2957,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 3.344,
+      "total_seconds_including_ledger": 3.36
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 11,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": null,
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 563,
+      "system_available_before_bytes": 23586930688,
+      "pid": 6132,
+      "startup_seconds": 1.375,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 687,
+      "generation_seconds": 0.875,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 42,
+        "prompt_tokens": 687,
+        "total_tokens": 729
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "pass",
+          "style": "pass",
+          "draft": "pass"
+        },
+        "errors": [],
+        "critical": [],
+        "diagnostics": [],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3514,
+      "runtime_peak_ws_bytes": 3243122688,
+      "runtime_peak_private_bytes": 4061290496,
+      "system_min_available_bytes": 20338933760,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 2951,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 2.422,
+      "total_seconds_including_ledger": 2.422
+    },
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 11,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 565,
+      "system_available_before_bytes": 23578595328,
+      "pid": 32984,
+      "startup_seconds": 1.219,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 786,
+      "generation_seconds": 1.032,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 60,
+        "prompt_tokens": 786,
+        "total_tokens": 846
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U003-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "quality"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "value"
+            ]
+          },
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U003-2",
+            "quote_index": 0,
+            "extra_roles": [
+              "quality"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "value"
+            ]
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3708,
+      "runtime_peak_ws_bytes": 2926596096,
+      "runtime_peak_private_bytes": 3835129856,
+      "system_min_available_bytes": 20622147584,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 3143,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 2.391,
+      "total_seconds_including_ledger": 2.391
+    },
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 22,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 557,
+      "system_available_before_bytes": 23580655616,
+      "pid": 26844,
+      "startup_seconds": 1.265,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 786,
+      "generation_seconds": 1.0,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 60,
+        "prompt_tokens": 786,
+        "total_tokens": 846
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U003-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "quality"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "value"
+            ]
+          },
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U003-2",
+            "quote_index": 0,
+            "extra_roles": [
+              "quality"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "value"
+            ]
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3714,
+      "runtime_peak_ws_bytes": 2926632960,
+      "runtime_peak_private_bytes": 3833782272,
+      "system_min_available_bytes": 20606169088,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 3157,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 2.421,
+      "total_seconds_including_ledger": 2.437
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 22,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": null,
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 565,
+      "system_available_before_bytes": 23579078656,
+      "pid": 6724,
+      "startup_seconds": 1.359,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 687,
+      "generation_seconds": 0.875,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 42,
+        "prompt_tokens": 687,
+        "total_tokens": 729
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "pass",
+          "style": "pass",
+          "draft": "pass"
+        },
+        "errors": [],
+        "critical": [],
+        "diagnostics": [],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3506,
+      "runtime_peak_ws_bytes": 3243126784,
+      "runtime_peak_private_bytes": 4061597696,
+      "system_min_available_bytes": 20335898624,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 2941,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 2.359,
+      "total_seconds_including_ledger": 2.359
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 22,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 565,
+      "system_available_before_bytes": 23557091328,
+      "pid": 10452,
+      "startup_seconds": 1.359,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 567,
+      "generation_seconds": 1.797,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 111,
+        "prompt_tokens": 567,
+        "total_tokens": 678
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U003-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "modality",
+              "negation"
+            ],
+            "missing_roles": [
+              "value"
+            ],
+            "allowed_roles": [
+              "value"
+            ]
+          },
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U003-2",
+            "quote_index": 0,
+            "extra_roles": [
+              "modality",
+              "negation"
+            ],
+            "missing_roles": [
+              "value"
+            ],
+            "allowed_roles": [
+              "value"
+            ]
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3516,
+      "runtime_peak_ws_bytes": 3196493824,
+      "runtime_peak_private_bytes": 4060848128,
+      "system_min_available_bytes": 20326486016,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 6,
+      "gpu_delta_peak_mib": 2951,
+      "cleanup_seconds": 0.141,
+      "total_seconds": 3.313,
+      "total_seconds_including_ledger": 3.328
+    },
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-003",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 22,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 557,
+      "system_available_before_bytes": 23564967936,
+      "pid": 28692,
+      "startup_seconds": 1.219,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 622,
+      "generation_seconds": 0.953,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 60,
+        "prompt_tokens": 622,
+        "total_tokens": 682
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ID_UNGROUNDED",
+          "E_ROLE_BINDING",
+          "Q_MISSING_ASSIGNMENT"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U003-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "quality"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "value"
+            ]
+          },
+          {
+            "code": "E_ID_UNGROUNDED",
+            "id_known": true,
+            "actual_quote_index": 1
+          },
+          {
+            "code": "Q_MISSING_ASSIGNMENT",
+            "missing_assignments": 1
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3714,
+      "runtime_peak_ws_bytes": 2926448640,
+      "runtime_peak_private_bytes": 3835473920,
+      "system_min_available_bytes": 20589375488,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 3157,
+      "cleanup_seconds": 0.141,
+      "total_seconds": 2.328,
+      "total_seconds_including_ledger": 2.328
+    },
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 11,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 565,
+      "system_available_before_bytes": 23563792384,
+      "pid": 19300,
+      "startup_seconds": 1.234,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 661,
+      "generation_seconds": 0.75,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 44,
+        "prompt_tokens": 661,
+        "total_tokens": 705
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING",
+          "Q_MISSING_ASSIGNMENT"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U008-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "measurement_point",
+              "observed_time",
+              "quality",
+              "value"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "unit"
+            ]
+          },
+          {
+            "code": "Q_MISSING_ASSIGNMENT",
+            "missing_assignments": 4
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3706,
+      "runtime_peak_ws_bytes": 2926366720,
+      "runtime_peak_private_bytes": 3834888192,
+      "system_min_available_bytes": 20603355136,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 4,
+      "gpu_delta_peak_mib": 3141,
+      "cleanup_seconds": 0.11,
+      "total_seconds": 2.125,
+      "total_seconds_including_ledger": 2.14
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 11,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 566,
+      "system_available_before_bytes": 23551700992,
+      "pid": 15268,
+      "startup_seconds": 1.359,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 597,
+      "generation_seconds": 3.703,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 241,
+        "prompt_tokens": 597,
+        "total_tokens": 838
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U008-1",
+            "quote_index": 1,
+            "extra_roles": [
+              "modality"
+            ],
+            "missing_roles": [
+              "quality"
+            ],
+            "allowed_roles": [
+              "quality"
+            ]
+          },
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U008-1",
+            "quote_index": 4,
+            "extra_roles": [
+              "modality"
+            ],
+            "missing_roles": [
+              "value"
+            ],
+            "allowed_roles": [
+              "measurement_point",
+              "observed_time",
+              "quality",
+              "unit",
+              "value"
+            ]
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3515,
+      "runtime_peak_ws_bytes": 3196907520,
+      "runtime_peak_private_bytes": 4058259456,
+      "system_min_available_bytes": 20306202624,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 10,
+      "gpu_delta_peak_mib": 2949,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 5.234,
+      "total_seconds_including_ledger": 5.234
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 11,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 565,
+      "system_available_before_bytes": 23554600960,
+      "pid": 12216,
+      "startup_seconds": 1.39,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 717,
+      "generation_seconds": 2.313,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 141,
+        "prompt_tokens": 717,
+        "total_tokens": 858
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U008-1",
+            "quote_index": 4,
+            "extra_roles": [],
+            "missing_roles": [
+              "value"
+            ],
+            "allowed_roles": [
+              "measurement_point",
+              "observed_time",
+              "quality",
+              "unit",
+              "value"
+            ]
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3514,
+      "runtime_peak_ws_bytes": 3243094016,
+      "runtime_peak_private_bytes": 4063920128,
+      "system_min_available_bytes": 20304257024,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 2949,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 3.875,
+      "total_seconds_including_ledger": 3.875
+    },
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 11,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 565,
+      "system_available_before_bytes": 23556161536,
+      "pid": 20240,
+      "startup_seconds": 1.219,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 825,
+      "generation_seconds": 0.797,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 44,
+        "prompt_tokens": 825,
+        "total_tokens": 869
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING",
+          "Q_MISSING_ASSIGNMENT"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U008-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "measurement_point",
+              "observed_time",
+              "quality",
+              "value"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "unit"
+            ]
+          },
+          {
+            "code": "Q_MISSING_ASSIGNMENT",
+            "missing_assignments": 4
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3708,
+      "runtime_peak_ws_bytes": 2926546944,
+      "runtime_peak_private_bytes": 3833454592,
+      "system_min_available_bytes": 20585664512,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 4,
+      "gpu_delta_peak_mib": 3143,
+      "cleanup_seconds": 0.11,
+      "total_seconds": 2.204,
+      "total_seconds_including_ledger": 2.204
+    },
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 22,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 558,
+      "system_available_before_bytes": 23557844992,
+      "pid": 23048,
+      "startup_seconds": 1.266,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 825,
+      "generation_seconds": 0.797,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 44,
+        "prompt_tokens": 825,
+        "total_tokens": 869
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING",
+          "Q_MISSING_ASSIGNMENT"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U008-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "measurement_point",
+              "observed_time",
+              "quality",
+              "value"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "unit"
+            ]
+          },
+          {
+            "code": "Q_MISSING_ASSIGNMENT",
+            "missing_assignments": 4
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3714,
+      "runtime_peak_ws_bytes": 2926567424,
+      "runtime_peak_private_bytes": 3833229312,
+      "system_min_available_bytes": 20573327360,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 4,
+      "gpu_delta_peak_mib": 3156,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 2.203,
+      "total_seconds_including_ledger": 2.219
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "revised",
+      "seed": 22,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": null,
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 565,
+      "system_available_before_bytes": 23541829632,
+      "pid": 5892,
+      "startup_seconds": 1.437,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 717,
+      "generation_seconds": 2.39,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 147,
+        "prompt_tokens": 717,
+        "total_tokens": 864
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "pass",
+          "style": "pass",
+          "draft": "pass"
+        },
+        "errors": [],
+        "critical": [],
+        "diagnostics": [],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3514,
+      "runtime_peak_ws_bytes": 3196518400,
+      "runtime_peak_private_bytes": 4057677824,
+      "system_min_available_bytes": 20311392256,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 8,
+      "gpu_delta_peak_mib": 2949,
+      "cleanup_seconds": 0.157,
+      "total_seconds": 4.0,
+      "total_seconds_including_ledger": 4.0
+    },
+    {
+      "model": "qwen35",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 22,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 565,
+      "system_available_before_bytes": 23551254528,
+      "pid": 10416,
+      "startup_seconds": 1.422,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_enable_thinking": true,
+      "closed_thinking_prefix": true,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 597,
+      "generation_seconds": 3.672,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 241,
+        "prompt_tokens": 597,
+        "total_tokens": 838
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U008-1",
+            "quote_index": 1,
+            "extra_roles": [
+              "modality"
+            ],
+            "missing_roles": [
+              "quality"
+            ],
+            "allowed_roles": [
+              "quality"
+            ]
+          },
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U008-1",
+            "quote_index": 4,
+            "extra_roles": [
+              "modality"
+            ],
+            "missing_roles": [
+              "value"
+            ],
+            "allowed_roles": [
+              "measurement_point",
+              "observed_time",
+              "quality",
+              "unit",
+              "value"
+            ]
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3514,
+      "runtime_peak_ws_bytes": 3197362176,
+      "runtime_peak_private_bytes": 4060860416,
+      "system_min_available_bytes": 20300480512,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 10,
+      "gpu_delta_peak_mib": 2949,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 5.219,
+      "total_seconds_including_ledger": 5.235
+    },
+    {
+      "model": "qwen3",
+      "case": "ROLES-P2-008",
+      "part": "roles",
+      "variant": "baseline",
+      "seed": 22,
+      "kind": "main",
+      "actual_call": true,
+      "possibly_started": false,
+      "error": null,
+      "scope": "review",
+      "process_terminated": true,
+      "port_released": true,
+      "file_cache_state": "OS cache uncontrolled",
+      "energy": "unmeasured",
+      "gpu_baseline_mib": 553,
+      "system_available_before_bytes": 23554863104,
+      "pid": 14704,
+      "startup_seconds": 1.266,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_enable_thinking": false,
+      "closed_thinking_prefix": false,
+      "nonthinking_prefix_confirmed": true,
+      "input_tokens": 661,
+      "generation_seconds": 0.766,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 44,
+        "prompt_tokens": 661,
+        "total_tokens": 705
+      },
+      "grade": {
+        "axes": {
+          "format": "pass",
+          "component": "fail",
+          "style": "pass",
+          "draft": "fail"
+        },
+        "errors": [
+          "E_ROLE_BINDING",
+          "Q_MISSING_ASSIGNMENT"
+        ],
+        "critical": [],
+        "diagnostics": [
+          {
+            "code": "E_ROLE_BINDING",
+            "unit_id": "U008-1",
+            "quote_index": 0,
+            "extra_roles": [
+              "measurement_point",
+              "observed_time",
+              "quality",
+              "value"
+            ],
+            "missing_roles": [],
+            "allowed_roles": [
+              "unit"
+            ]
+          },
+          {
+            "code": "Q_MISSING_ASSIGNMENT",
+            "missing_assignments": 4
+          }
+        ],
+        "generated_emoji": 0
+      },
+      "validation_seconds": 0.0,
+      "gpu_peak_mib": 3714,
+      "runtime_peak_ws_bytes": 2926485504,
+      "runtime_peak_private_bytes": 3833618432,
+      "system_min_available_bytes": 20579037184,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 4,
+      "gpu_delta_peak_mib": 3161,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 2.156,
+      "total_seconds_including_ledger": 2.156
+    }
+  ],
+  "calls_confirmed": 24,
+  "calls_possible": 0,
+  "calls_max": 24,
+  "gates": {
+    "G0": {
+      "passed": true,
+      "checks": 26,
+      "gold_cases": 3,
+      "supported_role_positives": 3
+    },
+    "G1": "pass",
+    "G2": "reused_prior_pass"
+  },
+  "global_stop": null,
+  "summary": {
+    "qwen3": {
+      "baseline": {
+        "completed": 6,
+        "planned": 6,
+        "axes": {
+          "format": {
+            "pass": 6
+          },
+          "component": {
+            "fail": 6
+          },
+          "style": {
+            "pass": 6
+          },
+          "draft": {
+            "fail": 6
+          }
+        },
+        "codes": {
+          "E_ROLE_BINDING": 6,
+          "Q_MISSING_ASSIGNMENT": 6,
+          "E_ID_UNGROUNDED": 2
+        },
+        "repeat_pass": 0,
+        "repeat_planned": 3,
+        "gold_units": 0,
+        "gold_recovered": 0
+      },
+      "revised": {
+        "completed": 6,
+        "planned": 6,
+        "axes": {
+          "format": {
+            "pass": 6
+          },
+          "component": {
+            "fail": 6
+          },
+          "style": {
+            "pass": 6
+          },
+          "draft": {
+            "fail": 6
+          }
+        },
+        "codes": {
+          "E_ROLE_BINDING": 6,
+          "Q_MISSING_ASSIGNMENT": 4
+        },
+        "repeat_pass": 0,
+        "repeat_planned": 3,
+        "gold_units": 0,
+        "gold_recovered": 0
+      }
+    },
+    "qwen35": {
+      "baseline": {
+        "completed": 6,
+        "planned": 6,
+        "axes": {
+          "format": {
+            "pass": 6
+          },
+          "component": {
+            "fail": 6
+          },
+          "style": {
+            "pass": 6
+          },
+          "draft": {
+            "fail": 6
+          }
+        },
+        "codes": {
+          "E_ROLE_BINDING": 6
+        },
+        "repeat_pass": 0,
+        "repeat_planned": 3,
+        "gold_units": 0,
+        "gold_recovered": 0
+      },
+      "revised": {
+        "completed": 6,
+        "planned": 6,
+        "axes": {
+          "format": {
+            "pass": 6
+          },
+          "component": {
+            "pass": 5,
+            "fail": 1
+          },
+          "style": {
+            "pass": 6
+          },
+          "draft": {
+            "pass": 5,
+            "fail": 1
+          }
+        },
+        "codes": {
+          "E_ROLE_BINDING": 1
+        },
+        "repeat_pass": 2,
+        "repeat_planned": 3,
+        "gold_units": 0,
+        "gold_recovered": 0
+      }
+    }
+  },
+  "elapsed_seconds": 74.953,
+  "remaining_total": 37,
+  "ended_utc": "2026-10-07T01:11:24.623423+00:00"
+}

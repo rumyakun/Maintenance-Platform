@@ -27,6 +27,8 @@ export interface Session extends WireObject {
   knowledge_catalog_version: string | null
 }
 export interface Snapshot {
+  // Client-only opt-in projection keyed to current observations, never a v1 field.
+  resolution_refs?: Record<string, 'answered' | 'unknown' | 'unavailable' | 'conflicting'>
   intake: WireObject | null
   observations: WireObject[]
   current_observation_ids: Record<string, string>

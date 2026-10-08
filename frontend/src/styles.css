@@ -485,3 +485,12 @@ button:disabled { cursor: not-allowed; opacity: 0.46; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+.interpretation-panel { border-top: 3px solid var(--teal); }
+.interpretation-panel form > .button, .interpretation-panel > .button { margin: 12px 12px 0 0; }
+.interpretation-candidates { margin: 28px 0; }
+.interpretation-candidate { border: 1px solid #cad5db; border-radius: 12px; padding: 20px; margin: 16px 0; }
+.interpretation-candidate .quality-tag { margin-right: 12px; }
+.interpretation-source, .interpretation-evidence { margin: 16px 0; }
+.interpretation-source summary, .interpretation-evidence summary { cursor: pointer; font-weight: 600; }
+.interpretation-source p, .interpretation-quote { background: #f5f7f8; border-radius: 8px; padding: 14px; overflow-wrap: anywhere; }
+.interpretation-evidence mark { background: #ffe79b; color: #172b36; }

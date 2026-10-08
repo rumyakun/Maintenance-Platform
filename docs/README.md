@@ -1,11 +1,19 @@
 # 프로젝트 문서 안내
 
+현재 [8-4 해석 초안 확인·수정 화면과 연결 검증](./phase-08-llm-interpretation/FRONTEND_INTERPRETATION_IMPLEMENTATION.md)을 완료했습니다(D-058). backend299·frontend78·새Chrome12/기존33 통과, 새12건은 모의 추론+실제 API입니다. 추가 실제 모델 호출0회·잔여1회·전체누적 최대382/관리383회 유지. 다음8-5 전체 평가는 별도 요청/승인 대상이며 API/화면 검증을 품질 합격으로 계산하지 않습니다.
+
 문서는 다음 순서로 읽는다.
 
 1. [프로젝트 기준서](./PROJECT_CHARTER.md): 목적, 사용자, 범위 및 제품 경계
 2. [단계별 작업 계획](./PHASE_PLAN.md): 각 단계의 할 일, 결과물 및 승인 지점
 3. [현재 진행 상태](./CURRENT_STATUS.md): 현재 단계, 완료·보류 항목 및 다음 작업 후보
 4. [결정 기록](./DECISION_LOG.md): 확정된 결정과 아직 검토 중인 후보
+
+## 세미나·성과보고 문서
+
+- [2026-10-29 세미나 상세 발표 초안](./reports/SEMINAR_2026-10-29_PRESENTATION_DETAILED_DRAFT.md): 설계·기술 역할·자료·안전 및 오류 처리·검증 성과를 풀어 쓴 10개 항목의 발표용 텍스트
+- [2026-10-29 세미나 간략 발표 초안](./reports/SEMINAR_2026-10-29_PRESENTATION_DRAFT.md): 현재 성과를 6개 항목으로 압축한 발표용 텍스트. PowerPoint 파일은 미작성
+- [2026-10-29 세미나 성과보고서 개요](./reports/SEMINAR_2026-10-29_REPORT_OUTLINE.md): 비전공자 대상 현재 설계·구현·검증 성과와 추후 LLM 추가 장 구성안. 보고서 본문·발표 슬라이드는 미작성
 
 ## 1단계 검토 문서
 
@@ -57,10 +65,34 @@
 
 ## 7단계 통합과 사용자 검증
 
-- [7단계 문서 안내](./phase-07-integration/README.md): 7-1 설계 작성 상태와 후속 하위 단계 승인 경계
+- [7단계 문서 안내](./phase-07-integration/README.md): 7-1∼7-5 산출물과 후속 하위 단계 승인 경계
 - [7-1 통합 설계](./phase-07-integration/INTEGRATION_DESIGN.md): 화면·API 매핑, 입력·검색·보고·복구, 응답 보완 후보와 검증 계획
 - [7-2 API 연결 기반 구현](./phase-07-integration/API_FOUNDATION_IMPLEMENTATION.md): 로컬 세션 연결, 현재 객체 동기화·허용 행동 보완과 검증 결과
 - [7-3 상황 입력·질문·요약 연결](./phase-07-integration/SITUATION_INTEGRATION_IMPLEMENTATION.md): 실제 접수·서버 질문·품질별 요약·수정과 검증 결과
 - [7-4 가상 검색·선택·보고 연결](./phase-07-integration/KNOWLEDGE_REPORT_INTEGRATION_IMPLEMENTATION.md): 같은 버전 카드 표시·명시적 선택·현재 참조 보고·무효화와 검증 결과
+- [7-5 종단 예외·안전 검증](./phase-07-integration/END_TO_END_EXCEPTION_AND_SAFETY_VERIFICATION.md): 14개 설계 사례의 실행 근거·실패 주입 구분·SQLite 종단과 미검증 범위
+
+## 8단계 LLM 질문 해석 도입
+
+- [8단계 안내](./phase-08-llm-interpretation/README.md): 역할·8-1∼8-5·승인 경계. 8-1 설계·8-2 선정/평가안과 두 모델 예비 실행 완료·최종 선정 보류·제품 미구현이다.
+- [8-1 해석 상세 설계](./phase-08-llm-interpretation/INTERPRETATION_DESIGN.md): 원문·후보·확인 계약, 사용자 확인, 안전·수명·실패·수동 복귀, 기존 계약·API 보완 후보와 후속 평가 사례. 로컬 실행과 추가 학습 없이 시작하는 방향을 기록했다.
+- [8-2 모델·실행·데이터 선정안](./phase-08-llm-interpretation/MODEL_RUNTIME_AND_DATA_PLAN.md): 초기 후보·정적 자산·최소 입력·비보관·자원·비용·중단 기준. 추가 예비 비교 후 최종 선정 보류
+- [8-2 평가 계획](./phase-08-llm-interpretation/EVALUATION_PLAN.md): 가상 자료 규격, LI-01∼LI-12 대응, 품질·반복·안전·실패·수명·시간·자원·비보관 합격 기준. 전 사례 미실행
+- [Qwen3·Qwen3.5 로컬 예비 비교](./phase-08-llm-interpretation/MODEL_COMPARISON.md): 두 4B Q4_K_M의 실제 실행·스키마 전달 수정·원문 충실성 중단, 시간/메모리·내용 없는 기록·잔여 한계
+- [시험 결과 요약](./phase-08-llm-interpretation/TEST_RESULTS_SUMMARY.md): 기존 설정 오류·실제 채점·미실행을 구분한 비교표. 모델 우열·최종 선정은 보류
+- [Qwen3 모델별 결과](./phase-08-llm-interpretation/model-reports/QWEN3_4B.md)·[Qwen3.5 모델별 결과](./phase-08-llm-interpretation/model-reports/QWEN35_4B.md): 실행한 버전·문항·중단 이유·시간/자원과 미검증 범위
+- [시험 설정·채점 설계 v2](./phase-08-llm-interpretation/TEST_PROTOCOL_V2.md): 사전 확인·36개 실패/경계 검사·타입별 값·독립 채점·즉시 중단·호출 원장. 2026-10-07 v2.1 독립 도구에 구현·재시험 수행
+- [2026-10-07 두 모델 재시험](./phase-08-llm-interpretation/RETEST_2026-10-07.md): G0 199개·G1·G2 통과 후 본2/48에서 근거/맥락 실패로 중단. 새 생성6회·누적최대63회·잔여177회·최종 선정 보류
+- [2026-10-07 근거 ID·원문 복사 결과](./phase-08-llm-interpretation/CITATION_ID_RESULTS_2026-10-07.md): 최신36회·복사53/53·선택 양 모델6/8·결합0/8 및2/8·해석 반복 오류·추가 prompt만으로 안정화 어려움·누적최대239회/잔여1회. [사전 기준](./phase-08-llm-interpretation/CITATION_ID_PROTOCOL_2026-10-07.md)을 따른다.
+- [2026-10-07 파트별 진단 결과](./phase-08-llm-interpretation/DIAGNOSTIC_RESULTS_2026-10-07.md): 직전140회·부분 prompt 개선·맥락/근거/통합 오류 잔존. [초기 고정 설계](./phase-08-llm-interpretation/DIAGNOSTIC_PROTOCOL_2026-10-07.md)와 [역할 채점 수정](./phase-08-llm-interpretation/ROLE_DIAGNOSTIC_CORRECTION_2026-10-07.md), 초기 역할24회 제외·새24회 검증·당시 누적최대203회/잔여37회
+- [시험 결과 보고 양식](./phase-08-llm-interpretation/TEST_REPORT_TEMPLATE.md): 요약 → 모델별 기록 → 내용 없는 원장의 보고 구조와 숫자/분모 일관성 확인
+- [평가기준 재검토](./phase-08-llm-interpretation/TEST_DESIGN_REVIEW.md): 2026-10-06 재시험 보류 당시의 반복/의미 합격 수·p95·분모/호출·준비 상태 대조와 v2.1 보완. 후속 실행은 10월7일 재시험 기록을 따름
+- [Qwen 외의 후보 조사](./phase-08-llm-interpretation/ALTERNATIVE_MODEL_REVIEW.md): Ministral·Gemma·Phi·조건부 EXAONE의 공식 자료/배포·자원·허용 용도 비교. 미실행/선정 보류
+- 7-6 실제 사용자 관찰은 사용자가 다시 언급하기 전까지 계속 보류한다. 자동 재개·재개 권유·참여자 확보 요청을 하지 않는다. 별도 승인한 8단계 과업과 실제 사용자 관찰의 완료 여부를 구분한다.
+- LLM 보고서 초안 문장 작성은 현재 8-1에 포함하지 않았으며 [8단계 안내](./phase-08-llm-interpretation/README.md)에 추가 요구·설계 보완 후보로 기록했다. 현재 8-2는 질문 해석만 대상으로 작성했다.
+
+## 9단계 배포와 운영 준비
+
+기존 8단계를 9단계로 조정했다. [단계별 작업 계획](./PHASE_PLAN.md)의 별도 승인 범위를 따르며 아직 착수하지 않았다. 과거 문서의 당시 배포 단계 번호와 승인 기록은 현재 번호를 병기해 보존한다.
 
 프로젝트 작업 규칙은 저장소 루트의 `AGENTS.md`에 있다.

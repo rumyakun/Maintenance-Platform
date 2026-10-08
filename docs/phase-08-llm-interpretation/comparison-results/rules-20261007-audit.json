@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "stages": [
+    "qwen",
+    "alternatives"
+  ],
+  "source_hash_counts": [
+    17,
+    17
+  ],
+  "protected_counts": [
+    1687,
+    1689
+  ],
+  "calls_confirmed": 136,
+  "calls_possible": 0,
+  "prior_confirmed": 238,
+  "historical_uncertain": 1,
+  "cumulative_max": 375,
+  "remaining": 0,
+  "processes_cleaned": 140,
+  "residual_runtime": 0,
+  "rules_only_control_pass": 8,
+  "alternative_trigger": true,
+  "content_free": true,
+  "documents": 15,
+  "links": 308
+}

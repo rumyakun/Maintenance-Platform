@@ -1,0 +1,30 @@
+{
+  "version": "phase83-research-v1",
+  "approval": "2026-10-07 user authorized maximum8 calls",
+  "limit": 8,
+  "frozen_utc": "2026-10-07T05:41:06.595764+00:00",
+  "planned_cases": [
+    "B83-01",
+    "B83-02",
+    "B83-03",
+    "B83-04",
+    "B83-05",
+    "B83-06"
+  ],
+  "automatic_retries": 0,
+  "hashes": {
+    "backend\\src\\maintenance_platform\\interpretation\\assets.json": "f6eaedf3be53be32550788f98d664f3c1c523212f90431036a71365defffe55d",
+    "backend\\src\\maintenance_platform\\interpretation\\native_windows.py": "997c741671ed03bd2a898a6bd5cadd6540b10145697e2a6a9f38471977915af9",
+    "backend\\src\\maintenance_platform\\interpretation\\runtime.py": "18c99ff7dd7abda35b307835ef209c6260ffc62d46341ef319c82fffc4a045cd",
+    "backend\\src\\maintenance_platform\\interpretation\\service.py": "bc574476823f11c12ef82ee70ccf41bcd2acdabf0932047791a8b12436be1010",
+    "backend\\src\\maintenance_platform\\interpretation\\source_rules.py": "2d368bc96ec0edb55d954c58d9eed302a08c1458f5f19b3c3ee5bed61d99edfb",
+    "backend\\src\\maintenance_platform\\interpretation\\__init__.py": "40ca1f6a54aea594002fbc121b2397838285e15ce7d63a4a686c00bf542e9b61",
+    "backend\\src\\maintenance_platform\\interpretation\\unicode\\emoji-data.txt": "2cb2bb9455cda83e8481541ecf5b6dfda66a3bb89efa3fa7c5297eccf607b72b",
+    "backend\\src\\maintenance_platform\\interpretation\\unicode\\emoji-sequences.txt": "12cc8267dc33cbd11ed32bcf6fc5dc2ad9c7a77bae1bdfba2f41b1b9b3ead8dd",
+    "backend\\src\\maintenance_platform\\interpretation\\unicode\\emoji-zwj-sequences.txt": "5b25441daed2322b068c5e70cda522946a4f0274df864445a1965a92e5fc5cad",
+    "backend\\src\\maintenance_platform\\interpretation\\unicode\\LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "backend\\src\\maintenance_platform\\interpretation\\unicode\\manifest.json": "2037b778d5441ab6872f36b8619ac6dab59bfd1fa08d1023e19b3b87955e0b44",
+    "backend\\tests\\phase83_model_check.py": "1731df2fbb204495bb0b89b5437427652a8d2110b747147a0d75e7a7568cdab6",
+    "backend\\src\\maintenance_platform\\contracts\\interpretation.py": "d44ec22a5b77bba4a4284f24c2f5c319e3f601650b16045c37fa9e7e664c0c71"
+  }
+}

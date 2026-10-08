@@ -27,6 +27,8 @@ export default defineConfig({
       ? '..\\backend\\.venv\\Scripts\\python.exe -m uvicorn maintenance_platform.app:app --app-dir ../backend/src --host 127.0.0.1 --port 8001 --no-access-log'
       : '../backend/.venv/bin/python -m uvicorn maintenance_platform.app:app --app-dir ../backend/src --host 127.0.0.1 --port 8001 --no-access-log',
     port: 8001,
+    // Test-only override: do not inherit a developer's persistent catalog path.
+    env: { MAINTENANCE_SYNTHETIC_CATALOG_DB: process.env.MAINTENANCE_E2E_CATALOG_DB ?? '' },
     reuseExistingServer: false,
   }],
 })

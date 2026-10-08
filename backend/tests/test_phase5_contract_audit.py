@@ -54,13 +54,14 @@ def _property_names(node: object) -> set[str]:
     return names
 
 
-def test_openapi_exposes_only_three_body_based_post_boundaries() -> None:
+def test_openapi_preserves_v1_and_body_based_interpretation_boundary() -> None:
     schema = create_app().openapi()
 
     assert set(schema["paths"]) == {
         "/api/v1/sessions/start",
         "/api/v1/session-operations",
         "/api/v1/sessions/end",
+        "/api/interpretation-v1/session-operations",
     }
     for path, path_item in schema["paths"].items():
         assert "{" not in path
