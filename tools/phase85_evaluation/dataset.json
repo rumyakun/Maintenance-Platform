@@ -1,0 +1,19 @@
+{
+  "version": "phase85-gold-v2-preparation",
+  "author": "agent-authored independent synthetic interpretation expectations; human review pending",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "review_policy": "No post-output gold, prompt, schema or score changes",
+  "M_files": [
+    "cases-intake.json",
+    "cases-direct.json",
+    "cases-summary.json"
+  ],
+  "P_file": "pilots.json",
+  "human_review": "pending",
+  "evaluation_started": false,
+  "gold_uses_model_outputs": false
+}

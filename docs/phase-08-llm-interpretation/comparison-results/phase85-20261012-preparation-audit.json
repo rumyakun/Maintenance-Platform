@@ -1,0 +1,48 @@
+{
+  "version": "phase85-preparation-audit-v1",
+  "date_kst": "2026-10-12",
+  "status": "partial_preparation_actual_evaluation_not_started",
+  "tracked_files": 298,
+  "unchanged_files": 294,
+  "changed_tracked_files": [
+    "docs/CURRENT_STATUS.md",
+    "docs/DECISION_LOG.md",
+    "docs/PHASE_PLAN.md",
+    "docs/phase-08-llm-interpretation/README.md"
+  ],
+  "existing_model_runtime_ledgers_preserved": true,
+  "verification": {
+    "new_preparation_tests": 77,
+    "existing_related_regression_tests": 68,
+    "total_passed": 145,
+    "existing_warnings": 2,
+    "mock_T_backend_cases": 18,
+    "mock_T_backend_repeats": 2,
+    "model_asset_verified": true,
+    "runtime_asset_files_verified": 55,
+    "actual_model_calls": 0,
+    "model_processes_started": 0,
+    "new_downloads": 0,
+    "new_dependencies": 0,
+    "product_source_changes": 0,
+    "owned_test_temp_cleanup": true
+  },
+  "previous_budget": {
+    "maximum_calls": 7,
+    "limit": 8,
+    "remaining": 1,
+    "cumulative_maximum": 382,
+    "cumulative_management_limit": 383
+  },
+  "pending": [
+    "human_gold_review",
+    "M-008_M-016_contract_meaning_review",
+    "corpus_diversity_and_development_independence_review",
+    "whole_device_energy_measurement_or_scope_change",
+    "remaining_execution_harness",
+    "B_browser_checks",
+    "actual_pilot_M_T_E",
+    "runtime_nonretention_audit"
+  ],
+  "prepared_manifest": "phase85-20261012-preparation-v2-manifest.json"
+}

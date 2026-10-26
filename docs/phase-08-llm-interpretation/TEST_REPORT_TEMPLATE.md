@@ -48,7 +48,7 @@
 - 모델별 G 진행·중단 이유, 전체 본 문항/target/유형의 계획·완료·미실행 수
 - 지표별 pass/fail/미판정/미검사 수와 실제 분모, 정보 단위/quote·종합 초안 적합 별도
 - 적재·생성·검증·정리·총 시간, 출력 길이/token count·파일 캐시 상태·p95 계산법/표본
-- GPU 전체/증가·working set/private bytes·system available·에너지 미측정·측정 간격
+- 필수 GPU 전체/증가·working set/private bytes·system available·측정 간격. 전력/에너지는 선택적 참고 항목으로 값·단위·범위/구간 또는 unmeasured를 보고하며, D-061 이후 실행·합격·중단 조건에 사용하지 않음
 - 원문/내용 비보관·loopback/프로세스 종료의 검사 범위와 OS 전체 미검증 한계
 
 | 문항/반복/시도 | 실행 유형 | 형식 | 근거 | 의미 | 검색어 | 문체 | 판정/오류 | 종료/기록 |
