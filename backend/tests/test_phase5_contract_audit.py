@@ -62,6 +62,9 @@ def test_openapi_preserves_v1_and_body_based_interpretation_boundary() -> None:
         "/api/v1/session-operations",
         "/api/v1/sessions/end",
         "/api/interpretation-v1/session-operations",
+        "/api/report-v1/sessions/start",
+        "/api/report-v1/session-operations",
+        "/api/report-v1/sessions/end",
     }
     for path, path_item in schema["paths"].items():
         assert "{" not in path

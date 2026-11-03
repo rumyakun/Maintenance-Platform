@@ -1,0 +1,36 @@
+import { useId, type ReactNode } from 'react'
+import { known, type Answer, type TimeAnswer, type TimeValue } from './contracts'
+import { fieldId, resolutionLabels } from './model'
+
+export function Field({ label, path, children }: { label: string; path: string; children: (id: string) => ReactNode }) {
+  const id = useId()
+  return <div className="rf-field" id={fieldId(path)} tabIndex={-1}><label htmlFor={id}>{label}</label>{children(id)}</div>
+}
+export function AnswerControl({ label, path, value, onChange, choices }: { label: string; path: string; value: Answer; onChange: (value: Answer) => void; choices?: Record<string, string> }) {
+  return <div className="rf-answer">
+    <Field label={`${label} 답변 상태`} path={path}>{id => <select id={id} value={value.resolution} onChange={e => onChange(['answered', 'conflicting'].includes(e.target.value) ? { resolution: e.target.value as Answer['resolution'], value: '' } : { resolution: e.target.value as Answer['resolution'] })}>
+      {Object.entries(resolutionLabels).map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+    </select>}</Field>
+    {known(value) && <Field label={label} path={`${path}.value`}>{id => choices
+      ? <select id={id} value={value.value ?? ''} onChange={e => onChange({ ...value, value: e.target.value })}><option value="">선택해 주세요</option>{Object.entries(choices).map(([key, text]) => <option key={key} value={key}>{text}</option>)}</select>
+      : <textarea id={id} rows={2} value={value.value ?? ''} onChange={e => onChange({ ...value, value: e.target.value })} />}</Field>}
+  </div>
+}
+export function TimeControl({ label, path, value, onChange }: { label: string; path: string; value: TimeAnswer; onChange: (value: TimeAnswer) => void }) {
+  const current = known(value) ? `${value.resolution}/${value.value?.time_kind}` : value.resolution
+  return <div className="rf-time">
+    <Field label={`${label} 상태·정확도`} path={path}>{id => <select id={id} value={current} onChange={e => {
+      const [resolution, kind] = e.target.value.split('/')
+      if (!kind) onChange({ resolution: resolution as TimeAnswer['resolution'] })
+      else onChange({ resolution: resolution as TimeAnswer['resolution'], value: { time_kind: kind as TimeValue['time_kind'], ...(kind === 'exact' ? { timestamp: '' } : { display_text: '', ...(kind === 'relative' ? { reference_time: '' } : {}) }) } })
+    }}>
+      <option value="missing">미응답</option><option value="unknown">미확인</option><option value="unavailable">현재 확인 불가</option>
+      {['answered', 'conflicting'].flatMap(state => [['exact', '정확 시각'], ['approximate', '대략 시각'], ['relative', '상대 시각']].map(([kind, text]) => <option key={`${state}/${kind}`} value={`${state}/${kind}`}>{state === 'conflicting' ? '상충 · ' : ''}{text} 기록</option>))}
+    </select>}</Field>
+    {known(value) && value.value && <>
+      <Field label={label} path={`${path}.value`}>{id => <input id={id} value={(value.value!.time_kind === 'exact' ? value.value!.timestamp : value.value!.display_text) ?? ''} onChange={e => onChange({ ...value, value: { ...value.value!, ...(value.value!.time_kind === 'exact' ? { timestamp: e.target.value } : { display_text: e.target.value }) } })} placeholder={value.value!.time_kind === 'exact' ? '예: 2026-11-03T09:00:00+09:00' : '예: 약 20분 전'} />}</Field>
+      {value.value.time_kind === 'relative' && <Field label={`${label} 기준 시각`} path={`${path}.reference_time`}>{id => <input id={id} value={value.value!.reference_time ?? ''} onChange={e => onChange({ ...value, value: { ...value.value!, reference_time: e.target.value } })} placeholder="시간대가 포함된 기준 시각" />}</Field>}
+      <p className="rf-hint">알고 있는 시각만 기록합니다. 정확·기준 시각에는 시간대를 포함해 주세요.</p>
+    </>}
+  </div>
+}

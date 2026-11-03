@@ -3,7 +3,7 @@ import { confirmed, search, select, report } from './flow-helpers'
 
 const title = '해수 스트레이너 차압 변화 관찰 기록 예시'
 async function direct(page: Page, question = '가상 차압 기록을 찾습니다.') {
-  await page.goto('/')
+  await page.goto('/legacy.html')
   await page.getByRole('button', { name: /지식 찾기 시작/ }).click()
   await expect(page.getByRole('heading', { name: '지식 검색', exact: true })).toBeFocused()
   await page.getByLabel('찾고 싶은 내용', { exact: true }).fill(question)

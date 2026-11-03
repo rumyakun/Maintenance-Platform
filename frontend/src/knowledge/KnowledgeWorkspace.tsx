@@ -120,7 +120,7 @@ function Report({ snapshot, adapter, disabled, allowed }: { snapshot: Snapshot; 
 }
 
 type View = 'situation' | 'knowledge' | 'evidence' | 'report'
-export function ConnectedWorkspace({ adapter, state }: { adapter: SessionAdapter; state: ConnectionState }) {
+export function ConnectedWorkspace({ adapter, state, knowledgeOnly = false }: { adapter: SessionAdapter; state: ConnectionState; knowledgeOnly?: boolean }) {
   const interpretation = useSyncExternalStore(adapter.interpretation.subscribe, adapter.interpretation.getState)
   const [navigation, setNavigation] = useState<{ key: string; view: View; matchId?: string } | null>(null)
   const session = state.response?.session, snapshot = state.snapshot, key = workspaceKey(snapshot)
@@ -153,13 +153,13 @@ export function ConnectedWorkspace({ adapter, state }: { adapter: SessionAdapter
       {snapshot.report_draft && allowed.includes('review_draft') && <button className="button button--ghost" disabled={disabled} onClick={() => navigate('report')}>현재 초안 보기</button>}
       {allowed.includes('edit_situation') && view !== 'situation' && <button className="button button--ghost" disabled={disabled} onClick={() => { void adapter.operate('revise_situation', {}, 'SC-04') }}>상황 수정</button>}
     </nav>}
-    <InterpretationPanel adapter={adapter} target={target} snapshot={snapshot} />
+    <InterpretationPanel adapter={adapter} target={knowledgeOnly ? null : target} snapshot={snapshot} />
     {interpretation.phase === 'closed' && view === 'situation' && <SituationWorkspace adapter={adapter} state={state} />}
     {interpretation.phase === 'closed' && view === 'knowledge' && <Search key={snapshot?.knowledge_query?.query_id as string ?? 'empty-search'} snapshot={snapshot} mode={mode} disabled={disabled} allowed={allowed}
       onSubmit={payload => { void adapter.operate('search_knowledge', payload, 'SC-05') }} onOpen={card => { void openEvidence(card) }} />}
     {view === 'evidence' && snapshot && selectedCard && <Evidence key={selectedCard.match_id as string} snapshot={snapshot} card={selectedCard} adapter={adapter} disabled={disabled} allowed={allowed} onBack={() => navigate('knowledge')} />}
     {view === 'report' && snapshot && <Report key={snapshot.report_draft?.draft_id as string ?? 'no-draft'} snapshot={snapshot} adapter={adapter} disabled={disabled} allowed={allowed} />}
     {confirmed && snapshot && <SelectionList snapshot={snapshot} adapter={adapter} disabled={disabled} allowed={allowed} />}
-    {mode === 'direct' && <div className="form-actions"><button className="button button--secondary" disabled={disabled} onClick={() => { void adapter.changeToSituation() }}>현재 세션 종료 후 내 상황 정리</button></div>}
+    {mode === 'direct' && !knowledgeOnly && <div className="form-actions"><button className="button button--secondary" disabled={disabled} onClick={() => { void adapter.changeToSituation() }}>현재 세션 종료 후 내 상황 정리</button></div>}
   </>
 }

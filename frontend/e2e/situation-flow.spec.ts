@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 const labels = ['관찰한 현상', '처음 확인한 시점', '변화 양상', '계측값·단위·계측 위치', '경보와 동반 현상', '관찰된 영향 범위', '당시 운전 맥락', '최근 변경사항', '책임자 보고 여부', '이미 수행된 승인 조치와 결과', '그 밖의 미확인 정보']
 async function intake(page: Page, narrative = '해수 냉각 스트레이너 차압 표시가 이전 기록과 다릅니다.', equipment = '해수 냉각 스트레이너') {
-  await page.goto('/')
+  await page.goto('/legacy.html')
   await page.getByRole('button', { name: /상황 정리 시작/ }).click()
   await page.getByLabel('관찰한 내용', { exact: true }).fill(narrative)
   await page.getByLabel('관찰자 역할', { exact: true }).selectOption('초급 기관사')

@@ -4,7 +4,7 @@ import { confirmed, search, select, report } from './flow-helpers'
 const title = '해수 스트레이너 차압 변화 관찰 기록 예시'
 
 test('직접 검색은 실제 가상 결과만 표시하고 선택·보고·원문 열기를 제공하지 않는다', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/legacy.html')
   await page.getByRole('button', { name: /지식 찾기 시작/ }).click()
   await page.getByLabel('찾고 싶은 내용', { exact: true }).fill('가상 차압 관찰 기록을 찾습니다.')
   await search(page)
@@ -79,7 +79,7 @@ test('자료 선택 없는 초안도 실제 근거 공백을 명시한다', asyn
 test('직접 검색에서 상황 전환은 이전 세션 종료 후 빈 입력으로 시작한다', async ({ page }) => {
   const requests: { operation: string; session_id?: string; payload: unknown }[] = []
   page.on('request', request => { if (request.url().includes('/api/v1/') && request.method() === 'POST') requests.push(request.postDataJSON()) })
-  await page.goto('/')
+  await page.goto('/legacy.html')
   await page.getByRole('button', { name: /지식 찾기 시작/ }).click()
   await page.getByLabel('찾고 싶은 내용', { exact: true }).fill('가상 이전 검색 입력')
   await search(page)

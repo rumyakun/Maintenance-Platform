@@ -102,6 +102,8 @@ class InterpretationService:
     def _request(self, request):
         fp = fingerprint(request)
         def reserve(session):
+            if session.workflow_contract != "v1":
+                return (self.error(request, "CONTRACT_MISMATCH"), None), False
             old = session.interpretation_receipts.get(request.request_id)
             if request.request_id in session.requests:
                 return (self.error(request, "REQUEST_ID_CONFLICT"), None), False
@@ -192,6 +194,8 @@ class InterpretationService:
             expected_versions=request.expected_versions, payload=payload)
 
     def _review(self, session, request):
+        if session.workflow_contract != "v1":
+            return self.error(request, "CONTRACT_MISMATCH"), False
         if request.operation == "get_interpretation":
             return self._response(session, request), False
         fp = fingerprint(request)

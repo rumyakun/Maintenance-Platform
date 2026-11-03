@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test'
 
 export async function confirmed(page: Page) {
-  await page.goto('/')
+  await page.goto('/legacy.html')
   await page.getByRole('button', { name: /상황 정리 시작/ }).click()
   await page.getByLabel('관찰한 내용', { exact: true }).fill('가상 기록: 해수 냉각 스트레이너 차압 표시 변화')
   await page.getByLabel('관찰자 역할', { exact: true }).selectOption('초급 기관사')

@@ -1,0 +1,303 @@
+"""Report-v1 contracts, independent of the legacy v1 wire representation."""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import Field, StrictBool, StrictFloat, StrictInt, model_validator
+
+from .base import ContractModel, NonEmptyStr, OpaqueId, PositiveVersion
+from .domain import SessionContext, TimeExpression
+from .enums import StateCode
+
+
+Resolution = Literal["missing", "answered", "unknown", "unavailable", "conflicting"]
+InformationQuality = Literal["observed", "received", "estimated"]
+FactField = Literal[
+    "description", "phenomenon", "onset_time", "trend", "operating_context",
+    "recent_change", "environment", "measurement", "alarm", "reporting",
+    "performed_action", "related_observation", "impact_scope", "unknown_items",
+]
+ReportOperation = Literal[
+    "start_session", "update_report", "prepare_summary", "confirm_summary",
+    "build_report_draft", "acknowledge_draft_review", "sync_session_state",
+    "restart_after_hold", "end_session",
+]
+
+
+class TextAnswer(ContractModel):
+    resolution: Resolution = "missing"
+    value: NonEmptyStr | None = None
+
+    @model_validator(mode="after")
+    def check_value(self) -> TextAnswer:
+        if (self.resolution in {"answered", "conflicting"}) != (self.value is not None):
+            raise ValueError("answer state and value must agree")
+        return self
+
+
+class TimeAnswer(ContractModel):
+    resolution: Resolution = "missing"
+    value: TimeExpression | None = None
+
+    @model_validator(mode="after")
+    def check_value(self) -> TimeAnswer:
+        if (self.resolution in {"answered", "conflicting"}) != (self.value is not None):
+            raise ValueError("answer state and time must agree")
+        if self.value is not None and self.value.time_kind == "unknown":
+            raise ValueError("use an explicit unknown answer instead of a time value")
+        return self
+
+
+class AlarmAnswer(TextAnswer):
+    value: Literal["present", "none"] | None = None
+
+
+class ReportingAnswer(TextAnswer):
+    value: Literal["reported", "not_reported"] | None = None
+
+
+class ActionAnswer(TextAnswer):
+    value: Literal["performed", "none"] | None = None
+
+
+class MeasurementAnswer(TextAnswer):
+    value: Literal["recorded", "none"] | None = None
+
+
+class ApprovalAnswer(TextAnswer):
+    value: Literal["approved", "not_approved"] | None = None
+
+
+class OperatingAnswer(TextAnswer):
+    value: Literal["running", "stopped", "standby"] | None = None
+
+
+class ReportEquipmentContext(ContractModel):
+    system_scope: Literal["sea_water_cooling"]
+    equipment_type: Literal["strainer"]
+    functional_label: NonEmptyStr
+    functional_location: NonEmptyStr | None = None
+    operating_state: OperatingAnswer = Field(default_factory=OperatingAnswer)
+
+
+class SourceSpan(ContractModel):
+    start: int = Field(strict=True, ge=0)
+    end: int = Field(strict=True, gt=0)
+
+    @model_validator(mode="after")
+    def check_order(self) -> SourceSpan:
+        if self.end <= self.start:
+            raise ValueError("source span must be nonempty")
+        return self
+
+
+class ReceivedContext(ContractModel):
+    role: TextAnswer = Field(default_factory=TextAnswer)
+    time: TimeAnswer = Field(default_factory=TimeAnswer)
+
+
+class MeasurementContext(ContractModel):
+    numeric_value: StrictInt | StrictFloat | None = None
+    unit: TextAnswer = Field(default_factory=TextAnswer)
+    measurement_point: TextAnswer = Field(default_factory=TextAnswer)
+    instrument_source: TextAnswer = Field(default_factory=TextAnswer)
+    time: TimeAnswer = Field(default_factory=TimeAnswer)
+
+    @model_validator(mode="after")
+    def check_numeric_context(self) -> MeasurementContext:
+        if self.numeric_value is not None and (
+            self.unit.resolution != "answered"
+            or self.measurement_point.resolution != "answered"
+            or self.time.resolution not in {"answered", "unknown", "unavailable"}
+        ):
+            raise ValueError("incomplete measurements must remain descriptions")
+        return self
+
+
+class ReportingContext(ContractModel):
+    target_role: TextAnswer = Field(default_factory=TextAnswer)
+    time: TimeAnswer = Field(default_factory=TimeAnswer)
+
+
+class ActionContext(ContractModel):
+    time: TimeAnswer = Field(default_factory=TimeAnswer)
+    observed_result: TextAnswer = Field(default_factory=TextAnswer)
+    approval: ApprovalAnswer = Field(default_factory=ApprovalAnswer)
+
+
+class ComparisonContext(ContractModel):
+    baseline: TextAnswer = Field(default_factory=TextAnswer)
+    time: TimeAnswer = Field(default_factory=TimeAnswer)
+
+
+class FactEntry(ContractModel):
+    entry_id: OpaqueId
+    field_key: FactField
+    content: TextAnswer = Field(default_factory=TextAnswer)
+    quality_state: InformationQuality | None = None
+    # A user-confirmed context identity; no semantic conflict inference from prose.
+    context_key: NonEmptyStr | None = None
+    source_span: SourceSpan | None = None
+    occurrence_time: TimeAnswer = Field(default_factory=TimeAnswer)
+    received: ReceivedContext | None = None
+    measurement: MeasurementContext | None = None
+    reporting: ReportingContext | None = None
+    performed_action: ActionContext | None = None
+    comparison: ComparisonContext | None = None
+
+    @model_validator(mode="after")
+    def check_context(self) -> FactEntry:
+        has_content = self.content.resolution in {"answered", "conflicting"}
+        if has_content != (self.quality_state is not None):
+            raise ValueError("known facts require explicit information quality")
+        contexts = (self.received, self.measurement, self.reporting, self.performed_action, self.comparison)
+        event_context = self.field_key in {"alarm", "reporting", "performed_action"}
+        if not has_content and not event_context and (any(c is not None for c in contexts) or self.occurrence_time.resolution != "missing"):
+            raise ValueError("an unknown fact cannot carry known context")
+        if self.received is not None and self.quality_state != "received":
+            raise ValueError("received context belongs to received facts")
+        for field, context in (("measurement", self.measurement), ("reporting", self.reporting),
+                               ("performed_action", self.performed_action)):
+            if context is not None and self.field_key != field:
+                raise ValueError("context must match the fact field")
+        return self
+
+
+class SafetyAnswers(ContractModel):
+    # Required direct answers: neither has a default.
+    safety_concern: Literal["clear", "observed", "unknown"]
+    immediate_risk_concern: StrictBool
+
+
+class ReportRecord(ContractModel):
+    observer_role: NonEmptyStr
+    equipment_context: ReportEquipmentContext
+    original_description: str = Field(strict=True, min_length=1)
+    observation_time: TimeAnswer = Field(default_factory=TimeAnswer)
+    safety: SafetyAnswers
+    memo: str | None = Field(default=None, strict=True, min_length=1)
+    measurement_status: MeasurementAnswer = Field(default_factory=MeasurementAnswer)
+    alarm_status: AlarmAnswer = Field(default_factory=AlarmAnswer)
+    reporting_status: ReportingAnswer = Field(default_factory=ReportingAnswer)
+    action_status: ActionAnswer = Field(default_factory=ActionAnswer)
+    entries: list[FactEntry] = Field(min_length=1, max_length=128)
+
+    @model_validator(mode="after")
+    def check_references(self) -> ReportRecord:
+        if not self.original_description.strip() or (self.memo is not None and not self.memo.strip()):
+            raise ValueError("description and optional memo cannot be blank")
+        if not self.equipment_context.functional_label:
+            raise ValueError("generalized equipment label is required")
+        if len({e.entry_id for e in self.entries}) != len(self.entries):
+            raise ValueError("duplicate entry identity")
+        descriptions = [e for e in self.entries if e.field_key == "description"]
+        if not descriptions or any(e.content.resolution not in {"answered", "conflicting"} or e.source_span is None for e in descriptions):
+            raise ValueError("description facts require explicit quality and source spans")
+        for entry in self.entries:
+            if entry.source_span is not None and entry.source_span.end > len(self.original_description):
+                raise ValueError("source span is outside the original description")
+        for field, status, present_value in (
+            ("measurement", self.measurement_status, "recorded"),
+            ("alarm", self.alarm_status, "present"),
+            ("reporting", self.reporting_status, "reported"),
+            ("performed_action", self.action_status, "performed"),
+        ):
+            known = any(e.field_key == field and e.content.resolution in {"answered", "conflicting"} for e in self.entries)
+            present = any(e.field_key == field for e in self.entries)
+            if present and status.resolution == "answered" and status.value != present_value:
+                raise ValueError("occurrence status contradicts recorded content")
+            if known and status.resolution in {"unknown", "unavailable"}:
+                raise ValueError("unknown occurrence cannot carry a known event")
+            if present and status.resolution in {"unknown", "unavailable"} and any(
+                e.field_key == field and (
+                    e.reporting is not None or e.performed_action is not None
+                    or e.occurrence_time.resolution != "missing"
+                ) for e in self.entries
+            ):
+                raise ValueError("unknown occurrence cannot carry event details")
+        return self
+
+
+class ReportIssue(ContractModel):
+    field_path: NonEmptyStr
+    code: Literal["required", "conflicting", "format_invalid", "prohibited"]
+
+
+class ReportSummary(ContractModel):
+    summary_id: OpaqueId
+    summary_version: PositiveVersion
+    record_version: PositiveVersion
+    entry_refs: list[OpaqueId]
+    confirmed: StrictBool = False
+
+
+class ReportSection(ContractModel):
+    section_id: Literal["RP-01", "RP-02", "RP-03", "RP-04", "RP-05", "RP-06",
+                        "RP-07", "RP-08", "RP-09", "RP-10", "RP-11", "RP-12"]
+    title: NonEmptyStr
+    field_refs: list[NonEmptyStr] = Field(default_factory=list)
+    entry_refs: list[OpaqueId] = Field(default_factory=list)
+    empty_message_key: NonEmptyStr | None = None
+
+
+class ReportDocument(ContractModel):
+    draft_id: OpaqueId
+    draft_version: PositiveVersion
+    record_version: PositiveVersion
+    summary_id: OpaqueId
+    summary_version: PositiveVersion
+    sections: list[ReportSection]
+
+
+class DraftReview(ContractModel):
+    draft_id: OpaqueId
+    draft_version: PositiveVersion
+
+
+class ReportSnapshot(ContractModel):
+    record: ReportRecord | None = None
+    record_version: int = Field(default=0, strict=True, ge=0)
+    issues: list[ReportIssue] = Field(default_factory=list)
+    summary: ReportSummary | None = None
+    draft: ReportDocument | None = None
+    review: DraftReview | None = None
+    # Selection/search integration is a separate transition-5 scope.
+    evidence_selection_refs: list[OpaqueId] = Field(default_factory=list, max_length=0)
+
+
+class ReportRequest(ContractModel):
+    contract_version: Literal["report-v1"]
+    operation: ReportOperation
+    request_id: OpaqueId
+    session_id: OpaqueId | None = None
+    expected_version: int | None = Field(default=None, strict=True, ge=0)
+    record: ReportRecord | None = None
+
+    @model_validator(mode="after")
+    def check_shape(self) -> ReportRequest:
+        if self.operation == "start_session":
+            if self.session_id is not None or self.expected_version is not None:
+                raise ValueError("start must not reference an earlier session")
+        elif self.session_id is None:
+            raise ValueError("session identity required")
+        elif self.operation != "sync_session_state" and self.expected_version is None:
+            raise ValueError("current version required")
+        if (self.operation == "update_report") != (self.record is not None):
+            raise ValueError("record is only accepted for update_report")
+        return self
+
+
+class ReportResponse(ContractModel):
+    contract_version: Literal["report-v1"] = "report-v1"
+    request_id: OpaqueId | None = None
+    outcome: Literal["completed", "needs_input", "blocked", "conflict", "failed", "ended"]
+    state_code: StateCode | None = None
+    session: SessionContext | None = None
+    version: int | None = Field(default=None, strict=True, ge=0)
+    allowed_operations: list[ReportOperation] = Field(default_factory=list)
+    snapshot: ReportSnapshot | None = None
+    error_code: NonEmptyStr | None = None
+    field_issues: list[ReportIssue] = Field(default_factory=list)
+    input_disposition: Literal["accepted", "not_committed", "discarded", "not_received"] = "not_committed"
+    replayed: StrictBool = False

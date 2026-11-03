@@ -11,7 +11,7 @@ test('SQLite 전용: 카탈로그 변조의 실제 500은 이전 카드나 0건�
   if (!catalog || basename(catalog) !== 'synthetic.sqlite3' ||
       dirname(dirname(resolve(catalog))) !== resolve(tmpdir()) ||
       !basename(dirname(catalog)).startsWith('maintenance-platform-e2e-')) throw new Error('Unexpected test catalog')
-  await page.goto('/')
+  await page.goto('/legacy.html')
   await page.getByRole('button', { name: /지식 찾기 시작/ }).click()
   await page.getByLabel('찾고 싶은 내용', { exact: true }).fill('가상 차압 관찰 기록')
   await search(page)

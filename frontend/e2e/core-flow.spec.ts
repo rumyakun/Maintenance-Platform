@@ -5,7 +5,7 @@ for (const [label, flow] of [['상황 정리 시작', '상황 정리'], ['지식
     test.setTimeout(30000)
     const posts: string[] = []
     page.on('request', req => { if (req.url().includes('/api/')) posts.push(req.url()) })
-    await page.goto('/')
+    await page.goto('/legacy.html')
     await expect(page.getByRole('heading', { name: '무엇을 도와드릴까요?' })).toBeVisible()
     const startResponse = page.waitForResponse(r => r.url().endsWith('/api/v1/sessions/start'))
     await page.getByRole('button', { name: new RegExp(label) }).click()

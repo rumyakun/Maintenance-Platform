@@ -1,5 +1,13 @@
 # Backend
 
+## 2026-11-02 전환 2 — 보고 전용 백엔드
+
+[전환 2 구현·계약 기록](../docs/report-workflow/TRANSITION_02_BACKEND_IMPLEMENTATION.md)에 따라 report-v1의 상황 기록·누락/상충·요약 확인·RP 12구역·초안별 검토와 별도 종료를 추가했습니다. 기존 v1·interpretation-v1 형식은 보존하며 계약이 다른 세션 접근은 409로 거부합니다. 새 주소는 본문 POST인 `/api/report-v1/sessions/start`, `/api/report-v1/session-operations`, `/api/report-v1/sessions/end`입니다.
+
+같은 메모리 저장소·안전 규칙·만료/폐기 경계를 사용하며 새 저장소·의존성·모델 실행은 없습니다. 전체 pytest **431개(새 보고 55개 포함) 통과·기존 경고 2건**입니다. 화면은 아직 기존 v1을 사용합니다. report-v1 화면 연결은 전환 3, 선택적 검색/자료 선택은 전환 5의 별도 범위입니다. 자동 진단 또는 조작 지시를 제공하지 않습니다.
+
+아래는 기존 단계의 구현·검증 이력과 실행 안내입니다.
+
 5-1의 데이터·전송 계약, 5-2∼5-4의 결정론적 규칙과 5-5의 FastAPI·단일 프로세스 메모리 세션을 구현한 Python 백엔드입니다. 6-4에서 완전 가상 지식 카탈로그의 선택적 SQLite 저장·검색 연결을 추가했습니다. 실제 사고자료·제조사 자료 및 외부 서비스와는 연결하지 않습니다.
 
 7-2에서 기본 프런트엔드의 세션 수명주기를 연결하고 `sync_session_state`의 현재 객체 snapshot과 맥락별 허용 행동 응답을 보완했습니다. 상세 계약·검증은 [7-2 구현 기록](../docs/phase-07-integration/API_FOUNDATION_IMPLEMENTATION.md)을 참고하세요. 전체 pytest 206개가 통과했습니다.

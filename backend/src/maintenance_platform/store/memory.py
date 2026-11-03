@@ -27,6 +27,9 @@ from maintenance_platform.contracts.domain import (
     FollowupExchange,
 )
 from maintenance_platform.contracts.transport import ResponseEnvelope
+from maintenance_platform.contracts.report_workflow import (
+    DraftReview, ReportDocument, ReportRecord, ReportResponse, ReportSummary,
+)
 from maintenance_platform.rules.session import FieldResolution, SessionVersions
 
 
@@ -52,8 +55,30 @@ class CachedOperation:
 
 
 @dataclass(slots=True)
+class ReportReceipt:
+    fingerprint: str
+    version: int
+    response: ReportResponse | None
+
+
+@dataclass(slots=True)
+class ReportSessionData:
+    version: int = 0
+    record_version: int = 0
+    record: ReportRecord | None = None
+    summary: ReportSummary | None = None
+    draft: ReportDocument | None = None
+    review: DraftReview | None = None
+    next_summary_version: int = 1
+    next_draft_version: int = 1
+    receipts: dict[str, ReportReceipt] = field(default_factory=dict)
+
+
+@dataclass(slots=True)
 class MemorySession:
     context: SessionContext
+    workflow_contract: str = "v1"
+    report_workflow: ReportSessionData | None = None
     intake: SituationIntake | None = None
     observations: dict[str, ObservationItem] = field(default_factory=dict)
     current_observation_ids: dict[str, str] = field(default_factory=dict)
@@ -103,7 +128,7 @@ class MemorySession:
 class StartCacheEntry:
     payload_fingerprint: str
     session_id: str
-    response: ResponseEnvelope
+    response: ResponseEnvelope | ReportResponse
 
 
 T = TypeVar("T")
@@ -124,7 +149,7 @@ class SessionStore:
         request_id: str,
         payload_fingerprint: str,
         session: MemorySession,
-        response: ResponseEnvelope,
+        response: ResponseEnvelope | ReportResponse,
     ) -> None:
         with self._lock:
             if request_id in self._start_cache:
@@ -140,8 +165,8 @@ class SessionStore:
 
     def start_once(
         self, *, request_id: str, payload_fingerprint: str, now: datetime,
-        factory: Callable[[], tuple[MemorySession, ResponseEnvelope]],
-    ) -> ResponseEnvelope:
+        factory: Callable[[], tuple[MemorySession, ResponseEnvelope | ReportResponse]],
+    ) -> ResponseEnvelope | ReportResponse:
         """Lookup, expiry, conflict check and creation share one lock."""
         with self._lock:
             entry = self._start_cache.get(request_id)

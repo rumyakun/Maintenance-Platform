@@ -323,6 +323,10 @@ class SessionService:
 
         now = self.clock()
         def finish(session: MemorySession) -> tuple[ServiceResult, bool]:
+            if session.workflow_contract != CONTRACT_VERSION:
+                return self._standalone_error(request=request, status_code=409,
+                    code=ErrorCode.STATE_TRANSITION_CONFLICT, category=ErrorCategory.CONFLICT,
+                    retry_mode=RetryMode.NEW_REQUEST), False
             existing = session.requests.get(request.request_id)
             if existing is not None:
                 return self._request_reuse_error(request, session), False
@@ -396,6 +400,10 @@ class SessionService:
         fingerprint: str,
         now: datetime,
     ) -> tuple[ServiceResult, bool]:
+        if session.workflow_contract != CONTRACT_VERSION:
+            return self._standalone_error(request=request, status_code=409,
+                code=ErrorCode.STATE_TRANSITION_CONFLICT, category=ErrorCategory.CONFLICT,
+                retry_mode=RetryMode.NEW_REQUEST), False
         if request.request_id in session.interpretation_receipts:
             return self._request_reuse_error(request, session), False
         existing = session.requests.get(request.request_id)

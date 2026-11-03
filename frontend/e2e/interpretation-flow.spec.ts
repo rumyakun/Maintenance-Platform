@@ -5,7 +5,7 @@ test.skip(process.env.MAINTENANCE_INTERPRETATION_E2E !== '1', 'Requires the dedi
 const path = '/api/interpretation-v1/session-operations'
 const source = '  🙂 가상 기록: 해수 스트레이너 차압은 모릅니다. 경보는 확인할 수 없습니다.  '
 async function start(page: Page, flow = '상황 정리') {
-  await page.goto('/'); await page.getByRole('button', { name: new RegExp(`${flow} 시작`) }).click()
+  await page.goto('/legacy.html'); await page.getByRole('button', { name: new RegExp(`${flow} 시작`) }).click()
   await page.getByRole('button', { name: '해석 초안 사용', exact: true }).click()
 }
 async function generate(page: Page, raw = source) {

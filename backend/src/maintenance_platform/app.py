@@ -30,6 +30,8 @@ from maintenance_platform.contracts.errors import sanitized_issues
 from maintenance_platform.contracts.interpretation import InterpretationRequest, InterpretationResponse
 from maintenance_platform.interpretation.service import InterpretationService
 from maintenance_platform.interpretation.runtime import adapter_from_environment
+from maintenance_platform.contracts.report_workflow import ReportIssue, ReportRequest, ReportResponse
+from maintenance_platform.services.report_workflow import ReportWorkflowService, report_error
 
 
 MAX_REQUEST_BYTES = 256 * 1024
@@ -81,6 +83,7 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
     )
     interpretation_service = InterpretationService(session_service,
         adapter=interpretation_adapter or adapter_from_environment())
+    report_service = ReportWorkflowService(session_service)
 
     @asynccontextmanager
     async def lifespan(_application: FastAPI):
@@ -110,6 +113,14 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
     )
     application.state.session_service = session_service
     application.state.interpretation_service = interpretation_service
+    application.state.report_service = report_service
+
+    def transport_error(request, code, category, retry_mode, status_code):
+        if request.url.path.startswith("/api/report-v1/"):
+            return JSONResponse(status_code=status_code,
+                content=report_error(code.value).model_dump(mode="json", exclude_none=True),
+                headers={"Cache-Control": "no-store"})
+        return _json_response(_error_envelope(code=code, category=category, retry_mode=retry_mode), status_code)
 
     @application.middleware("http")
     async def protect_transport(request: Request, call_next):  # type: ignore[no-untyped-def]
@@ -118,14 +129,8 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
             if request.method == "POST" and not content_type.lower().startswith(
                 "application/json"
             ):
-                return _json_response(
-                    _error_envelope(
-                        code=ErrorCode.UNSUPPORTED_MEDIA_TYPE,
-                        category=ErrorCategory.CONTRACT,
-                        retry_mode=RetryMode.NEW_REQUEST,
-                    ),
-                    415,
-                )
+                return transport_error(request, ErrorCode.UNSUPPORTED_MEDIA_TYPE,
+                    ErrorCategory.CONTRACT, RetryMode.NEW_REQUEST, 415)
             content_length = request.headers.get("content-length")
             if content_length is not None:
                 try:
@@ -133,24 +138,12 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
                 except ValueError:
                     too_large = True
                 if too_large:
-                    return _json_response(
-                        _error_envelope(
-                            code=ErrorCode.PAYLOAD_TOO_LARGE,
-                            category=ErrorCategory.CONTRACT,
-                            retry_mode=RetryMode.NEW_REQUEST,
-                        ),
-                        413,
-                    )
+                    return transport_error(request, ErrorCode.PAYLOAD_TOO_LARGE,
+                        ErrorCategory.CONTRACT, RetryMode.NEW_REQUEST, 413)
             body = await request.body()
             if len(body) > MAX_REQUEST_BYTES:
-                return _json_response(
-                    _error_envelope(
-                        code=ErrorCode.PAYLOAD_TOO_LARGE,
-                        category=ErrorCategory.CONTRACT,
-                        retry_mode=RetryMode.NEW_REQUEST,
-                    ),
-                    413,
-                )
+                return transport_error(request, ErrorCode.PAYLOAD_TOO_LARGE,
+                    ErrorCategory.CONTRACT, RetryMode.NEW_REQUEST, 413)
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
         return response
@@ -159,6 +152,11 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
     async def request_validation_handler(
         _request: Request, exc: RequestValidationError
     ) -> JSONResponse:
+        if _request.url.path.startswith("/api/report-v1/"):
+            issues = sanitized_issues(exc.errors(), ReportRequest, prefix="", code="format_invalid")
+            return JSONResponse(status_code=422, content=report_error("REQUEST_MALFORMED",
+                issues=[ReportIssue(field_path=i.field_key, code="format_invalid") for i in issues]
+                ).model_dump(mode="json", exclude_none=True), headers={"Cache-Control": "no-store"})
         if _request.url.path == "/api/interpretation-v1/session-operations":
             return JSONResponse(status_code=422, content=InterpretationResponse(status="unavailable",
                 error_code="REQUEST_MALFORMED").model_dump(mode="json", exclude_none=True), headers={"Cache-Control": "no-store"})
@@ -177,6 +175,9 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
     async def internal_error_handler(
         _request: Request, _exc: Exception
     ) -> JSONResponse:
+        if _request.url.path.startswith("/api/report-v1/"):
+            return JSONResponse(status_code=500, content=report_error("TEMPORARY_PROCESSING_FAILURE"
+                ).model_dump(mode="json", exclude_none=True), headers={"Cache-Control": "no-store"})
         return _json_response(
             _error_envelope(
                 code=ErrorCode.TEMPORARY_PROCESSING_FAILURE,
@@ -223,6 +224,27 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
     )
     def end_session(request: RequestEnvelope, response: Response) -> ResponseEnvelope:
         result = session_service.end(request)
+        response.status_code = result.status_code
+        return result.response
+
+    @application.post("/api/report-v1/sessions/start", response_model=ReportResponse,
+                      response_model_exclude_none=True)
+    def start_report_session(request: ReportRequest, response: Response) -> ReportResponse:
+        result = report_service.start(request)
+        response.status_code = result.status_code
+        return result.response
+
+    @application.post("/api/report-v1/session-operations", response_model=ReportResponse,
+                      response_model_exclude_none=True)
+    def report_operation(request: ReportRequest, response: Response) -> ReportResponse:
+        result = report_service.operate(request)
+        response.status_code = result.status_code
+        return result.response
+
+    @application.post("/api/report-v1/sessions/end", response_model=ReportResponse,
+                      response_model_exclude_none=True)
+    def end_report_session(request: ReportRequest, response: Response) -> ReportResponse:
+        result = report_service.end(request)
         response.status_code = result.status_code
         return result.response
 

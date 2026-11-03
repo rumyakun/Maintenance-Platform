@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useReducer, useState, type FormEvent, type ReactNode } from 'react'
 import { appReducer, initialState, type AnswerStatus, type AppState, type Evidence } from './model'
 import { ConnectionApp } from './ConnectionApp'
+import { ReportApp } from './report/ReportApp'
 import {
   evaluateFollowup,
   evaluateIntake,
@@ -809,8 +810,8 @@ function questionLabel(id: string) {
   return followupQuestions.find((item) => item.id === id)?.title ?? id
 }
 
-function App() {
+export function LegacyApp() {
   return <ConnectionApp renderStart={start => <StartScreen connected onSituation={() => start('situation')} onKnowledge={() => start('knowledge')} />} />
 }
 
-export default App
+export default ReportApp

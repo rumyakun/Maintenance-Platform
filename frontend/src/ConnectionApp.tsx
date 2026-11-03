@@ -4,9 +4,10 @@ import type { Flow } from './api/contracts'
 import { ConnectedWorkspace } from './knowledge/KnowledgeWorkspace'
 import { fieldLabels } from './situation/model'
 
-export function ConnectionApp({ renderStart, adapter: supplied }: {
+export function ConnectionApp({ renderStart, adapter: supplied, knowledgeOnly = false }: {
   renderStart: (start: (flow: Flow) => void) => ReactNode
   adapter?: SessionAdapter
+  knowledgeOnly?: boolean
 }) {
   const [adapter] = useState(() => supplied ?? new SessionAdapter())
   const state = useSyncExternalStore(adapter.subscribe, adapter.getState)
@@ -29,7 +30,7 @@ export function ConnectionApp({ renderStart, adapter: supplied }: {
     <a className="skip-link" href="#main-content">본문으로 바로가기</a>
     <header className="app-header">
       <div className="brand"><span className="brand-mark" aria-hidden="true">S</span><span><strong>Strainer Compass</strong><small>해수 냉각 스트레이너 지식지원</small></span></div>
-      <div className="header-meta"><span className="status-dot" /><span>8-4 · 로컬 해석 확인</span></div>
+      <div className="header-meta"><span className="status-dot" /><span>{knowledgeOnly ? '가상 자료 열람' : '8-4 · 로컬 해석 확인'}</span></div>
     </header>
     <div className="prototype-banner" role="note"><strong>로컬 검증 단계</strong><span>상황 정리·가상 자료 검색·보고 초안 검토를 지원합니다. 실제 자료의 검색·출처 제공은 보류 상태입니다.</span></div>
     <main id="main-content" className="main-content" aria-busy={busy || ['loading', 'applying', 'closing'].includes(interpretation.phase)}>
@@ -38,7 +39,7 @@ export function ConnectionApp({ renderStart, adapter: supplied }: {
         {state.phase === 'expired' && <p role="status">세션이 만료되었거나 사용할 수 없습니다. 빈 세션으로 다시 시작하세요.</p>}
         {renderStart(flow => { void adapter.start(flow) })}
       </> : <div className="screen-frame connected-frame"><section className="content-card connected-session">
-        <h1 data-screen-title tabIndex={-1}>{held ? '서버가 작업을 보류했습니다' : '로컬 서버 세션 연결'}</h1>
+        <h1 data-screen-title tabIndex={-1}>{held ? '서버가 작업을 보류했습니다' : knowledgeOnly ? '참고자료 열람' : '로컬 서버 세션 연결'}</h1>
         <p>자동 진단 또는 조작 지시를 제공하지 않습니다.</p>
         {busy && <p role="status">서버 응답을 기다리고 있습니다.</p>}
         {state.issue && <div className="alert alert--error" role="alert">
@@ -53,7 +54,7 @@ export function ConnectionApp({ renderStart, adapter: supplied }: {
           return <li key={i}>{key ? fieldLabels[key] : '입력 항목'}: 값의 형식과 필수 내용을 확인해 주세요.</li>
         })}</ul>}
         {held && <p className="alert alert--warning" role="alert">{heldCopy[state.response!.state_code!]}</p>}
-        {session && <dl className="summary-list">
+        {session && !knowledgeOnly && <dl className="summary-list">
           <div><dt>선택한 경로</dt><dd>{session.current_flow === 'situation' ? '상황 정리' : '지식 찾기'}</dd></div>
           <div><dt>서버 상태</dt><dd>{state.response?.state_code}</dd></div>
           <div><dt>연결 범위</dt><dd>{session.current_flow === 'situation' ? '상황 정리·가상 검색·보고 초안' : '가상 자료 직접 검색'}</dd></div>
@@ -70,7 +71,7 @@ export function ConnectionApp({ renderStart, adapter: supplied }: {
         {!hasSession && state.phase === 'error' && !state.canRetry && <p>서버 종료를 확인하지 못한 세션은 서버의 만료 정책에 따라 정리됩니다.</p>}
         {held && !allowed.includes('restart_situation') && <p className="field-help">새 상황을 입력하려면 세션을 종료한 뒤 시작해 주세요.</p>}
       </section>
-        {session && <ConnectedWorkspace key={session.session_id} adapter={adapter} state={state} />}
+        {session && <ConnectedWorkspace key={session.session_id} adapter={adapter} state={state} knowledgeOnly={knowledgeOnly} />}
       </div>}
     </main>
     <footer className="app-footer"><span>활성 세션은 브라우저와 로컬 서버 메모리에서 임시 처리됩니다. 새로고침 후 복원하지 않습니다.</span><span>실제 근거자료·외부 업무 시스템 미연결</span></footer>
