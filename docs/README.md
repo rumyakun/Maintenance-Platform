@@ -1,8 +1,8 @@
 # 프로젝트 문서 안내
 
-## 2026-11-03 현재 진행
+## 2026-11-04 현재 진행
 
-전환 3의 보고 중심 화면 연결·관련 검사를 완료했다. [전환 3 화면 구현 기록](./report-workflow/TRANSITION_03_FRONTEND_IMPLEMENTATION.md)을 참조한다. Vitest 89개·관련 실제 API/Chrome 22개·정적 검사/빌드 통과이며 실제 모델 호출 0회다. 다음 후보 전환 4는 별도 요청/승인 대상이다. 아래 화면 미구현·다음 전환 3 표현은 전환 2 당시 기록이다.
+전환 4의 LLM 없는 기본 보고 흐름 종합 검증을 완료했다(D-069). [전환 4 결과](./report-workflow/TRANSITION_04_BASIC_FLOW_VERIFICATION.md)에 RP 12구역·RW-01∼13의 근거·실패와 한계를 기록했다. pytest 431개·Vitest 89개·기본 Chrome 53개(새 보고 16 포함)·정적 검사/빌드 통과이며 별도 설정 Chrome 13개 제외·실제 모델 호출 0회다. 제품 코드는 [전환 3](./report-workflow/TRANSITION_03_FRONTEND_IMPLEMENTATION.md) 기준을 유지한다. 다음 후보 전환 5는 별도 요청/승인 대상이다. 아래 화면 미구현·다음 전환 3 표현은 전환 2 당시 기록이다.
 
 ## 2026-11-02 현재 제품 방향
 

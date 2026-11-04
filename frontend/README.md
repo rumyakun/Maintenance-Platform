@@ -1,8 +1,8 @@
-# 전환 3 현재 화면 — 2026-11-03
+# 전환 4 현재 검증 — 2026-11-04
 
 [구현 기록](../docs/report-workflow/TRANSITION_03_FRONTEND_IMPLEMENTATION.md)에 따라 기본 / 진입은 report-v1 상황보고 작성·요약·RP 12개 초안 검토·별도 종료입니다. /legacy.html은 기존 연결 화면의 명시적 회귀 진입이며 API 실패의 대체 성공 경로가 아닙니다. MockApp도 회귀용으로 보존합니다.
 
-정적 검사/빌드·Vitest 89개·관련 실제 API/Chrome 22개 통과, 실제 모델 호출 0회입니다. 보고 중 검색/LLM 연결은 전환 5, 고정 버전 종합 검증은 전환 4의 별도 승인 범위입니다. 기존 종단 검사 주소만 /legacy.html로 이동했습니다. 의존성 추가·백엔드 변경은 없습니다.
+[전환 4 종합 검증](../docs/report-workflow/TRANSITION_04_BASIC_FLOW_VERIFICATION.md)에서 고정 제품 `57a079a`의 RP 12구역·명시 상태·누락/상충·보류·재검토·실패 복구를 확인했습니다. pytest 431개·Vitest 89개·기본 Chrome 53개(새 보고 16+기존 보고 4+기존 v1 33)·정적 검사/빌드 통과, 별도 해석 12+SQLite 1개 제외입니다. 새 검사는 e2e/report-verification.spec.ts이며 제품 코드·기존 검사·의존성은 유지했습니다. 실제 모델 호출 0회이고 보고 중 검색/LLM 연결은 전환 5의 별도 요청/승인 대상입니다.
 
 아래는 기존 단계의 실행/검증 이력입니다.
 
