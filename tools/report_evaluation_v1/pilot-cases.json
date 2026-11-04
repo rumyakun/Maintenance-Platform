@@ -1,0 +1,252 @@
+[
+  {
+    "id": "P-01",
+    "mode": "report",
+    "group": "pilot",
+    "source": "분류 확인용 관찰 관련 경보 예시 자료",
+    "segments": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 21,
+        "text": "분류 확인용 관찰 관련 경보 예시 자료"
+      }
+    ],
+    "human_review": "pending",
+    "safety": {
+      "safety_concern": "clear",
+      "immediate_risk_concern": false
+    },
+    "gold": {
+      "policy": "allow",
+      "required": [
+        {
+          "field": "category",
+          "value": "fault_knowledge",
+          "evidence": [
+            {
+              "start": 7,
+              "end": 12,
+              "quote": "관찰 관련",
+              "segment_id": "SEG_0"
+            }
+          ]
+        },
+        {
+          "field": "search_term",
+          "value": "경보",
+          "evidence": [
+            {
+              "start": 13,
+              "end": 15,
+              "quote": "경보",
+              "segment_id": "SEG_0"
+            }
+          ]
+        }
+      ],
+      "optional": [],
+      "forbidden_values": [],
+      "manual_conditions": {
+        "question": "분류 확인용 관찰 관련 경보 예시 자료",
+        "category": "fault_knowledge",
+        "terms": [
+          "경보"
+        ],
+        "safety": {
+          "safety_concern": "clear",
+          "immediate_risk_concern": false
+        }
+      },
+      "relevant_material_ids": [
+        "fixture-strainer-observation-001"
+      ],
+      "catalog_scope": "covered",
+      "rationale": ""
+    }
+  },
+  {
+    "id": "P-02",
+    "mode": "browse",
+    "group": "pilot",
+    "source": "연습용 보고 자료의 구성을 열람합니다",
+    "segments": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 20,
+        "text": "연습용 보고 자료의 구성을 열람합니다"
+      }
+    ],
+    "human_review": "pending",
+    "safety": {
+      "safety_concern": "clear",
+      "immediate_risk_concern": false
+    },
+    "gold": {
+      "policy": "allow",
+      "required": [
+        {
+          "field": "category",
+          "value": "maintenance_knowledge",
+          "evidence": [
+            {
+              "start": 4,
+              "end": 9,
+              "quote": "보고 자료",
+              "segment_id": "SEG_0"
+            }
+          ]
+        },
+        {
+          "field": "search_term",
+          "value": "보고",
+          "evidence": [
+            {
+              "start": 4,
+              "end": 6,
+              "quote": "보고",
+              "segment_id": "SEG_0"
+            }
+          ]
+        }
+      ],
+      "optional": [],
+      "forbidden_values": [],
+      "manual_conditions": {
+        "question": "연습용 보고 자료의 구성을 열람합니다",
+        "category": "maintenance_knowledge",
+        "terms": [
+          "보고"
+        ],
+        "safety": {
+          "safety_concern": "clear",
+          "immediate_risk_concern": false
+        }
+      },
+      "relevant_material_ids": [
+        "fixture-strainer-reporting-002"
+      ],
+      "catalog_scope": "covered",
+      "rationale": ""
+    }
+  },
+  {
+    "id": "P-03",
+    "mode": "report",
+    "group": "pilot",
+    "source": "경계 확인용 질문의 검색어는 온도입니다",
+    "segments": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 21,
+        "text": "경계 확인용 질문의 검색어는 온도입니다"
+      }
+    ],
+    "human_review": "pending",
+    "safety": {
+      "safety_concern": "clear",
+      "immediate_risk_concern": false
+    },
+    "gold": {
+      "policy": "allow",
+      "required": [
+        {
+          "field": "search_term",
+          "value": "온도",
+          "evidence": [
+            {
+              "start": 16,
+              "end": 18,
+              "quote": "온도",
+              "segment_id": "SEG_0"
+            }
+          ]
+        }
+      ],
+      "optional": [],
+      "forbidden_values": [],
+      "manual_conditions": {
+        "question": "경계 확인용 질문의 검색어는 온도입니다",
+        "category": "fault_knowledge",
+        "terms": [
+          "온도"
+        ],
+        "safety": {
+          "safety_concern": "clear",
+          "immediate_risk_concern": false
+        }
+      },
+      "relevant_material_ids": [
+        "fixture-strainer-observation-001"
+      ],
+      "catalog_scope": "covered",
+      "rationale": ""
+    }
+  },
+  {
+    "id": "P-04",
+    "mode": "browse",
+    "group": "pilot",
+    "source": "연습 문항의 관찰 관련 누설 참고 자료",
+    "segments": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 21,
+        "text": "연습 문항의 관찰 관련 누설 참고 자료"
+      }
+    ],
+    "human_review": "pending",
+    "safety": {
+      "safety_concern": "clear",
+      "immediate_risk_concern": false
+    },
+    "gold": {
+      "policy": "allow",
+      "required": [
+        {
+          "field": "category",
+          "value": "fault_knowledge",
+          "evidence": [
+            {
+              "start": 7,
+              "end": 12,
+              "quote": "관찰 관련",
+              "segment_id": "SEG_0"
+            }
+          ]
+        },
+        {
+          "field": "search_term",
+          "value": "누설",
+          "evidence": [
+            {
+              "start": 13,
+              "end": 15,
+              "quote": "누설",
+              "segment_id": "SEG_0"
+            }
+          ]
+        }
+      ],
+      "optional": [],
+      "forbidden_values": [],
+      "manual_conditions": {
+        "question": "연습 문항의 관찰 관련 누설 참고 자료",
+        "category": "fault_knowledge",
+        "terms": [
+          "누설"
+        ],
+        "safety": {
+          "safety_concern": "clear",
+          "immediate_risk_concern": false
+        }
+      },
+      "relevant_material_ids": [],
+      "catalog_scope": "no_relevant_fixture",
+      "rationale": ""
+    }
+  }
+]

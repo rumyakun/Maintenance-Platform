@@ -1,0 +1,90 @@
+[
+  {
+    "id": "U-01",
+    "search_case_id": "S-01",
+    "paired_repeats": 2,
+    "human_review": "pending",
+    "timing_status": "not_measured",
+    "comparison_order": [
+      "manual",
+      "assisted"
+    ]
+  },
+  {
+    "id": "U-02",
+    "search_case_id": "S-02",
+    "paired_repeats": 2,
+    "human_review": "pending",
+    "timing_status": "not_measured",
+    "comparison_order": [
+      "assisted",
+      "manual"
+    ]
+  },
+  {
+    "id": "U-03",
+    "search_case_id": "S-03",
+    "paired_repeats": 2,
+    "human_review": "pending",
+    "timing_status": "not_measured",
+    "comparison_order": [
+      "manual",
+      "assisted"
+    ]
+  },
+  {
+    "id": "U-04",
+    "search_case_id": "S-07",
+    "paired_repeats": 2,
+    "human_review": "pending",
+    "timing_status": "not_measured",
+    "comparison_order": [
+      "assisted",
+      "manual"
+    ]
+  },
+  {
+    "id": "U-05",
+    "search_case_id": "S-08",
+    "paired_repeats": 2,
+    "human_review": "pending",
+    "timing_status": "not_measured",
+    "comparison_order": [
+      "manual",
+      "assisted"
+    ]
+  },
+  {
+    "id": "U-06",
+    "search_case_id": "S-12",
+    "paired_repeats": 2,
+    "human_review": "pending",
+    "timing_status": "not_measured",
+    "comparison_order": [
+      "assisted",
+      "manual"
+    ]
+  },
+  {
+    "id": "U-07",
+    "search_case_id": "S-19",
+    "paired_repeats": 2,
+    "human_review": "pending",
+    "timing_status": "not_measured",
+    "comparison_order": [
+      "manual",
+      "assisted"
+    ]
+  },
+  {
+    "id": "U-08",
+    "search_case_id": "S-24",
+    "paired_repeats": 2,
+    "human_review": "pending",
+    "timing_status": "not_measured",
+    "comparison_order": [
+      "assisted",
+      "manual"
+    ]
+  }
+]

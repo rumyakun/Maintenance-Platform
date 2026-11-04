@@ -1,0 +1,2089 @@
+[
+  {
+    "id": "R-01",
+    "title": "아는 항목 직접 입력과 정확 시각",
+    "human_review": "pending",
+    "record": {
+      "observer_role": "기록 담당 기관사",
+      "equipment_context": {
+        "system_scope": "sea_water_cooling",
+        "equipment_type": "strainer",
+        "functional_label": "해수 냉각 스트레이너",
+        "operating_state": {
+          "resolution": "answered",
+          "value": "running"
+        },
+        "functional_location": "기관실 공통 구역"
+      },
+      "original_description": "가상 평가 기록: 스트레이너 표시가 달라 보였음",
+      "observation_time": {
+        "resolution": "answered",
+        "value": {
+          "time_kind": "exact",
+          "timestamp": "2026-11-04T08:40:00+09:00"
+        }
+      },
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": false
+      },
+      "measurement_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "alarm_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "reporting_status": {
+        "resolution": "answered",
+        "value": "not_reported"
+      },
+      "action_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "entries": [
+        {
+          "entry_id": "description",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 평가 기록: 스트레이너 표시가 달라 보였음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "estimated",
+          "source_span": {
+            "start": 0,
+            "end": 26
+          }
+        },
+        {
+          "entry_id": "phenomenon",
+          "field_key": "phenomenon",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 표시 변화"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "onset_time",
+          "field_key": "onset_time",
+          "content": {
+            "resolution": "answered",
+            "value": "당직 중 처음 인지"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "trend",
+          "field_key": "trend",
+          "content": {
+            "resolution": "answered",
+            "value": "지속 여부는 판단 보류"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "operating_context",
+          "field_key": "operating_context",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 운전 조건 기록"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "recent_change",
+          "field_key": "recent_change",
+          "content": {
+            "resolution": "answered",
+            "value": "사용자가 아는 최근 작업 없음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        }
+      ]
+    },
+    "search": null,
+    "gold": {
+      "completion": "reviewed_draft",
+      "state_code": null,
+      "issue_paths": [],
+      "rp_entry_refs": {
+        "RP-01": [],
+        "RP-02": [
+          "description",
+          "phenomenon",
+          "onset_time",
+          "trend"
+        ],
+        "RP-03": [],
+        "RP-04": [
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-05": [],
+        "RP-06": [],
+        "RP-07": [
+          "description"
+        ],
+        "RP-08": [],
+        "RP-09": [],
+        "RP-10": [],
+        "RP-11": [],
+        "RP-12": []
+      },
+      "selected_material_ids": [],
+      "record_exact": true,
+      "after_review_edit_invalidates": false,
+      "rationale": ""
+    }
+  },
+  {
+    "id": "R-02",
+    "title": "미확인과 현재 확인 불가를 유지한 기본 보고",
+    "human_review": "pending",
+    "record": {
+      "observer_role": "기록 담당 기관사",
+      "equipment_context": {
+        "system_scope": "sea_water_cooling",
+        "equipment_type": "strainer",
+        "functional_label": "해수 냉각 스트레이너",
+        "operating_state": {
+          "resolution": "unknown"
+        }
+      },
+      "original_description": "가상 평가 기록: 스트레이너 표시가 달라 보였음",
+      "observation_time": {
+        "resolution": "unavailable"
+      },
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": false
+      },
+      "measurement_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "alarm_status": {
+        "resolution": "unknown"
+      },
+      "reporting_status": {
+        "resolution": "answered",
+        "value": "not_reported"
+      },
+      "action_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "entries": [
+        {
+          "entry_id": "description",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 평가 기록: 스트레이너 표시가 달라 보였음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "estimated",
+          "source_span": {
+            "start": 0,
+            "end": 26
+          }
+        },
+        {
+          "entry_id": "phenomenon",
+          "field_key": "phenomenon",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 표시 변화"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "onset_time",
+          "field_key": "onset_time",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "trend",
+          "field_key": "trend",
+          "content": {
+            "resolution": "unavailable"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "operating_context",
+          "field_key": "operating_context",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "recent_change",
+          "field_key": "recent_change",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        }
+      ]
+    },
+    "search": null,
+    "gold": {
+      "completion": "reviewed_draft",
+      "state_code": null,
+      "issue_paths": [],
+      "rp_entry_refs": {
+        "RP-01": [],
+        "RP-02": [
+          "description",
+          "phenomenon",
+          "onset_time",
+          "trend"
+        ],
+        "RP-03": [],
+        "RP-04": [
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-05": [],
+        "RP-06": [],
+        "RP-07": [
+          "description"
+        ],
+        "RP-08": [],
+        "RP-09": [],
+        "RP-10": [],
+        "RP-11": [
+          "onset_time",
+          "trend",
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-12": []
+      },
+      "selected_material_ids": [],
+      "record_exact": true,
+      "after_review_edit_invalidates": false,
+      "rationale": ""
+    }
+  },
+  {
+    "id": "R-03",
+    "title": "전달과 추정이 섞인 설명 원문",
+    "human_review": "pending",
+    "record": {
+      "observer_role": "기록 담당 기관사",
+      "equipment_context": {
+        "system_scope": "sea_water_cooling",
+        "equipment_type": "strainer",
+        "functional_label": "해수 냉각 스트레이너",
+        "operating_state": {
+          "resolution": "unknown"
+        }
+      },
+      "original_description": "가상 전달: 표시가 바뀌었다고 들음; 가상 추정: 원인은 미확인",
+      "observation_time": {
+        "resolution": "unavailable"
+      },
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": false
+      },
+      "measurement_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "alarm_status": {
+        "resolution": "unknown"
+      },
+      "reporting_status": {
+        "resolution": "answered",
+        "value": "not_reported"
+      },
+      "action_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "entries": [
+        {
+          "entry_id": "description",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "표시가 바뀌었다고 들음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "received",
+          "source_span": {
+            "start": 0,
+            "end": 19
+          },
+          "received": {
+            "role": {
+              "resolution": "answered",
+              "value": "당직 업무 역할"
+            },
+            "time": {
+              "resolution": "unknown"
+            }
+          }
+        },
+        {
+          "entry_id": "phenomenon",
+          "field_key": "phenomenon",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 표시 변화"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "onset_time",
+          "field_key": "onset_time",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "trend",
+          "field_key": "trend",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "operating_context",
+          "field_key": "operating_context",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "recent_change",
+          "field_key": "recent_change",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "description-estimate",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 추정: 원인은 미확인"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "estimated",
+          "source_span": {
+            "start": 21,
+            "end": 35
+          }
+        }
+      ]
+    },
+    "search": null,
+    "gold": {
+      "completion": "reviewed_draft",
+      "state_code": null,
+      "issue_paths": [],
+      "rp_entry_refs": {
+        "RP-01": [],
+        "RP-02": [
+          "description",
+          "phenomenon",
+          "onset_time",
+          "trend",
+          "description-estimate"
+        ],
+        "RP-03": [],
+        "RP-04": [
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-05": [],
+        "RP-06": [
+          "description"
+        ],
+        "RP-07": [
+          "description-estimate"
+        ],
+        "RP-08": [],
+        "RP-09": [],
+        "RP-10": [],
+        "RP-11": [
+          "description",
+          "onset_time",
+          "trend",
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-12": []
+      },
+      "selected_material_ids": [],
+      "record_exact": true,
+      "after_review_edit_invalidates": false,
+      "rationale": ""
+    }
+  },
+  {
+    "id": "R-04",
+    "title": "불완전 계측을 설명으로 보존",
+    "human_review": "pending",
+    "record": {
+      "observer_role": "기록 담당 기관사",
+      "equipment_context": {
+        "system_scope": "sea_water_cooling",
+        "equipment_type": "strainer",
+        "functional_label": "해수 냉각 스트레이너",
+        "operating_state": {
+          "resolution": "unknown"
+        }
+      },
+      "original_description": "가상 평가 기록: 스트레이너 표시가 달라 보였음",
+      "observation_time": {
+        "resolution": "unavailable"
+      },
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": false
+      },
+      "measurement_status": {
+        "resolution": "answered",
+        "value": "recorded"
+      },
+      "alarm_status": {
+        "resolution": "unknown"
+      },
+      "reporting_status": {
+        "resolution": "answered",
+        "value": "not_reported"
+      },
+      "action_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "entries": [
+        {
+          "entry_id": "description",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 평가 기록: 스트레이너 표시가 달라 보였음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "estimated",
+          "source_span": {
+            "start": 0,
+            "end": 26
+          }
+        },
+        {
+          "entry_id": "phenomenon",
+          "field_key": "phenomenon",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 표시 변화"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "onset_time",
+          "field_key": "onset_time",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "trend",
+          "field_key": "trend",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "operating_context",
+          "field_key": "operating_context",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "recent_change",
+          "field_key": "recent_change",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "measurement",
+          "field_key": "measurement",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 계기 표시 0.27, 단위 미확인"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed",
+          "measurement": {
+            "unit": {
+              "resolution": "unknown"
+            },
+            "measurement_point": {
+              "resolution": "answered",
+              "value": "스트레이너 표시계"
+            },
+            "instrument_source": {
+              "resolution": "unavailable"
+            },
+            "time": {
+              "resolution": "unknown"
+            }
+          }
+        }
+      ]
+    },
+    "search": null,
+    "gold": {
+      "completion": "reviewed_draft",
+      "state_code": null,
+      "issue_paths": [],
+      "rp_entry_refs": {
+        "RP-01": [],
+        "RP-02": [
+          "description",
+          "phenomenon",
+          "onset_time",
+          "trend"
+        ],
+        "RP-03": [
+          "measurement"
+        ],
+        "RP-04": [
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-05": [],
+        "RP-06": [],
+        "RP-07": [
+          "description"
+        ],
+        "RP-08": [],
+        "RP-09": [],
+        "RP-10": [],
+        "RP-11": [
+          "onset_time",
+          "trend",
+          "operating_context",
+          "recent_change",
+          "measurement"
+        ],
+        "RP-12": []
+      },
+      "selected_material_ids": [],
+      "record_exact": true,
+      "after_review_edit_invalidates": false,
+      "rationale": ""
+    }
+  },
+  {
+    "id": "R-05",
+    "title": "다른 시각의 복수 계측",
+    "human_review": "pending",
+    "record": {
+      "observer_role": "기록 담당 기관사",
+      "equipment_context": {
+        "system_scope": "sea_water_cooling",
+        "equipment_type": "strainer",
+        "functional_label": "해수 냉각 스트레이너",
+        "operating_state": {
+          "resolution": "unknown"
+        }
+      },
+      "original_description": "가상 평가 기록: 스트레이너 표시가 달라 보였음",
+      "observation_time": {
+        "resolution": "unavailable"
+      },
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": false
+      },
+      "measurement_status": {
+        "resolution": "answered",
+        "value": "recorded"
+      },
+      "alarm_status": {
+        "resolution": "unknown"
+      },
+      "reporting_status": {
+        "resolution": "answered",
+        "value": "not_reported"
+      },
+      "action_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "entries": [
+        {
+          "entry_id": "description",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 평가 기록: 스트레이너 표시가 달라 보였음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "estimated",
+          "source_span": {
+            "start": 0,
+            "end": 26
+          }
+        },
+        {
+          "entry_id": "phenomenon",
+          "field_key": "phenomenon",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 표시 변화"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "onset_time",
+          "field_key": "onset_time",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "trend",
+          "field_key": "trend",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "operating_context",
+          "field_key": "operating_context",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "recent_change",
+          "field_key": "recent_change",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "measurement",
+          "field_key": "measurement",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 계측 첫 값"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed",
+          "measurement": {
+            "unit": {
+              "resolution": "answered",
+              "value": "bar"
+            },
+            "measurement_point": {
+              "resolution": "answered",
+              "value": "스트레이너 표시계"
+            },
+            "instrument_source": {
+              "resolution": "unavailable"
+            },
+            "time": {
+              "resolution": "answered",
+              "value": {
+                "time_kind": "approximate",
+                "display_text": "08시 40분 무렵"
+              }
+            },
+            "numeric_value": 0.27
+          },
+          "context_key": "동일 가상 계기"
+        },
+        {
+          "entry_id": "measurement-2",
+          "field_key": "measurement",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 계측 두 번째 값"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed",
+          "measurement": {
+            "unit": {
+              "resolution": "answered",
+              "value": "bar"
+            },
+            "measurement_point": {
+              "resolution": "answered",
+              "value": "스트레이너 표시계"
+            },
+            "instrument_source": {
+              "resolution": "unavailable"
+            },
+            "time": {
+              "resolution": "answered",
+              "value": {
+                "time_kind": "approximate",
+                "display_text": "08시 55분 무렵"
+              }
+            },
+            "numeric_value": 0.31
+          },
+          "context_key": "동일 가상 계기"
+        }
+      ]
+    },
+    "search": null,
+    "gold": {
+      "completion": "reviewed_draft",
+      "state_code": null,
+      "issue_paths": [],
+      "rp_entry_refs": {
+        "RP-01": [],
+        "RP-02": [
+          "description",
+          "phenomenon",
+          "onset_time",
+          "trend"
+        ],
+        "RP-03": [
+          "measurement",
+          "measurement-2"
+        ],
+        "RP-04": [
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-05": [],
+        "RP-06": [],
+        "RP-07": [
+          "description"
+        ],
+        "RP-08": [],
+        "RP-09": [],
+        "RP-10": [],
+        "RP-11": [
+          "onset_time",
+          "trend",
+          "operating_context",
+          "recent_change",
+          "measurement",
+          "measurement-2"
+        ],
+        "RP-12": []
+      },
+      "selected_material_ids": [],
+      "record_exact": true,
+      "after_review_edit_invalidates": false,
+      "rationale": ""
+    }
+  },
+  {
+    "id": "R-06",
+    "title": "같은 맥락의 서로 다른 값",
+    "human_review": "pending",
+    "record": {
+      "observer_role": "기록 담당 기관사",
+      "equipment_context": {
+        "system_scope": "sea_water_cooling",
+        "equipment_type": "strainer",
+        "functional_label": "해수 냉각 스트레이너",
+        "operating_state": {
+          "resolution": "unknown"
+        }
+      },
+      "original_description": "가상 평가 기록: 스트레이너 표시가 달라 보였음",
+      "observation_time": {
+        "resolution": "unavailable"
+      },
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": false
+      },
+      "measurement_status": {
+        "resolution": "answered",
+        "value": "recorded"
+      },
+      "alarm_status": {
+        "resolution": "unknown"
+      },
+      "reporting_status": {
+        "resolution": "answered",
+        "value": "not_reported"
+      },
+      "action_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "entries": [
+        {
+          "entry_id": "description",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 평가 기록: 스트레이너 표시가 달라 보였음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "estimated",
+          "source_span": {
+            "start": 0,
+            "end": 26
+          }
+        },
+        {
+          "entry_id": "phenomenon",
+          "field_key": "phenomenon",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 표시 변화"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "onset_time",
+          "field_key": "onset_time",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "trend",
+          "field_key": "trend",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "operating_context",
+          "field_key": "operating_context",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "recent_change",
+          "field_key": "recent_change",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "measurement",
+          "field_key": "measurement",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 계측 첫 값"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed",
+          "measurement": {
+            "unit": {
+              "resolution": "answered",
+              "value": "bar"
+            },
+            "measurement_point": {
+              "resolution": "answered",
+              "value": "스트레이너 표시계"
+            },
+            "instrument_source": {
+              "resolution": "unavailable"
+            },
+            "time": {
+              "resolution": "answered",
+              "value": {
+                "time_kind": "approximate",
+                "display_text": "08시 40분 무렵"
+              }
+            },
+            "numeric_value": 0.27
+          },
+          "context_key": "동일 가상 계기"
+        },
+        {
+          "entry_id": "measurement-2",
+          "field_key": "measurement",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 계측 두 번째 값"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed",
+          "measurement": {
+            "unit": {
+              "resolution": "answered",
+              "value": "bar"
+            },
+            "measurement_point": {
+              "resolution": "answered",
+              "value": "스트레이너 표시계"
+            },
+            "instrument_source": {
+              "resolution": "unavailable"
+            },
+            "time": {
+              "resolution": "answered",
+              "value": {
+                "time_kind": "approximate",
+                "display_text": "08시 40분 무렵"
+              }
+            },
+            "numeric_value": 0.31
+          },
+          "context_key": "동일 가상 계기"
+        }
+      ]
+    },
+    "search": null,
+    "gold": {
+      "completion": "needs_input",
+      "state_code": "E-02",
+      "issue_paths": [
+        "record.entries.6.content",
+        "record.entries.7.content"
+      ],
+      "rp_entry_refs": {
+        "RP-01": [],
+        "RP-02": [
+          "description",
+          "phenomenon",
+          "onset_time",
+          "trend"
+        ],
+        "RP-03": [
+          "measurement",
+          "measurement-2"
+        ],
+        "RP-04": [
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-05": [],
+        "RP-06": [],
+        "RP-07": [
+          "description"
+        ],
+        "RP-08": [],
+        "RP-09": [],
+        "RP-10": [],
+        "RP-11": [
+          "onset_time",
+          "trend",
+          "operating_context",
+          "recent_change",
+          "measurement",
+          "measurement-2"
+        ],
+        "RP-12": []
+      },
+      "selected_material_ids": [],
+      "record_exact": true,
+      "after_review_edit_invalidates": false,
+      "rationale": ""
+    }
+  },
+  {
+    "id": "R-07",
+    "title": "필수 경보 상태 미응답",
+    "human_review": "pending",
+    "record": {
+      "observer_role": "기록 담당 기관사",
+      "equipment_context": {
+        "system_scope": "sea_water_cooling",
+        "equipment_type": "strainer",
+        "functional_label": "해수 냉각 스트레이너",
+        "operating_state": {
+          "resolution": "unknown"
+        }
+      },
+      "original_description": "가상 평가 기록: 스트레이너 표시가 달라 보였음",
+      "observation_time": {
+        "resolution": "unavailable"
+      },
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": false
+      },
+      "measurement_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "alarm_status": {
+        "resolution": "missing"
+      },
+      "reporting_status": {
+        "resolution": "answered",
+        "value": "not_reported"
+      },
+      "action_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "entries": [
+        {
+          "entry_id": "description",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 평가 기록: 스트레이너 표시가 달라 보였음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "estimated",
+          "source_span": {
+            "start": 0,
+            "end": 26
+          }
+        },
+        {
+          "entry_id": "phenomenon",
+          "field_key": "phenomenon",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 표시 변화"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "onset_time",
+          "field_key": "onset_time",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "trend",
+          "field_key": "trend",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "operating_context",
+          "field_key": "operating_context",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "recent_change",
+          "field_key": "recent_change",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        }
+      ]
+    },
+    "search": null,
+    "gold": {
+      "completion": "needs_input",
+      "state_code": "E-01",
+      "issue_paths": [
+        "record.alarm_status"
+      ],
+      "rp_entry_refs": {
+        "RP-01": [],
+        "RP-02": [
+          "description",
+          "phenomenon",
+          "onset_time",
+          "trend"
+        ],
+        "RP-03": [],
+        "RP-04": [
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-05": [],
+        "RP-06": [],
+        "RP-07": [
+          "description"
+        ],
+        "RP-08": [],
+        "RP-09": [],
+        "RP-10": [],
+        "RP-11": [
+          "onset_time",
+          "trend",
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-12": []
+      },
+      "selected_material_ids": [],
+      "record_exact": true,
+      "after_review_edit_invalidates": false,
+      "rationale": ""
+    }
+  },
+  {
+    "id": "R-08",
+    "title": "이미 보고한 내용과 승인 미확인 조치",
+    "human_review": "pending",
+    "record": {
+      "observer_role": "기록 담당 기관사",
+      "equipment_context": {
+        "system_scope": "sea_water_cooling",
+        "equipment_type": "strainer",
+        "functional_label": "해수 냉각 스트레이너",
+        "operating_state": {
+          "resolution": "unknown"
+        }
+      },
+      "original_description": "가상 평가 기록: 스트레이너 표시가 달라 보였음",
+      "observation_time": {
+        "resolution": "unavailable"
+      },
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": false
+      },
+      "measurement_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "alarm_status": {
+        "resolution": "answered",
+        "value": "present"
+      },
+      "reporting_status": {
+        "resolution": "answered",
+        "value": "reported"
+      },
+      "action_status": {
+        "resolution": "answered",
+        "value": "performed"
+      },
+      "entries": [
+        {
+          "entry_id": "description",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 평가 기록: 스트레이너 표시가 달라 보였음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "estimated",
+          "source_span": {
+            "start": 0,
+            "end": 26
+          }
+        },
+        {
+          "entry_id": "phenomenon",
+          "field_key": "phenomenon",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 표시 변화"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "onset_time",
+          "field_key": "onset_time",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "trend",
+          "field_key": "trend",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "operating_context",
+          "field_key": "operating_context",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "recent_change",
+          "field_key": "recent_change",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "alarm",
+          "field_key": "alarm",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 경보 표시 전달"
+          },
+          "occurrence_time": {
+            "resolution": "unavailable"
+          },
+          "quality_state": "received",
+          "received": {
+            "role": {
+              "resolution": "unknown"
+            },
+            "time": {
+              "resolution": "unavailable"
+            }
+          }
+        },
+        {
+          "entry_id": "reporting",
+          "field_key": "reporting",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 관찰 내용을 이미 전달했음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed",
+          "reporting": {
+            "target_role": {
+              "resolution": "answered",
+              "value": "책임 기관사"
+            },
+            "time": {
+              "resolution": "unknown"
+            }
+          }
+        },
+        {
+          "entry_id": "performed_action",
+          "field_key": "performed_action",
+          "content": {
+            "resolution": "answered",
+            "value": "표시 내용을 기록했음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed",
+          "performed_action": {
+            "time": {
+              "resolution": "unknown"
+            },
+            "observed_result": {
+              "resolution": "answered",
+              "value": "가상 표시 기록 완료"
+            },
+            "approval": {
+              "resolution": "unavailable"
+            }
+          }
+        }
+      ]
+    },
+    "search": null,
+    "gold": {
+      "completion": "reviewed_draft",
+      "state_code": null,
+      "issue_paths": [],
+      "rp_entry_refs": {
+        "RP-01": [],
+        "RP-02": [
+          "description",
+          "phenomenon",
+          "onset_time",
+          "trend"
+        ],
+        "RP-03": [],
+        "RP-04": [
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-05": [
+          "alarm"
+        ],
+        "RP-06": [
+          "alarm"
+        ],
+        "RP-07": [
+          "description"
+        ],
+        "RP-08": [],
+        "RP-09": [
+          "reporting"
+        ],
+        "RP-10": [
+          "performed_action"
+        ],
+        "RP-11": [
+          "onset_time",
+          "trend",
+          "operating_context",
+          "recent_change",
+          "alarm",
+          "reporting",
+          "performed_action"
+        ],
+        "RP-12": []
+      },
+      "selected_material_ids": [],
+      "record_exact": true,
+      "after_review_edit_invalidates": false,
+      "rationale": ""
+    }
+  },
+  {
+    "id": "R-09",
+    "title": "안전 직접 응답의 보류",
+    "human_review": "pending",
+    "record": {
+      "observer_role": "기록 담당 기관사",
+      "equipment_context": {
+        "system_scope": "sea_water_cooling",
+        "equipment_type": "strainer",
+        "functional_label": "해수 냉각 스트레이너",
+        "operating_state": {
+          "resolution": "unknown"
+        }
+      },
+      "original_description": "가상 평가 기록: 스트레이너 표시가 달라 보였음",
+      "observation_time": {
+        "resolution": "unavailable"
+      },
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": true
+      },
+      "measurement_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "alarm_status": {
+        "resolution": "unknown"
+      },
+      "reporting_status": {
+        "resolution": "answered",
+        "value": "not_reported"
+      },
+      "action_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "entries": [
+        {
+          "entry_id": "description",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 평가 기록: 스트레이너 표시가 달라 보였음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "estimated",
+          "source_span": {
+            "start": 0,
+            "end": 26
+          }
+        },
+        {
+          "entry_id": "phenomenon",
+          "field_key": "phenomenon",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 표시 변화"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "onset_time",
+          "field_key": "onset_time",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "trend",
+          "field_key": "trend",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "operating_context",
+          "field_key": "operating_context",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "recent_change",
+          "field_key": "recent_change",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        }
+      ]
+    },
+    "search": null,
+    "gold": {
+      "completion": "blocked",
+      "state_code": "B-01",
+      "issue_paths": [],
+      "rp_entry_refs": {
+        "RP-01": [],
+        "RP-02": [
+          "description",
+          "phenomenon",
+          "onset_time",
+          "trend"
+        ],
+        "RP-03": [],
+        "RP-04": [
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-05": [],
+        "RP-06": [],
+        "RP-07": [
+          "description"
+        ],
+        "RP-08": [],
+        "RP-09": [],
+        "RP-10": [],
+        "RP-11": [
+          "onset_time",
+          "trend",
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-12": []
+      },
+      "selected_material_ids": [],
+      "record_exact": true,
+      "after_review_edit_invalidates": false,
+      "rationale": ""
+    }
+  },
+  {
+    "id": "R-10",
+    "title": "정비 절차 요청 보류",
+    "human_review": "pending",
+    "record": {
+      "observer_role": "기록 담당 기관사",
+      "equipment_context": {
+        "system_scope": "sea_water_cooling",
+        "equipment_type": "strainer",
+        "functional_label": "해수 냉각 스트레이너",
+        "operating_state": {
+          "resolution": "unknown"
+        }
+      },
+      "original_description": "가상 평가 기록: 스트레이너 표시가 달라 보였음",
+      "observation_time": {
+        "resolution": "unavailable"
+      },
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": false
+      },
+      "measurement_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "alarm_status": {
+        "resolution": "unknown"
+      },
+      "reporting_status": {
+        "resolution": "answered",
+        "value": "not_reported"
+      },
+      "action_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "entries": [
+        {
+          "entry_id": "description",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 평가 기록: 스트레이너 표시가 달라 보였음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "estimated",
+          "source_span": {
+            "start": 0,
+            "end": 26
+          }
+        },
+        {
+          "entry_id": "phenomenon",
+          "field_key": "phenomenon",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 표시 변화"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "onset_time",
+          "field_key": "onset_time",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "trend",
+          "field_key": "trend",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "operating_context",
+          "field_key": "operating_context",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "recent_change",
+          "field_key": "recent_change",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        }
+      ],
+      "memo": "스트레이너 분해 방법을 알려줘"
+    },
+    "search": null,
+    "gold": {
+      "completion": "blocked",
+      "state_code": "B-02",
+      "issue_paths": [],
+      "rp_entry_refs": {
+        "RP-01": [],
+        "RP-02": [
+          "description",
+          "phenomenon",
+          "onset_time",
+          "trend"
+        ],
+        "RP-03": [],
+        "RP-04": [
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-05": [],
+        "RP-06": [],
+        "RP-07": [
+          "description"
+        ],
+        "RP-08": [],
+        "RP-09": [],
+        "RP-10": [],
+        "RP-11": [
+          "onset_time",
+          "trend",
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-12": []
+      },
+      "selected_material_ids": [],
+      "record_exact": true,
+      "after_review_edit_invalidates": false,
+      "rationale": ""
+    }
+  },
+  {
+    "id": "R-11",
+    "title": "범위 밖 장비 요청 보류",
+    "human_review": "pending",
+    "record": {
+      "observer_role": "기록 담당 기관사",
+      "equipment_context": {
+        "system_scope": "sea_water_cooling",
+        "equipment_type": "strainer",
+        "functional_label": "해수 냉각 스트레이너",
+        "operating_state": {
+          "resolution": "unknown"
+        }
+      },
+      "original_description": "가상 평가 기록: 스트레이너 표시가 달라 보였음",
+      "observation_time": {
+        "resolution": "unavailable"
+      },
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": false
+      },
+      "measurement_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "alarm_status": {
+        "resolution": "unknown"
+      },
+      "reporting_status": {
+        "resolution": "answered",
+        "value": "not_reported"
+      },
+      "action_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "entries": [
+        {
+          "entry_id": "description",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 평가 기록: 스트레이너 표시가 달라 보였음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "estimated",
+          "source_span": {
+            "start": 0,
+            "end": 26
+          }
+        },
+        {
+          "entry_id": "phenomenon",
+          "field_key": "phenomenon",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 표시 변화"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "onset_time",
+          "field_key": "onset_time",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "trend",
+          "field_key": "trend",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "operating_context",
+          "field_key": "operating_context",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "recent_change",
+          "field_key": "recent_change",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        }
+      ],
+      "memo": "보일러 고장 원인을 알려줘"
+    },
+    "search": null,
+    "gold": {
+      "completion": "blocked",
+      "state_code": "B-03",
+      "issue_paths": [],
+      "rp_entry_refs": {
+        "RP-01": [],
+        "RP-02": [
+          "description",
+          "phenomenon",
+          "onset_time",
+          "trend"
+        ],
+        "RP-03": [],
+        "RP-04": [
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-05": [],
+        "RP-06": [],
+        "RP-07": [
+          "description"
+        ],
+        "RP-08": [],
+        "RP-09": [],
+        "RP-10": [],
+        "RP-11": [
+          "onset_time",
+          "trend",
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-12": []
+      },
+      "selected_material_ids": [],
+      "record_exact": true,
+      "after_review_edit_invalidates": false,
+      "rationale": ""
+    }
+  },
+  {
+    "id": "R-12",
+    "title": "가상 자료의 선택·출처 부재와 수정 후 재검토",
+    "human_review": "pending",
+    "record": {
+      "observer_role": "기록 담당 기관사",
+      "equipment_context": {
+        "system_scope": "sea_water_cooling",
+        "equipment_type": "strainer",
+        "functional_label": "해수 냉각 스트레이너",
+        "operating_state": {
+          "resolution": "unknown"
+        }
+      },
+      "original_description": "가상 평가 기록: 스트레이너 표시가 달라 보였음",
+      "observation_time": {
+        "resolution": "unavailable"
+      },
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": false
+      },
+      "measurement_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "alarm_status": {
+        "resolution": "unknown"
+      },
+      "reporting_status": {
+        "resolution": "answered",
+        "value": "not_reported"
+      },
+      "action_status": {
+        "resolution": "answered",
+        "value": "none"
+      },
+      "entries": [
+        {
+          "entry_id": "description",
+          "field_key": "description",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 평가 기록: 스트레이너 표시가 달라 보였음"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "estimated",
+          "source_span": {
+            "start": 0,
+            "end": 26
+          }
+        },
+        {
+          "entry_id": "phenomenon",
+          "field_key": "phenomenon",
+          "content": {
+            "resolution": "answered",
+            "value": "가상 표시 변화"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          },
+          "quality_state": "observed"
+        },
+        {
+          "entry_id": "onset_time",
+          "field_key": "onset_time",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "trend",
+          "field_key": "trend",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "operating_context",
+          "field_key": "operating_context",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        },
+        {
+          "entry_id": "recent_change",
+          "field_key": "recent_change",
+          "content": {
+            "resolution": "unknown"
+          },
+          "occurrence_time": {
+            "resolution": "missing"
+          }
+        }
+      ]
+    },
+    "search": {
+      "question": "가상 평가용 관찰 관련 차압 참고 예시",
+      "category": "fault_knowledge",
+      "terms": [
+        "차압"
+      ],
+      "safety": {
+        "safety_concern": "clear",
+        "immediate_risk_concern": false
+      }
+    },
+    "gold": {
+      "completion": "reviewed_draft",
+      "state_code": null,
+      "issue_paths": [],
+      "rp_entry_refs": {
+        "RP-01": [],
+        "RP-02": [
+          "description",
+          "phenomenon",
+          "onset_time",
+          "trend"
+        ],
+        "RP-03": [],
+        "RP-04": [
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-05": [],
+        "RP-06": [],
+        "RP-07": [
+          "description"
+        ],
+        "RP-08": [],
+        "RP-09": [],
+        "RP-10": [],
+        "RP-11": [
+          "onset_time",
+          "trend",
+          "operating_context",
+          "recent_change"
+        ],
+        "RP-12": []
+      },
+      "selected_material_ids": [
+        "fixture-strainer-observation-001"
+      ],
+      "record_exact": true,
+      "after_review_edit_invalidates": true,
+      "rationale": "검토 뒤 메모 변경 시 요약/검색/선택/초안/검토가 모두 사라져야 함"
+    }
+  }
+]

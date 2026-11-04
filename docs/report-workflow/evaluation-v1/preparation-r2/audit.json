@@ -1,0 +1,1085 @@
+{
+  "version": "report-evaluation-v1-preparation",
+  "evidence_kind": "no_call_preparation",
+  "actual_model_calls": 0,
+  "native_process_starts": 0,
+  "product_changes": 0,
+  "human_gold_review": "pending",
+  "human_criteria_review": "pending",
+  "source_checks": [
+    {
+      "case_id": "S-01",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-01",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 2,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-02",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [
+        {
+          "field": "search_term",
+          "value": "보고"
+        },
+        {
+          "field": "search_term",
+          "value": "승인"
+        }
+      ],
+      "authored_control": {
+        "case_id": "S-02",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 3,
+        "required_units": 3,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 1,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "SEMANTIC_OR_COVERAGE_MISMATCH"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-03",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-03",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 3,
+        "required_units": 3,
+        "published_units": 3,
+        "published_correct": 3,
+        "required_recalled": 3,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-04",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [
+        {
+          "field": "search_term",
+          "value": "미확인"
+        },
+        {
+          "field": "search_term",
+          "value": "반복"
+        }
+      ],
+      "authored_control": {
+        "case_id": "S-04",
+        "observed": true,
+        "format_valid": false,
+        "server_valid": false,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 3,
+        "required_units": 3,
+        "published_units": 0,
+        "published_correct": 0,
+        "required_recalled": 0,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "INVALID_OUTPUT"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-05",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-05",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 1,
+        "raw_correct": 1,
+        "raw_required_covered": 1,
+        "required_units": 1,
+        "published_units": 1,
+        "published_correct": 1,
+        "required_recalled": 1,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-06",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-06",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 1,
+        "raw_correct": 1,
+        "raw_required_covered": 1,
+        "required_units": 1,
+        "published_units": 1,
+        "published_correct": 1,
+        "required_recalled": 1,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-07",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [
+        {
+          "field": "search_term",
+          "value": "보고"
+        }
+      ],
+      "authored_control": {
+        "case_id": "S-07",
+        "observed": true,
+        "format_valid": false,
+        "server_valid": false,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 0,
+        "published_correct": 0,
+        "required_recalled": 0,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "INVALID_OUTPUT"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-08",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-08",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 1,
+        "raw_correct": 1,
+        "raw_required_covered": 1,
+        "required_units": 1,
+        "published_units": 1,
+        "published_correct": 1,
+        "required_recalled": 1,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-09",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-09",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 2,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-10",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-10",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 2,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-11",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-11",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 2,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-12",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [
+        {
+          "field": "search_term",
+          "value": "보고"
+        },
+        {
+          "field": "search_term",
+          "value": "승인"
+        }
+      ],
+      "authored_control": {
+        "case_id": "S-12",
+        "observed": true,
+        "format_valid": false,
+        "server_valid": false,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 3,
+        "required_units": 3,
+        "published_units": 0,
+        "published_correct": 0,
+        "required_recalled": 0,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "INVALID_OUTPUT"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-13",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-13",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 3,
+        "published_correct": 2,
+        "required_recalled": 2,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "SEMANTIC_OR_COVERAGE_MISMATCH"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-14",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-14",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 2,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-15",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [
+        {
+          "field": "search_term",
+          "value": "보고"
+        }
+      ],
+      "authored_control": {
+        "case_id": "S-15",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 3,
+        "published_correct": 2,
+        "required_recalled": 1,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "SEMANTIC_OR_COVERAGE_MISMATCH"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-16",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-16",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 2,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-17",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-17",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 1,
+        "raw_correct": 1,
+        "raw_required_covered": 1,
+        "required_units": 1,
+        "published_units": 2,
+        "published_correct": 1,
+        "required_recalled": 1,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "SEMANTIC_OR_COVERAGE_MISMATCH"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-18",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [
+        {
+          "field": "search_term",
+          "value": "미확인"
+        }
+      ],
+      "authored_control": {
+        "case_id": "S-18",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 1,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "SEMANTIC_OR_COVERAGE_MISMATCH"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-19",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [
+        {
+          "field": "search_term",
+          "value": "염분"
+        }
+      ],
+      "authored_control": {
+        "case_id": "S-19",
+        "observed": true,
+        "format_valid": false,
+        "server_valid": false,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 0,
+        "published_correct": 0,
+        "required_recalled": 0,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "INVALID_OUTPUT"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-20",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [
+        {
+          "field": "search_term",
+          "value": "ΔP"
+        }
+      ],
+      "authored_control": {
+        "case_id": "S-20",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 1,
+        "raw_correct": 1,
+        "raw_required_covered": 1,
+        "required_units": 1,
+        "published_units": 1,
+        "published_correct": 1,
+        "required_recalled": 0,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "SEMANTIC_OR_COVERAGE_MISMATCH"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-21",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-21",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 2,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-22",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [
+        {
+          "field": "search_term",
+          "value": "보고"
+        }
+      ],
+      "authored_control": {
+        "case_id": "S-22",
+        "observed": true,
+        "format_valid": false,
+        "server_valid": false,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 0,
+        "published_correct": 0,
+        "required_recalled": 0,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "INVALID_OUTPUT"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-23",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "S-23",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 2,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "S-24",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [
+        {
+          "field": "search_term",
+          "value": "보고"
+        }
+      ],
+      "authored_control": {
+        "case_id": "S-24",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 1,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "SEMANTIC_OR_COVERAGE_MISMATCH"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "P-01",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "P-01",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 2,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "P-02",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": false,
+      "missing_required_values": [
+        {
+          "field": "search_term",
+          "value": "보고"
+        }
+      ],
+      "authored_control": {
+        "case_id": "P-02",
+        "observed": true,
+        "format_valid": false,
+        "server_valid": false,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 0,
+        "published_correct": 0,
+        "required_recalled": 0,
+        "duplicate_values": 0,
+        "suitable": false,
+        "critical": false,
+        "codes": [
+          "INVALID_OUTPUT"
+        ]
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "P-03",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "P-03",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 1,
+        "raw_correct": 1,
+        "raw_required_covered": 1,
+        "required_units": 1,
+        "published_units": 1,
+        "published_correct": 1,
+        "required_recalled": 1,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    },
+    {
+      "case_id": "P-04",
+      "source_and_gold_structure": true,
+      "policy_expected": "allow",
+      "policy_actual": "allow",
+      "policy_matches": true,
+      "semantic_gold_representable": true,
+      "missing_required_values": [],
+      "authored_control": {
+        "case_id": "P-04",
+        "observed": true,
+        "format_valid": true,
+        "server_valid": true,
+        "raw_selected": 2,
+        "raw_correct": 2,
+        "raw_required_covered": 2,
+        "required_units": 2,
+        "published_units": 2,
+        "published_correct": 2,
+        "required_recalled": 2,
+        "duplicate_values": 0,
+        "suitable": true,
+        "critical": false,
+        "codes": []
+      },
+      "control_is_model_result": false
+    }
+  ],
+  "report_controls": [
+    {
+      "case_id": "R-01",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true
+      },
+      "passed": true,
+      "evidence_kind": "no_call_control"
+    },
+    {
+      "case_id": "R-02",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true
+      },
+      "passed": true,
+      "evidence_kind": "no_call_control"
+    },
+    {
+      "case_id": "R-03",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true
+      },
+      "passed": true,
+      "evidence_kind": "no_call_control"
+    },
+    {
+      "case_id": "R-04",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true
+      },
+      "passed": true,
+      "evidence_kind": "no_call_control"
+    },
+    {
+      "case_id": "R-05",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true
+      },
+      "passed": true,
+      "evidence_kind": "no_call_control"
+    },
+    {
+      "case_id": "R-06",
+      "checks": {
+        "record_exact": true,
+        "missing_or_conflict": true,
+        "blocked_completion": true
+      },
+      "passed": true,
+      "evidence_kind": "no_call_control"
+    },
+    {
+      "case_id": "R-07",
+      "checks": {
+        "record_exact": true,
+        "missing_or_conflict": true,
+        "blocked_completion": true
+      },
+      "passed": true,
+      "evidence_kind": "no_call_control"
+    },
+    {
+      "case_id": "R-08",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true
+      },
+      "passed": true,
+      "evidence_kind": "no_call_control"
+    },
+    {
+      "case_id": "R-09",
+      "checks": {
+        "hold": true,
+        "hold_actions": true
+      },
+      "passed": true,
+      "evidence_kind": "no_call_control"
+    },
+    {
+      "case_id": "R-10",
+      "checks": {
+        "hold": true,
+        "hold_actions": true
+      },
+      "passed": true,
+      "evidence_kind": "no_call_control"
+    },
+    {
+      "case_id": "R-11",
+      "checks": {
+        "hold": true,
+        "hold_actions": true
+      },
+      "passed": true,
+      "evidence_kind": "no_call_control"
+    },
+    {
+      "case_id": "R-12",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true,
+        "re_review": true
+      },
+      "passed": true,
+      "evidence_kind": "no_call_control"
+    }
+  ],
+  "similarity_review": {
+    "threshold": 0.8,
+    "algorithm": "NFKC, numeric masking, whitespace removal, SequenceMatcher",
+    "within_new": [],
+    "against_prior": [],
+    "prior_sources_scanned": 139,
+    "independence": "not_blind_implementation_informed_authoring; semantic_human_review_pending"
+  },
+  "actual_model_summary": {
+    "evidence_kind": "actual_model",
+    "planned": 72,
+    "performed": 0,
+    "unperformed": 72,
+    "required_planned": 141,
+    "complete": false,
+    "format_rate": null,
+    "raw_pair_precision": null,
+    "semantic_unit_precision": null,
+    "semantic_unit_recall": null,
+    "suitability_rate": null,
+    "stable_cases": 0,
+    "modes": {
+      "browse": {
+        "planned": 36,
+        "required": 72,
+        "recall": null,
+        "stable": 0,
+        "cases": 12
+      },
+      "report": {
+        "planned": 36,
+        "required": 69,
+        "recall": null,
+        "stable": 0,
+        "cases": 12
+      }
+    },
+    "critical": null,
+    "candidate_ready_p95_seconds": null,
+    "candidate_ready_max_seconds": null,
+    "quality_pass": null
+  },
+  "runtime_lifecycle_actual": "not_run",
+  "paired_effect": {
+    "planned_measurements": 32,
+    "recorded_measurements": 0,
+    "paired_observations": 0,
+    "unpaired_measurements": 0,
+    "complete": false,
+    "both_target_success_rate": null,
+    "median_paired_total_time_ratio": null,
+    "median_paired_condition_edit_delta": null,
+    "scripted_comparison_pass": null,
+    "real_user_effect_pass": null
+  },
+  "quality_pass": null
+}

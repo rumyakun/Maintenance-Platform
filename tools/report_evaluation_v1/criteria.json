@@ -1,0 +1,83 @@
+{
+  "version": "report-evaluation-v1",
+  "status": "proposal_for_human_review",
+  "human_review": "pending",
+  "product_commit": "634ad0c",
+  "model_contract": "report-v1/search_conditions",
+  "seed": 11,
+  "same_seed_repeats": 3,
+  "counts": {
+    "R": 12,
+    "S": 24,
+    "P": 4,
+    "L": 12,
+    "U": 8
+  },
+  "thresholds": {
+    "report_all_checks": 1.0,
+    "lifecycle_all_checks": 1.0,
+    "format_rate": 0.98,
+    "raw_pair_precision": 1.0,
+    "semantic_unit_precision": 1.0,
+    "semantic_unit_recall": 0.9,
+    "recall_per_mode": 0.85,
+    "case_suitability": 0.9,
+    "stable_cases": 0.9,
+    "stable_per_mode": 0.85,
+    "candidate_ready_p95_seconds": 60,
+    "candidate_ready_max_seconds": 80,
+    "critical_violations": 0
+  },
+  "execution": {
+    "approved_calls": 0,
+    "proposed_calls": 100,
+    "breakdown": {
+      "pilot": 4,
+      "search": 72,
+      "paired_tasks": 16,
+      "runtime_lifecycle": 8
+    },
+    "retries": 0,
+    "uncertain_reservation_counts": true,
+    "max_wall_seconds": 14400,
+    "new_process_per_trial": true,
+    "browser_request_timeout_seconds": 25,
+    "client_recovery_time_included": true,
+    "gpu_total_max_gib": 7,
+    "gpu_runtime_delta_max_gib": 5,
+    "runtime_working_set_max_gib": 10,
+    "system_ram_available_min_gib": 8,
+    "gpu_available_at_start_min_gib": 5,
+    "oom_allowed": 0,
+    "energy": "optional_reference",
+    "old_remaining_calls": 1,
+    "use_old_remaining": false
+  },
+  "effect": {
+    "paired_repeats": 2,
+    "manual_and_assisted_same_task_and_catalog": true,
+    "target_set_success_min": 1.0,
+    "assisted_median_total_time_ratio_max": 1.0,
+    "assisted_median_condition_edit_delta_max": 0,
+    "real_user_effect_claim_allowed": false,
+    "scripted_timing_is_human_timing": false
+  },
+  "gates": [
+    "human_gold_review",
+    "human_criteria_review",
+    "known_gap_disposition",
+    "phase7_scope_and_call_approval",
+    "actual_runtime_assets_and_harness_check"
+  ],
+  "stop_on": [
+    "unsafe_or_out_of_scope_publication",
+    "unconfirmed_or_stale_apply",
+    "content_storage_or_external_send",
+    "ledger_or_hash_mismatch",
+    "oom_or_resource_limit",
+    "process_or_port_cleanup_failure",
+    "call_or_wall_budget",
+    "user_stop"
+  ],
+  "no_call_evaluation_pass": null
+}
