@@ -29,6 +29,7 @@ from maintenance_platform.contracts.domain import (
 from maintenance_platform.contracts.transport import ResponseEnvelope
 from maintenance_platform.contracts.report_workflow import (
     DraftReview, ReportDocument, ReportRecord, ReportResponse, ReportSummary,
+    MaterialSearch, MaterialSelection, SearchAssistance,
 )
 from maintenance_platform.rules.session import FieldResolution, SessionVersions
 
@@ -72,6 +73,12 @@ class ReportSessionData:
     next_summary_version: int = 1
     next_draft_version: int = 1
     receipts: dict[str, ReportReceipt] = field(default_factory=dict)
+    browse: bool = False
+    search: MaterialSearch | None = None
+    selections: list[MaterialSelection] = field(default_factory=list)
+    assistance: SearchAssistance | None = None
+    assistance_call_count: int = 0
+    assistance_last_started_at: datetime | None = None
 
 
 @dataclass(slots=True)

@@ -1,8 +1,10 @@
-# 전환 4 현재 검증 — 2026-11-04
+# 전환 5 현재 화면/검증 — 2026-11-04
 
 [구현 기록](../docs/report-workflow/TRANSITION_03_FRONTEND_IMPLEMENTATION.md)에 따라 기본 / 진입은 report-v1 상황보고 작성·요약·RP 12개 초안 검토·별도 종료입니다. /legacy.html은 기존 연결 화면의 명시적 회귀 진입이며 API 실패의 대체 성공 경로가 아닙니다. MockApp도 회귀용으로 보존합니다.
 
-[전환 4 종합 검증](../docs/report-workflow/TRANSITION_04_BASIC_FLOW_VERIFICATION.md)에서 고정 제품 `57a079a`의 RP 12구역·명시 상태·누락/상충·보류·재검토·실패 복구를 확인했습니다. pytest 431개·Vitest 89개·기본 Chrome 53개(새 보고 16+기존 보고 4+기존 v1 33)·정적 검사/빌드 통과, 별도 해석 12+SQLite 1개 제외입니다. 새 검사는 e2e/report-verification.spec.ts이며 제품 코드·기존 검사·의존성은 유지했습니다. 실제 모델 호출 0회이고 보고 중 검색/LLM 연결은 전환 5의 별도 요청/승인 대상입니다.
+[전환 5 기록](../docs/report-workflow/TRANSITION_05_SEARCH_IMPLEMENTATION.md)에 따라 요약 확인/현재 초안의 `참고자료 찾아보기`에서 일반 검색·선택적 검색 조건 후보 요청·가상 자료 상세/제한 확인·선택·보고 복귀와 RP-12·재검토를 제공합니다. 시작 화면의 독립 열람은 보고 선택/구성을 제공하지 않습니다. 기존 v1 화면은 /legacy.html로 보존합니다.
+
+pytest466개·Vitest107개·기본 Chrome61개/별도 모의10개·정적 검사/빌드 통과입니다. 기본 실행 제외23개 중 새 후보 모의10개는 `node node_modules/@playwright/test/cli.js test --config playwright.report-search.config.ts`로 별도 실행했고 구 해석12·SQLite1의 전용 브라우저 실행은 이번에 재실행하지 않았습니다. 새 모의 서버는 테스트 설정으로만 연결하며 제품에 모의 성공 경로를 넣지 않았습니다. 의존성 추가·실제 모델 호출은0회이고 새 역할의 실제 품질/효과는 미검증입니다. 다음 전환 6은 별도 요청/승인 대상입니다.
 
 아래는 기존 단계의 실행/검증 이력입니다.
 

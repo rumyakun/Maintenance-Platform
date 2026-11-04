@@ -21,6 +21,7 @@ from maintenance_platform.store.memory import (
     SessionExpired, SessionUnavailable,
 )
 from .session_service import COPY_VERSION, SessionService
+from .report_search import ReportSearchService, SearchFault
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,8 +42,9 @@ def report_error(code: str, *, request_id=None, issues=()) -> ReportResponse:
 
 
 class ReportWorkflowService:
-    def __init__(self, business: SessionService):
+    def __init__(self, business: SessionService, adapter=None):
         self.business = business
+        self.search = ReportSearchService(business, adapter)
 
     def start(self, request: ReportRequest) -> ReportResult:
         if request.operation != "start_session":
@@ -57,7 +59,7 @@ class ReportWorkflowService:
                 current_screen="SC-02", state_code="N-01", policy_version=POLICY_VERSION,
                 copy_version=COPY_VERSION, knowledge_catalog_version=self.business.repository.catalog_version,
             )
-            session = MemorySession(context=context, workflow_contract="report-v1", report_workflow=ReportSessionData())
+            session = MemorySession(context=context, workflow_contract="report-v1", report_workflow=ReportSessionData(browse=request.mode == "browse"))
             return session, self._response(session, request)
 
         try:
@@ -73,8 +75,11 @@ class ReportWorkflowService:
         if request.operation in {"start_session", "end_session"}:
             return ReportResult(report_error("UNKNOWN_OPERATION", request_id=request.request_id), 400)
         try:
-            return self.business.store.transact(request.session_id, now=self.business.clock(),
+            result = self.business.store.transact(request.session_id, now=self.business.clock(),
                 callback=lambda session: self._transaction(session, request))
+            if request.operation == "request_search_assistance" and result.status_code == 200 and not result.response.replayed and result.response.snapshot and result.response.snapshot.assistance and result.response.snapshot.assistance.status == "pending":
+                return self._infer(request, result.response)
+            return result
         except (SessionExpired, SessionUnavailable):
             return ReportResult(report_error("SESSION_UNAVAILABLE", request_id=request.request_id), 410)
 
@@ -114,7 +119,21 @@ class ReportWorkflowService:
         actions = ["sync_session_state", "end_session"]
         if session.context.state_code.startswith("B-"):
             return [*actions, "restart_after_hold"]
-        actions.append("update_report")
+        if not data.browse:
+            actions.append("update_report")
+        searchable = data.browse or data.summary is not None and data.summary.confirmed
+        if searchable:
+            # Even an as-yet-unreserved request is cancelled by this version barrier.
+            actions.append("discard_search_assistance")
+        if searchable and not (data.assistance and data.assistance.status == "pending"):
+            actions.extend(["search_materials", "request_search_assistance"])
+        if data.assistance is not None:
+            if data.assistance.status == "review_ready":
+                actions.append("apply_search_assistance")
+        if data.search is not None and not data.browse:
+            actions.append("select_material")
+        if data.selections:
+            actions.append("remove_material")
         if data.record is not None and not report_issues(data.record):
             actions.append("prepare_summary")
         if data.summary is not None and not data.summary.confirmed:
@@ -131,7 +150,9 @@ class ReportWorkflowService:
         if not session.context.state_code.startswith("B-"):
             snapshot = ReportSnapshot(record=data.record, record_version=data.record_version,
                 issues=report_issues(data.record) if data.record else [], summary=data.summary,
-                draft=data.draft, review=data.review)
+                draft=data.draft, review=data.review, search=data.search,
+                selections=data.selections or None, evidence_selection_refs=[s.selection_id for s in data.selections],
+                assistance=data.assistance, browse=True if data.browse else None)
         return ReportResponse(request_id=request.request_id, outcome=outcome,
             state_code=session.context.state_code, session=session.context, version=data.version,
             allowed_operations=self._allowed(session), snapshot=snapshot,
@@ -166,6 +187,10 @@ class ReportWorkflowService:
         if error is not None:
             return error, False
         data = session.report_workflow
+        if self.search.refresh(session):
+            data.version += 1
+            for old in data.receipts.values():
+                old.response = None
         signature = fingerprint(request)
         receipt = data.receipts.get(request.request_id)
         if receipt is not None:
@@ -188,8 +213,9 @@ class ReportWorkflowService:
             return ReportResult(report_error("RECEIPT_LIMIT", request_id=request.request_id), 429), False
 
         outcome, disposition = "completed", "accepted"
-        if request.operation == "update_report":
-            evaluation = self._screen(request.record)
+        screening = request.record or request.search or request.assistance_input
+        if screening is not None:
+            evaluation = self._screen(screening)
             if evaluation.external_result == PolicyExternalResult.REENTRY_REQUIRED:
                 # Do not commit the rejected record, even partly, or cache its values.
                 return ReportResult(ReportResponse(request_id=request.request_id, outcome="needs_input",
@@ -197,51 +223,18 @@ class ReportWorkflowService:
                     field_issues=[ReportIssue(field_path=i.field_key, code="prohibited") for i in evaluation.prohibited_issues]), 422), False
             if evaluation.external_result == PolicyExternalResult.BLOCKED:
                 data.record = data.summary = data.draft = data.review = None
+                self.search.clear(data)
                 session.context = session.context.model_copy(update={"state_code": evaluation.decision_code.value})
                 outcome, disposition = "blocked", "discarded"
-            else:
-                data.record = request.record.model_copy(deep=True)
-                data.record_version += 1
-                data.summary = data.draft = data.review = None
-                issues = report_issues(data.record)
-                state = "E-02" if any(i.code == "conflicting" for i in issues) else "E-01" if issues else "N-03"
-                screen = "SC-03" if issues else "SC-04"
-                session.context = session.context.model_copy(update={"state_code": state, "current_screen": screen})
-                outcome = "needs_input" if issues else "completed"
-        elif request.operation == "restart_after_hold":
-            data.record = data.summary = data.draft = data.review = None
-            session.context = session.context.model_copy(update={"state_code": "N-01", "current_screen": "SC-02"})
-        elif request.operation == "prepare_summary":
-            data.summary = ReportSummary(summary_id=self.business.id_factory("report-summary"),
-                summary_version=data.next_summary_version, record_version=data.record_version,
-                entry_refs=[e.entry_id for e in data.record.entries])
-            data.next_summary_version += 1
-            data.draft = data.review = None
-            session.context = session.context.model_copy(update={"state_code": "N-03", "current_screen": "SC-04"})
-        elif request.operation == "confirm_summary":
-            if not self._current_summary(data) or report_issues(data.record):
-                return self._conflict(session, request, "STALE_SUMMARY"), False
-            data.summary = data.summary.model_copy(update={"confirmed": True})
-            session.context = session.context.model_copy(update={"state_code": "N-04", "current_screen": "SC-04"})
-        elif request.operation == "build_report_draft":
-            if not self._current_summary(data) or not data.summary.confirmed or report_issues(data.record):
-                return self._conflict(session, request, "STALE_SUMMARY"), False
-            data.draft = ReportDocument(draft_id=self.business.id_factory("report-draft"),
-                draft_version=data.next_draft_version, record_version=data.record_version,
-                summary_id=data.summary.summary_id, summary_version=data.summary.summary_version,
-                sections=report_sections(data.record))
-            data.next_draft_version += 1
-            data.review = None
-            session.context = session.context.model_copy(update={"state_code": "N-03", "current_screen": "SC-07"})
-        elif request.operation == "acknowledge_draft_review":
-            if not self._current_summary(data) or not data.summary.confirmed or report_issues(data.record) or (
-                data.draft.record_version != data.record_version
-                or data.draft.summary_id != data.summary.summary_id
-                or data.draft.summary_version != data.summary.summary_version
-                or data.draft.sections != report_sections(data.record)
-            ):
-                return self._conflict(session, request, "STALE_DRAFT"), False
-            data.review = DraftReview(draft_id=data.draft.draft_id, draft_version=data.draft.draft_version)
+        if outcome != "blocked":
+            try:
+                self._apply_operation(session, request)
+            except SearchFault as exc:
+                if exc.status == 409:
+                    return self._conflict(session, request, exc.code), False
+                return ReportResult(report_error(exc.code, request_id=request.request_id), exc.status), False
+            if request.operation == "update_report" and report_issues(data.record):
+                outcome = "needs_input"
 
         data.version += 1
         # Keep content-free receipts for stale ID detection, not old record snapshots.
@@ -251,6 +244,92 @@ class ReportWorkflowService:
         response = self._response(session, request, outcome=outcome, disposition=disposition)
         data.receipts[request.request_id] = ReportReceipt(signature, data.version, response.model_copy(deep=True))
         return ReportResult(response), True
+
+    def _apply_operation(self, session, request):
+        data = session.report_workflow
+        if request.operation not in {"request_search_assistance", "apply_search_assistance", "discard_search_assistance"}:
+            data.assistance = None
+        if request.operation == "update_report":
+            self.search.clear(data)
+            data.record = request.record.model_copy(deep=True)
+            data.record_version += 1
+            data.summary = data.draft = data.review = None
+            issues = report_issues(data.record)
+            state = "E-02" if any(i.code == "conflicting" for i in issues) else "E-01" if issues else "N-03"
+            screen = "SC-03" if issues else "SC-04"
+            session.context = session.context.model_copy(update={"state_code": state, "current_screen": screen})
+        elif request.operation == "restart_after_hold":
+            data.record = data.summary = data.draft = data.review = None
+            self.search.clear(data)
+            session.context = session.context.model_copy(update={"state_code": "N-01", "current_screen": "SC-02"})
+        elif request.operation == "prepare_summary":
+            self.search.clear(data)
+            data.summary = ReportSummary(summary_id=self.business.id_factory("report-summary"),
+                summary_version=data.next_summary_version, record_version=data.record_version,
+                entry_refs=[e.entry_id for e in data.record.entries])
+            data.next_summary_version += 1
+            data.draft = data.review = None
+            session.context = session.context.model_copy(update={"state_code": "N-03", "current_screen": "SC-04"})
+        elif request.operation == "confirm_summary":
+            if not self._current_summary(data) or report_issues(data.record):
+                raise SearchFault("STALE_SUMMARY")
+            data.summary = data.summary.model_copy(update={"confirmed": True})
+            session.context = session.context.model_copy(update={"state_code": "N-04", "current_screen": "SC-04"})
+        elif request.operation == "build_report_draft":
+            if not self._current_summary(data) or not data.summary.confirmed or report_issues(data.record):
+                raise SearchFault("STALE_SUMMARY")
+            data.draft = ReportDocument(draft_id=self.business.id_factory("report-draft"),
+                draft_version=data.next_draft_version, record_version=data.record_version,
+                summary_id=data.summary.summary_id, summary_version=data.summary.summary_version,
+                sections=report_sections(data.record, [s.selection_id for s in data.selections]))
+            data.next_draft_version += 1
+            data.review = None
+            session.context = session.context.model_copy(update={"state_code": "N-03", "current_screen": "SC-07"})
+        elif request.operation == "acknowledge_draft_review":
+            if not self._current_summary(data) or not data.summary.confirmed or report_issues(data.record) or (
+                data.draft.record_version != data.record_version
+                or data.draft.summary_id != data.summary.summary_id
+                or data.draft.summary_version != data.summary.summary_version
+                or data.draft.sections != report_sections(data.record, [s.selection_id for s in data.selections])
+            ):
+                raise SearchFault("STALE_DRAFT")
+            data.review = DraftReview(draft_id=data.draft.draft_id, draft_version=data.draft.draft_version)
+        elif request.operation == "search_materials":
+            self.search.search(session, request.search)
+        elif request.operation == "select_material":
+            self.search.select(session, request)
+        elif request.operation == "remove_material":
+            if not any(s.selection_id == request.selection_id for s in data.selections):
+                raise SearchFault("STALE_SELECTION")
+            data.selections = [s for s in data.selections if s.selection_id != request.selection_id]
+            self.search.invalidate_draft(data)
+        elif request.operation == "request_search_assistance":
+            self.search.reserve(data, request)
+        elif request.operation == "discard_search_assistance":
+            data.assistance = None
+        elif request.operation == "apply_search_assistance":
+            self.search.apply(session, request)
+
+    def _infer(self, request, reserved):
+        draft, version = reserved.snapshot.assistance, reserved.version
+        def current(session):
+            data = session.report_workflow
+            return data is not None and data.version == version and data.assistance is not None and data.assistance.assistance_id == draft.assistance_id and data.assistance.status == "pending"
+        def cancelled():
+            try:
+                return self.business.store.transact(request.session_id, now=self.business.clock(), callback=lambda s: (not current(s), False))
+            except (SessionExpired, SessionUnavailable):
+                return True
+        output = self.search.infer(draft, cancelled)
+        def publish(session):
+            if not current(session):
+                return self._conflict(session, request, "STALE_ASSISTANCE"), False
+            session.report_workflow.assistance = output
+            self._touch(session)
+            response = self._response(session, request)
+            session.report_workflow.receipts[request.request_id].response = response.model_copy(deep=True)
+            return ReportResult(response), True
+        return self.business.store.transact(request.session_id, now=self.business.clock(), callback=publish)
 
     @staticmethod
     def _current_summary(data):

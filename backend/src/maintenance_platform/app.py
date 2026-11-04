@@ -83,7 +83,7 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
     )
     interpretation_service = InterpretationService(session_service,
         adapter=interpretation_adapter or adapter_from_environment())
-    report_service = ReportWorkflowService(session_service)
+    report_service = ReportWorkflowService(session_service, adapter=interpretation_service.adapter)
 
     @asynccontextmanager
     async def lifespan(_application: FastAPI):

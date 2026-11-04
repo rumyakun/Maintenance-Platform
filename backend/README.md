@@ -1,5 +1,11 @@
 # Backend
 
+## 2026-11-04 전환 5 — 보고 소유 검색·선택과 검색 전용 후보
+
+[전환 5 기록](../docs/report-workflow/TRANSITION_05_SEARCH_IMPLEMENTATION.md)에 따라 report-v1에 일반 검색·현재 가상 자료 선택/제외·검색 원문 후보 요청/폐기/확인을 추가했습니다. 같은 본문 POST 주소·SessionStore·카탈로그/K-01·안전 규칙·추론 어댑터를 사용하며 구 v1/interpretation-v1 형식과 교차 접근 거부는 유지합니다. 새 서버와 새 보고 프런트엔드를 함께 사용하세요. 이전 엄격 report-v1 클라이언트의 새 연산 이해를 보장하지 않습니다.
+
+전체 pytest466개(신규35)·기존 경고2건, 프런트 단위107개·기본 Chrome61개/별도 모의10개·정적 검사/빌드 통과입니다. 새 질문과 별도 검색 스키마만 추론 입력에 사용하며 최초 상황 해석·보고 문장 생성으로 확대하지 않습니다. 새 의존성/저장소·실제 모델 호출0회, 기존 모델/runtime 실행 설정·호출 원장 보존입니다. 아래 전환 2 설명은 당시 이력입니다.
+
 ## 2026-11-02 전환 2 — 보고 전용 백엔드
 
 [전환 2 구현·계약 기록](../docs/report-workflow/TRANSITION_02_BACKEND_IMPLEMENTATION.md)에 따라 report-v1의 상황 기록·누락/상충·요약 확인·RP 12구역·초안별 검토와 별도 종료를 추가했습니다. 기존 v1·interpretation-v1 형식은 보존하며 계약이 다른 세션 접근은 409로 거부합니다. 새 주소는 본문 POST인 `/api/report-v1/sessions/start`, `/api/report-v1/session-operations`, `/api/report-v1/sessions/end`입니다.

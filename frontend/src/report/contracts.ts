@@ -1,4 +1,5 @@
 import { InvalidResponse, states, screens } from '../api/contracts'
+import { validateSearch, type SearchFields, type SearchConditions, type Review, type Selection } from './searchContracts'
 
 export type Resolution = 'missing' | 'answered' | 'unknown' | 'unavailable' | 'conflicting'
 export type Quality = 'observed' | 'received' | 'estimated'
@@ -24,11 +25,11 @@ export interface RecordData {
   memo?: string; measurement_status: Answer; alarm_status: Answer; reporting_status: Answer; action_status: Answer
   entries: Fact[]
 }
-export const operations = ['start_session', 'update_report', 'prepare_summary', 'confirm_summary', 'build_report_draft', 'acknowledge_draft_review', 'sync_session_state', 'restart_after_hold', 'end_session'] as const
+export const operations = ['start_session', 'update_report', 'prepare_summary', 'confirm_summary', 'build_report_draft', 'acknowledge_draft_review', 'sync_session_state', 'restart_after_hold', 'end_session', 'search_materials', 'select_material', 'remove_material', 'request_search_assistance', 'discard_search_assistance', 'apply_search_assistance'] as const
 export type Operation = typeof operations[number]
 export interface Issue { field_path: string; code: 'required' | 'conflicting' | 'format_invalid' | 'prohibited' }
-export interface Section { section_id: string; title: string; field_refs: string[]; entry_refs: string[]; empty_message_key?: string }
-export interface Snapshot {
+export interface Section { section_id: string; title: string; field_refs: string[]; entry_refs: string[]; empty_message_key?: string; selection_refs?: string[] }
+export interface Snapshot extends SearchFields {
   record?: RecordData; record_version: number; issues: Issue[]
   summary?: { summary_id: string; summary_version: number; record_version: number; entry_refs: string[]; confirmed: boolean }
   draft?: { draft_id: string; draft_version: number; record_version: number; summary_id: string; summary_version: number; sections: Section[] }
@@ -41,7 +42,7 @@ export interface ReportResponse {
   version?: number; allowed_operations: Operation[]; snapshot?: Snapshot; error_code?: string; field_issues: Issue[]
   input_disposition: 'accepted' | 'not_committed' | 'discarded' | 'not_received'; replayed: boolean
 }
-export interface ReportRequest { contract_version: 'report-v1'; operation: Operation; request_id: string; session_id?: string; expected_version?: number; record?: RecordData }
+export interface ReportRequest { contract_version: 'report-v1'; operation: Operation; request_id: string; session_id?: string; expected_version?: number; record?: RecordData; mode?: 'browse'; search?: SearchConditions; assistance_input?: Pick<SearchConditions, 'question' | 'safety'>; assistance_id?: string; reviews?: Review[]; match_id?: string; limitation_acknowledged?: boolean; selection_id?: string }
 export const sectionTitles = ['기본 정보', '관찰 현상', '계측 기록', '운전·환경 맥락', '관련 경보·연관 관찰', '전달받은 정보', '사용자 추정', '안전 관련 응답', '책임자 보고 상태', '기수행 조치', '미확인·확인 불가·상충', '선택한 참고자료']
 
 type Obj = Record<string, unknown>
@@ -119,7 +120,7 @@ export function answerPaths(value: unknown, path = 'record'): string[] {
   if ('resolution' in v) return ['unknown', 'unavailable', 'conflicting'].includes(v.resolution as string) ? [path] : []
   return Object.entries(v).flatMap(([k, child]) => answerPaths(child, `${path}.${k}`))
 }
-export function expectedSections(record: RecordData): Section[] {
+export function expectedSections(record: RecordData, selections: Selection[] = []): Section[] {
   const groups: FactField[][] = [[], ['description', 'phenomenon', 'onset_time', 'trend'], ['measurement'], ['operating_context', 'recent_change', 'environment'], ['alarm', 'related_observation', 'impact_scope'], [], [], [], ['reporting'], ['performed_action'], ['unknown_items'], []]
   const fields: Record<number, string[]> = { 1: ['record.observer_role', 'record.equipment_context.functional_label', 'record.equipment_context.operating_state', 'record.observation_time'], 3: ['record.measurement_status'], 5: ['record.alarm_status'], 8: ['record.safety'], 9: ['record.reporting_status'], 10: ['record.action_status'] }
   if (record.equipment_context.functional_location) fields[1].push('record.equipment_context.functional_location')
@@ -130,10 +131,10 @@ export function expectedSections(record: RecordData): Section[] {
     if (n === 6 || n === 7) refs = record.entries.filter(e => e.quality_state === (n === 6 ? 'received' : 'estimated')).map(e => e.entry_id)
     if (n === 11) { paths = answerPaths(record); refs = [...new Set([...refs, ...record.entries.filter(e => answerPaths(e).length).map(e => e.entry_id)])] }
     let empty: string | undefined
-    if (n === 12) empty = 'report.no_selected_materials_no_actual_evidence'
+    if (n === 12 && !selections.length) empty = 'report.no_selected_materials_no_actual_evidence'
     else if (n === 3 && !refs.length) empty = record.measurement_status.value === 'none' ? 'report.rp_03.no_entries' : 'report.rp_03.not_included'
     else if (!refs.length && [6, 7, 11].includes(n)) empty = `report.rp_${String(n).padStart(2, '0')}.no_entries`
-    return { section_id: `RP-${String(n).padStart(2, '0')}`, title, field_refs: paths, entry_refs: refs, ...(empty ? { empty_message_key: empty } : {}) }
+    return { section_id: `RP-${String(n).padStart(2, '0')}`, title, field_refs: paths, entry_refs: refs, ...(empty ? { empty_message_key: empty } : {}), ...(n === 12 && selections.length ? { selection_refs: selections.map(s => s.selection_id) } : {}) }
   })
 }
 function issues(value: unknown) {
@@ -156,8 +157,7 @@ export function parseResponse(value: unknown): ReportResponse {
   if ((held || v.input_disposition === 'discarded') && 'snapshot' in v) throw new InvalidResponse()
   if ('snapshot' in v) {
     if (!v.session || !['completed', 'needs_input'].includes(v.outcome as string)) throw new InvalidResponse()
-    const s = obj(v.snapshot); keys(s, ['record', 'record_version', 'issues', 'summary', 'draft', 'review', 'evidence_selection_refs']); integer(s.record_version); issues(s.issues)
-    if (array(s.evidence_selection_refs).length) throw new InvalidResponse()
+    const s = obj(v.snapshot); keys(s, ['record', 'record_version', 'issues', 'summary', 'draft', 'review', 'evidence_selection_refs', 'search', 'selections', 'assistance', 'browse']); integer(s.record_version); issues(s.issues)
     const record = s.record === undefined ? undefined : parseRecord(s.record)
     if (record && (s.record_version as number) < 1) throw new InvalidResponse()
     const summary = s.summary === undefined ? undefined : obj(s.summary)
@@ -165,14 +165,15 @@ export function parseResponse(value: unknown): ReportResponse {
       keys(summary, ['summary_id', 'summary_version', 'record_version', 'entry_refs', 'confirmed']); text(summary.summary_id); integer(summary.summary_version, 1); bool(summary.confirmed)
       if (!record || summary.record_version !== s.record_version || JSON.stringify(strings(summary.entry_refs)) !== JSON.stringify(record.entries.map(e => e.entry_id)) || array(s.issues).length) throw new InvalidResponse()
     }
+    validateSearch(s, summary, obj(v.session).knowledge_catalog_version)
     const draft = s.draft === undefined ? undefined : obj(s.draft)
     if (draft) {
       keys(draft, ['draft_id', 'draft_version', 'record_version', 'summary_id', 'summary_version', 'sections']); text(draft.draft_id); integer(draft.draft_version, 1)
       if (!record || !summary?.confirmed || draft.record_version !== s.record_version || draft.summary_id !== summary.summary_id || draft.summary_version !== summary.summary_version) throw new InvalidResponse()
-      const expected = expectedSections(record), sections = array(draft.sections)
+      const expected = expectedSections(record, s.selections as Selection[] | undefined), sections = array(draft.sections)
       if (sections.length !== 12) throw new InvalidResponse()
-      sections.forEach((item, i) => { const section = obj(item); keys(section, ['section_id', 'title', 'field_refs', 'entry_refs', 'empty_message_key']); const e = expected[i]
-        if (section.section_id !== e.section_id || section.title !== e.title || JSON.stringify(strings(section.field_refs)) !== JSON.stringify(e.field_refs) || JSON.stringify(strings(section.entry_refs)) !== JSON.stringify(e.entry_refs) || section.empty_message_key !== e.empty_message_key) throw new InvalidResponse()
+      sections.forEach((item, i) => { const section = obj(item); keys(section, ['section_id', 'title', 'field_refs', 'entry_refs', 'empty_message_key', 'selection_refs']); const e = expected[i]
+        if (section.section_id !== e.section_id || section.title !== e.title || JSON.stringify(strings(section.field_refs)) !== JSON.stringify(e.field_refs) || JSON.stringify(strings(section.entry_refs)) !== JSON.stringify(e.entry_refs) || section.empty_message_key !== e.empty_message_key || JSON.stringify(section.selection_refs) !== JSON.stringify(e.selection_refs)) throw new InvalidResponse()
       })
     }
     if ('review' in s) { const r = obj(s.review); keys(r, ['draft_id', 'draft_version']); if (!draft || r.draft_id !== draft.draft_id || r.draft_version !== draft.draft_version) throw new InvalidResponse() }

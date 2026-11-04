@@ -2,7 +2,7 @@
 
 ## 2026-11-04 현재 진행
 
-전환 4의 LLM 없는 기본 보고 흐름 종합 검증을 완료했다(D-069). [전환 4 결과](./report-workflow/TRANSITION_04_BASIC_FLOW_VERIFICATION.md)에 RP 12구역·RW-01∼13의 근거·실패와 한계를 기록했다. pytest 431개·Vitest 89개·기본 Chrome 53개(새 보고 16 포함)·정적 검사/빌드 통과이며 별도 설정 Chrome 13개 제외·실제 모델 호출 0회다. 제품 코드는 [전환 3](./report-workflow/TRANSITION_03_FRONTEND_IMPLEMENTATION.md) 기준을 유지한다. 다음 후보 전환 5는 별도 요청/승인 대상이다. 아래 화면 미구현·다음 전환 3 표현은 전환 2 당시 기록이다.
+전환 5의 선택적 자료 검색·검색 조건 후보 연결/모의 검증을 완료했다(D-070). [전환 5 기록](./report-workflow/TRANSITION_05_SEARCH_IMPLEMENTATION.md)에 보고 소유 검색/선택·RP-12·새 검색 원문 계약·후보 검토·취소/실패 복구·호환과 한계를 기록했다. pytest466개·Vitest107개·기본 Chrome61개/별도 모의10개·정적 검사/빌드 통과이며 기본 실행에서 별도 설정23개 제외·실제 모델 호출0회다. [전환 4 결과](./report-workflow/TRANSITION_04_BASIC_FLOW_VERIFICATION.md)는 이전 고정 제품의 기본 보고 검증으로 보존한다. 다음 후보 전환 6은 별도 요청/승인 대상이다. 아래 화면 미구현·다음 전환 3 표현은 전환 2 당시 기록이다.
 
 ## 2026-11-02 현재 제품 방향
 

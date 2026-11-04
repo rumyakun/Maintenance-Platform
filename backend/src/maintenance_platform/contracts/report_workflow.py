@@ -22,6 +22,8 @@ ReportOperation = Literal[
     "start_session", "update_report", "prepare_summary", "confirm_summary",
     "build_report_draft", "acknowledge_draft_review", "sync_session_state",
     "restart_after_hold", "end_session",
+    "search_materials", "select_material", "remove_material",
+    "request_search_assistance", "discard_search_assistance", "apply_search_assistance",
 ]
 
 
@@ -170,6 +172,93 @@ class SafetyAnswers(ContractModel):
     immediate_risk_concern: StrictBool
 
 
+SearchCategory = Literal["fault_knowledge", "maintenance_knowledge"]
+
+
+class SearchConditions(ContractModel):
+    question: str = Field(strict=True, min_length=1, max_length=1000)
+    category: SearchCategory
+    terms: list[NonEmptyStr] = Field(min_length=1, max_length=6)
+    safety: SafetyAnswers
+
+    @model_validator(mode="after")
+    def check_terms(self):
+        if not self.question.strip() or len(set(self.terms)) != len(self.terms):
+            raise ValueError("explicit question and unique terms required")
+        return self
+
+
+class AssistanceInput(ContractModel):
+    question: str = Field(strict=True, min_length=1, max_length=1000)
+    safety: SafetyAnswers
+
+    @model_validator(mode="after")
+    def check_question(self):
+        if not self.question.strip():
+            raise ValueError("question cannot be blank")
+        return self
+
+
+class SearchCandidate(ContractModel):
+    candidate_id: OpaqueId
+    field: Literal["category", "search_term"]
+    value: NonEmptyStr
+    start: int = Field(strict=True, ge=0)
+    end: int = Field(strict=True, gt=0)
+    quote: str = Field(strict=True, min_length=1)
+
+
+class CandidateReview(ContractModel):
+    candidate_id: OpaqueId
+    decision: Literal["accept", "edit", "omit"]
+    value: NonEmptyStr | None = None
+
+    @model_validator(mode="after")
+    def check_edit(self):
+        if (self.decision == "edit") != (self.value is not None):
+            raise ValueError("only edited candidates carry an explicit value")
+        return self
+
+
+class SearchAssistance(ContractModel):
+    assistance_id: OpaqueId
+    status: Literal["pending", "review_ready", "unavailable"]
+    question: str | None = None
+    candidates: list[SearchCandidate] = Field(default_factory=list)
+    error_code: NonEmptyStr | None = None
+
+
+class ReportMaterial(ContractModel):
+    match_id: OpaqueId
+    knowledge_id: OpaqueId
+    knowledge_version: PositiveVersion
+    title: NonEmptyStr
+    summary_text: NonEmptyStr
+    material_kind: Literal["synthetic_validation"] = "synthetic_validation"
+    review_state: Literal["synthetic_only"] = "synthetic_only"
+    source_status: Literal["not_applicable"] = "not_applicable"
+    applicability_conditions: list[NonEmptyStr]
+    limitations: list[NonEmptyStr] = Field(min_length=1)
+
+
+class MaterialSearch(ContractModel):
+    query_id: OpaqueId
+    catalog_version: NonEmptyStr
+    conditions: SearchConditions
+    summary_id: OpaqueId | None = None
+    summary_version: PositiveVersion | None = None
+    cards: list[ReportMaterial] = Field(default_factory=list)
+
+
+class MaterialSelection(ContractModel):
+    selection_id: OpaqueId
+    match_id: OpaqueId
+    knowledge_version: PositiveVersion
+    summary_id: OpaqueId
+    summary_version: PositiveVersion
+    limitation_acknowledged: Literal[True]
+
+
 class ReportRecord(ContractModel):
     observer_role: NonEmptyStr
     equipment_context: ReportEquipmentContext
@@ -239,6 +328,7 @@ class ReportSection(ContractModel):
     field_refs: list[NonEmptyStr] = Field(default_factory=list)
     entry_refs: list[OpaqueId] = Field(default_factory=list)
     empty_message_key: NonEmptyStr | None = None
+    selection_refs: list[OpaqueId] | None = None
 
 
 class ReportDocument(ContractModel):
@@ -262,8 +352,11 @@ class ReportSnapshot(ContractModel):
     summary: ReportSummary | None = None
     draft: ReportDocument | None = None
     review: DraftReview | None = None
-    # Selection/search integration is a separate transition-5 scope.
-    evidence_selection_refs: list[OpaqueId] = Field(default_factory=list, max_length=0)
+    evidence_selection_refs: list[OpaqueId] = Field(default_factory=list)
+    search: MaterialSearch | None = None
+    selections: list[MaterialSelection] | None = None
+    assistance: SearchAssistance | None = None
+    browse: Literal[True] | None = None
 
 
 class ReportRequest(ContractModel):
@@ -273,6 +366,14 @@ class ReportRequest(ContractModel):
     session_id: OpaqueId | None = None
     expected_version: int | None = Field(default=None, strict=True, ge=0)
     record: ReportRecord | None = None
+    mode: Literal["browse"] | None = None
+    search: SearchConditions | None = None
+    assistance_input: AssistanceInput | None = None
+    assistance_id: OpaqueId | None = None
+    reviews: list[CandidateReview] | None = Field(default=None, max_length=16)
+    match_id: OpaqueId | None = None
+    limitation_acknowledged: StrictBool | None = None
+    selection_id: OpaqueId | None = None
 
     @model_validator(mode="after")
     def check_shape(self) -> ReportRequest:
@@ -285,6 +386,18 @@ class ReportRequest(ContractModel):
             raise ValueError("current version required")
         if (self.operation == "update_report") != (self.record is not None):
             raise ValueError("record is only accepted for update_report")
+        fields = {
+            "search": {"search_materials", "apply_search_assistance"},
+            "assistance_input": {"request_search_assistance"},
+            "assistance_id": {"apply_search_assistance"}, "reviews": {"apply_search_assistance"},
+            "match_id": {"select_material"}, "limitation_acknowledged": {"select_material"},
+            "selection_id": {"remove_material"},
+        }
+        for name, operations in fields.items():
+            if (self.operation in operations) != (getattr(self, name) is not None):
+                raise ValueError("operation payload mismatch")
+        if self.mode is not None and self.operation != "start_session":
+            raise ValueError("mode is fixed at session start")
         return self
 
 

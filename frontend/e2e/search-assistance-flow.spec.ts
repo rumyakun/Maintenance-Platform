@@ -1,0 +1,145 @@
+import { expect, test } from '@playwright/test'
+import { safety, searchReady, search, select, source, reviewLabel } from './report-search-helpers'
+
+test.skip(process.env.MAINTENANCE_REPORT_SEARCH_E2E !== '1', 'Dedicated synthetic adapter server only')
+
+test('V5-M01 명시 요청·원문 후보·전체 확인과 검색어 수정 후 실제 자료 검색', async ({ page }) => {
+  const operations: string[] = []
+  page.on('request', r => { if (r.url().includes('/api/')) operations.push(r.postDataJSON().operation) })
+  await searchReady(page)
+  await source(page)
+  expect(operations).not.toContain('request_search_assistance')
+  await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
+  await expect(page.getByRole('region', { name: '검색 조건 후보 확인', exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: '현재 검색 결과', exact: true })).toHaveCount(0)
+  await expect(page.getByLabel('검색 후보 1 검토', { exact: true })).toHaveValue('')
+  await expect(page.getByLabel('찾을 정보 종류', { exact: true })).toHaveValue('')
+  await page.getByRole('button', { name: '확인한 조건으로 검색', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('모든 후보')
+  await page.getByLabel('검색 후보 1 검토', { exact: true }).selectOption('accept')
+  await page.getByLabel('검색 후보 2 검토', { exact: true }).selectOption('edit')
+  await page.getByLabel('검색 후보 2 수정값', { exact: true }).fill('압력')
+  await page.getByLabel('찾을 정보 종류', { exact: true }).selectOption('fault_knowledge')
+  await safety(page)
+  await page.getByRole('button', { name: '확인한 조건으로 검색', exact: true }).click()
+  await expect(page.getByRole('region', { name: '현재 검색 결과', exact: true })).toContainText('검색어: 압력')
+  expect(operations.filter(op => op === 'request_search_assistance')).toHaveLength(1)
+  await select(page)
+  await page.getByRole('button', { name: '현재 보고로 돌아가기', exact: true }).click()
+  await page.getByRole('button', { name: '선택한 자료로 초안 구성', exact: true }).click()
+  await expect(page.getByRole('region', { name: '선택한 참고자료', exact: true })).toContainText('해수 스트레이너 차압 변화 관찰 기록 예시')
+  await page.getByLabel(reviewLabel).check()
+  await page.getByRole('button', { name: '현재 초안 검토 완료', exact: true }).click()
+  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0])
+})
+
+test('V5-M02 범주 수정·검색어 제외와 직접 추가 조건만 적용', async ({ page }) => {
+  await searchReady(page)
+  await source(page)
+  await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
+  await page.getByLabel('검색 후보 1 검토', { exact: true }).selectOption('edit')
+  await page.getByLabel('검색 후보 1 수정값', { exact: true }).selectOption('maintenance_knowledge')
+  await page.getByLabel('검색 후보 2 검토', { exact: true }).selectOption('omit')
+  await page.getByLabel('찾을 정보 종류', { exact: true }).selectOption('maintenance_knowledge')
+  await page.getByLabel('직접 추가할 검색어 (선택)', { exact: true }).fill('보고')
+  await safety(page)
+  await page.getByRole('button', { name: '확인한 조건으로 검색', exact: true }).click()
+  await expect(page.getByRole('region', { name: '현재 검색 결과', exact: true })).toContainText('스트레이너 관련 보고 항목 구성 예시')
+  await expect(page.getByRole('region', { name: '현재 검색 결과', exact: true })).not.toContainText('검색어: 차압')
+})
+
+for (const failure of ['모의 미설정', '모의 시간 초과', '모의 출력 오류']) test(`V5-M03 ${failure}는 0건이 아니며 빈 일반 검색으로 복귀`, async ({ page }) => {
+  await searchReady(page)
+  await source(page, `${failure}: 관찰·고장 관련 차압 자료`)
+  await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('검색 보조를 이용하지 못했습니다')
+  await expect(page.getByRole('region', { name: '현재 검색 결과', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: '일반 검색으로 돌아가기', exact: true }).click()
+  await expect(page.getByLabel('찾고 싶은 내용', { exact: true })).toHaveValue('')
+  await search(page)
+  await page.getByRole('button', { name: '현재 보고로 돌아가기', exact: true }).click()
+  await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
+  await expect(page.getByText('선택한 참고자료 없음 · 실제 근거 없음', { exact: true })).toBeVisible()
+})
+
+test('V5-M04 처리 중 취소는 서버 후보 폐기 후 늦은 응답을 적용하지 않음', async ({ page }) => {
+  await searchReady(page)
+  await source(page, '모의 대기: 관찰·고장 관련 차압 자료')
+  const response = page.waitForResponse(r => r.url().includes('/api/report-v1/') && r.request().postDataJSON().operation === 'request_search_assistance')
+  await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
+  await page.getByRole('button', { name: '후보 요청 취소', exact: true }).click()
+  await expect(page.getByLabel('찾고 싶은 내용', { exact: true })).toHaveValue('')
+  expect((await response).status()).toBe(409)
+  await expect(page.getByRole('region', { name: '검색 조건 후보 확인', exact: true })).toHaveCount(0)
+  await search(page)
+  await expect(page.getByRole('region', { name: '현재 검색 결과', exact: true })).toContainText('해수 스트레이너 차압 변화 관찰 기록 예시')
+})
+
+test('V5-M05 후보 응답 유실은 같은 요청 재전달로 조회하며 새 요청을 생성하지 않음', async ({ page }) => {
+  await searchReady(page)
+  await source(page)
+  const bodies: string[] = [], ids: string[] = []
+  await page.route('**/api/report-v1/session-operations', async route => {
+    if (route.request().postDataJSON().operation !== 'request_search_assistance') return route.continue()
+    bodies.push(route.request().postData()!)
+    const response = await route.fetch()
+    ids.push((await response.json()).snapshot.assistance.assistance_id)
+    if (bodies.length === 1) await route.abort()
+    else { expect((await response.json()).replayed).toBe(true); await route.fulfill({ response }) }
+  })
+  await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
+  await page.getByRole('button', { name: '같은 요청 다시 보내기', exact: true }).click()
+  await expect(page.getByRole('region', { name: '검색 조건 후보 확인', exact: true })).toBeVisible()
+  expect(bodies).toHaveLength(2)
+  expect(bodies[0]).toBe(bodies[1])
+  expect(ids[0]).toBe(ids[1])
+  await page.getByRole('button', { name: '후보를 버리고 일반 검색으로', exact: true }).click()
+  await expect(page.getByLabel('찾고 싶은 내용', { exact: true })).toHaveValue('')
+})
+
+test('V5-M06 추론 중 모의 만료의 실제 410은 입력·후보·초안을 폐기', async ({ page }) => {
+  await searchReady(page)
+  await source(page, '모의 만료: 관찰·고장 관련 차압 자료')
+  await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
+  await expect(page.getByText('작성이 만료되었거나 종료되었습니다. 이전 입력 없이 새로 시작해 주세요.', { exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: '검색 조건 후보 확인', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: '상황보고 작성 시작', exact: true }).click()
+  await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveValue('')
+})
+
+test('V5-M07 서버 등록보다 먼저 취소해도 늦은 원 요청을 차단', async ({ page }) => {
+  await searchReady(page)
+  await source(page)
+  let release!: () => void, intercepted!: () => void
+  const gate = new Promise<void>(resolve => { release = resolve }), queued = new Promise<void>(resolve => { intercepted = resolve })
+  await page.route('**/api/report-v1/session-operations', async route => {
+    if (route.request().postDataJSON().operation !== 'request_search_assistance') return route.continue()
+    intercepted(); await gate; await route.continue()
+  })
+  const response = page.waitForResponse(r => r.url().includes('/api/report-v1/') && r.request().postDataJSON().operation === 'request_search_assistance')
+  await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
+  await queued
+  try {
+    await page.getByRole('button', { name: '후보 요청 취소', exact: true }).click()
+    await expect(page.getByLabel('찾고 싶은 내용', { exact: true })).toHaveValue('')
+    await expect(page.getByRole('button', { name: '가상 자료 검색', exact: true })).toBeEnabled()
+  } finally { release() }
+  expect((await response).status()).toBe(409)
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await search(page)
+})
+
+test('V5-M08 독립 탐색의 후보 확인도 보고 선택 기능을 만들지 않음', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: '자료만 찾아보기', exact: true }).click()
+  await source(page)
+  await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
+  await page.getByLabel('검색 후보 1 검토', { exact: true }).selectOption('accept')
+  await page.getByLabel('검색 후보 2 검토', { exact: true }).selectOption('accept')
+  await page.getByLabel('찾을 정보 종류', { exact: true }).selectOption('fault_knowledge')
+  await safety(page)
+  await page.getByRole('button', { name: '확인한 조건으로 검색', exact: true }).click()
+  await page.getByText('자료 상세·출처와 제한 확인', { exact: true }).click()
+  await expect(page.getByRole('button', { name: '보고 초안에 가상 자료 선택', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: '세션 종료', exact: true }).click()
+})

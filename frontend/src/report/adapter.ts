@@ -23,10 +23,13 @@ export interface ReportState {
 }
 const empty = (): ReportState => ({ phase: 'idle', response: null, issue: null, canRetry: false, epoch: 0 })
 interface Pending { request: ReportRequest; body: string; generation: number }
+type OperationPayload = Pick<ReportRequest, 'search' | 'assistance_input' | 'assistance_id' | 'reviews' | 'match_id' | 'limitation_acknowledged' | 'selection_id'>
 export class ReportAdapter {
   private state = empty()
   private listeners = new Set<() => void>()
   private locked = false
+  private lockToken = 0
+  private cancelRequested = false
   private disposed = false
   private generation = 0
   private sessionId: string | null = null
@@ -37,10 +40,10 @@ export class ReportAdapter {
   subscribe = (fn: () => void) => { this.listeners.add(fn); return () => { this.listeners.delete(fn) } }
   hasSession = () => this.sessionId !== null
   canSync = () => this.hasSession() && !this.locked && !this.disposed
-  can = (operation: Operation) => !this.locked && !this.disposed && this.state.phase === 'ready' && Boolean(this.state.response?.allowed_operations.includes(operation))
+  can = (operation: Operation) => !this.locked && !this.disposed && (!this.cancelRequested || operation === 'discard_search_assistance' || operation === 'end_session') && this.state.phase === 'ready' && Boolean(this.state.response?.allowed_operations.includes(operation))
   private publish(state: ReportState) { this.state = state; this.listeners.forEach(fn => fn()) }
-  dispose() { this.generation++; this.disposed = true; this.pending = null; this.sessionId = null; this.version = null; this.state = empty(); this.listeners.clear() }
-  private async exclusive(task: () => Promise<void>) { if (this.locked || this.disposed) return; this.locked = true; try { await task() } finally { this.locked = false; this.publish({ ...this.state }) } }
+  dispose() { this.generation++; this.disposed = true; this.cancelRequested = false; this.pending = null; this.sessionId = null; this.version = null; this.state = empty(); this.listeners.clear() }
+  private async exclusive(task: () => Promise<void>) { if (this.locked || this.disposed) return; const token = ++this.lockToken; this.locked = true; try { await task() } finally { if (token === this.lockToken) { this.locked = false; this.publish({ ...this.state }) } } }
   private request(operation: Operation, record?: RecordData): ReportRequest {
     const request: ReportRequest = { contract_version: 'report-v1', operation, request_id: this.makeId() }
     if (operation !== 'start_session') {
@@ -80,18 +83,42 @@ export class ReportAdapter {
       if (this.version !== null && response.version < this.version) throw new InvalidResponse()
       if (request.expected_version !== undefined && response.version !== request.expected_version + 1) throw new InvalidResponse()
       this.sessionId = response.session.session_id; this.version = response.version; this.pending = null
+      if (request.operation === 'discard_search_assistance' && !response.snapshot?.assistance) this.cancelRequested = false
       this.publish({ phase: 'ready', response, issue: null, canRetry: false, epoch: prior.epoch + 1 })
     } catch (error) {
       if (this.disposed || pending.generation !== this.generation) return
       this.publish({ ...empty(), phase: 'uncertain', issue: error instanceof InvalidResponse ? 'invalid' : 'transport', canRetry: true, epoch: prior.epoch + 1 })
     }
   }
-  start() { return this.exclusive(async () => { if (this.sessionId || !['idle', 'ended', 'expired'].includes(this.state.phase)) return; this.generation++; await this.send(this.request('start_session')) }) }
+  start(mode?: 'browse') { return this.exclusive(async () => { if (this.sessionId || !['idle', 'ended', 'expired'].includes(this.state.phase)) return; this.generation++; await this.send({ ...this.request('start_session'), ...(mode ? { mode } : {}) }) }) }
   operate(operation: Exclude<Operation, 'start_session' | 'sync_session_state'>, record?: RecordData) {
     const allowed = this.can(operation)
     return this.exclusive(async () => { if (!allowed) return; await this.send(this.request(operation, record)) })
   }
-  retry() { return this.exclusive(async () => { if (!this.pending || !this.state.canRetry) return; const p = this.pending; await this.send(p.request, p) }) }
-  sync() { return this.exclusive(async () => { if (!this.sessionId) return; this.generation++; this.pending = null; await this.send(this.request('sync_session_state')) }) }
+  perform(operation: Exclude<Operation, 'start_session' | 'sync_session_state'>, payload: OperationPayload = {}) {
+    const allowed = this.can(operation)
+    return this.exclusive(async () => { if (allowed) await this.send({ ...this.request(operation), ...payload }) })
+  }
+  assistanceInFlight = () => this.locked && this.pending?.request.operation === 'request_search_assistance'
+  async cancelAssistance() {
+    if (this.disposed || !this.sessionId) return
+    if (this.assistanceInFlight()) { this.generation++; this.pending = null; this.lockToken++; this.locked = false }
+    if (this.locked) return
+    this.cancelRequested = true
+    await this.sync()
+  }
+  private async completeCancellation() {
+    for (let attempt = 0; this.cancelRequested && attempt < 2; attempt++) {
+      if (['ended', 'expired'].includes(this.state.phase) || this.state.response?.state_code?.startsWith('B-')) { this.cancelRequested = false; return }
+      if (this.state.phase !== 'ready') return
+      if (!this.can('discard_search_assistance')) { this.cancelRequested = false; this.publish({ ...this.state }); return }
+      await this.perform('discard_search_assistance')
+      if (this.getState().phase === 'ready' && !this.getState().response?.snapshot?.assistance) { this.cancelRequested = false; this.publish({ ...this.state }); return }
+      if (this.getState().issue !== 'conflict') return
+      await this.exclusive(async () => { this.generation++; this.pending = null; await this.send(this.request('sync_session_state')) })
+    }
+  }
+  async retry() { await this.exclusive(async () => { if (!this.pending || !this.state.canRetry) return; const p = this.pending; await this.send(p.request, p) }); await this.completeCancellation() }
+  async sync() { await this.exclusive(async () => { if (!this.sessionId) return; this.generation++; this.pending = null; await this.send(this.request('sync_session_state')) }); await this.completeCancellation() }
   reset() { if (this.locked || this.sessionId || this.pending) return; this.generation++; this.publish(empty()) }
 }

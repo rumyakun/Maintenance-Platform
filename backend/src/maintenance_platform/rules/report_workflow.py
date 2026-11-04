@@ -118,7 +118,7 @@ def report_issues(record: ReportRecord) -> list[ReportIssue]:
     return issues
 
 
-def report_sections(record: ReportRecord) -> list[ReportSection]:
+def report_sections(record: ReportRecord, selection_refs=()) -> list[ReportSection]:
     """Arrange current references only; never produce facts or instructions."""
     field_sets = (
         (), ("description", "phenomenon", "onset_time", "trend"), ("measurement",),
@@ -151,12 +151,13 @@ def report_sections(record: ReportRecord) -> list[ReportSection]:
             ]]))
         empty_key = None
         if number == 12:
-            empty_key = "report.no_selected_materials_no_actual_evidence"
+            empty_key = None if selection_refs else "report.no_selected_materials_no_actual_evidence"
         elif number == 3 and not refs:
             empty_key = ("report.rp_03.no_entries" if record.measurement_status.value == "none"
                          else "report.rp_03.not_included")
         elif not refs and number in {6, 7, 11}:
             empty_key = f"report.rp_{number:02d}.no_entries"
         sections.append(ReportSection(section_id=f"RP-{number:02d}", title=title,
-                                      field_refs=paths, entry_refs=refs, empty_message_key=empty_key))
+                                      field_refs=paths, entry_refs=refs, empty_message_key=empty_key,
+                                      selection_refs=list(selection_refs) if number == 12 and selection_refs else None))
     return sections
