@@ -1,0 +1,63 @@
+{
+  "version": "report-core-evaluation-v1-evidence",
+  "scope": "core_report_no_llm",
+  "evaluation_base_commit": "c4662a2ec3e0e3469a5723c1760d46bd9574cd7d",
+  "date": "2026-11-04",
+  "actual_model_calls": 0,
+  "new_call_approval": 0,
+  "human_gold_review": "pending",
+  "expert_acceptance": "not_performed",
+  "actual_user_observation": "not_performed",
+  "operational_acceptance": null,
+  "llm_quality_pass": null,
+  "software_checks": {
+    "api_cases": 12,
+    "api_contract_checks": 83,
+    "pytest": 90,
+    "vitest": 29,
+    "chrome": 30,
+    "chrome_skipped": 0,
+    "chrome_failed": 0,
+    "chrome_flaky": 0,
+    "chrome_exit_code": 0,
+    "build": "passed",
+    "new_e2e_eslint": "passed",
+    "test_ports_after_cleanup": "closed"
+  },
+  "agent_content_review": {
+    "questions": 8,
+    "recommendations": [
+      "CF-01",
+      "CF-02",
+      "CF-03"
+    ],
+    "not_a_human_or_expert_approval": true
+  },
+  "previous_preparation_manifest": "docs/report-workflow/evaluation-v1/preparation-r2/manifest.json",
+  "hashes": {
+    "backend/tests/test_report_search.py": "13d2bc6b99b951cf00989990ca92ce7c2bb96724682bc62400fda5db9bc5f152",
+    "backend/tests/test_report_workflow.py": "b14e24e1a2975c0c6f5e02b0603e6342334aedbd056b967d7a5e0f93e2319289",
+    "docs/report-workflow/core-evaluation-v1/api-results.json": "f8b350647c707a87df004d3465563579b66e72a1cd9ba062e9b7b7a30523ca56",
+    "docs/report-workflow/core-evaluation-v1/API_REVIEW.md": "c61f40b52f497f4d9e7ed293abff1db5252f2346734830d077fe86914c783ca7",
+    "docs/report-workflow/core-evaluation-v1/browser-readings.json": "bc1a409ee722c2d95bd98f9c371ad2b22727ca80afdcc044c8f08768456c511d",
+    "docs/report-workflow/core-evaluation-v1/browser-results.json": "7e99a4f34b6544a04d8a92c6dff70702ef8395dff841df1c7f24a4876af9ada4",
+    "docs/report-workflow/core-evaluation-v1/CONTENT_REVIEW.md": "2f07ea277f6270ae9915926c5d3fc5c658d37913b3c2a34bca5dc4cfbf957e19",
+    "docs/report-workflow/core-evaluation-v1/evidence/report-measurement.png": "3741c3bff8f24ded0da5d5e9ff9161a84c6adb73d9884e3e0c6525b7018168c9",
+    "docs/report-workflow/core-evaluation-v1/evidence/report-overview.png": "3a213e253d984448b97dac93dcdccc1f49c222235537edf3960b3b9fef5e8659",
+    "docs/report-workflow/core-evaluation-v1/evidence/report-status.png": "af5dfde63fc6a7d6c11d4de1bdb67a4c3a08d5270b050fd61e2418effe8efa18",
+    "docs/report-workflow/core-evaluation-v1/evidence/report-unknowns.png": "a9711d1071a6e06db821c465baf6eb8ff42ca65207cf62f71c42c8fc4163a9a7",
+    "docs/report-workflow/core-evaluation-v1/PROTOCOL.md": "8682b007103a6c4caecb58d7b1eafedc742817c9ac894bca180781c06b08474f",
+    "docs/report-workflow/evaluation-v1/preparation-r2/manifest.json": "f17f91db3f5ee6f0e441cd9c49e863ff4949e8edd9f0779728f732b60c16bc23",
+    "docs/report-workflow/TRANSITION_07_CORE_REPORT_EVALUATION.md": "acf78fdc87fe3a40d7eb74ca43adc6513b89a1f8f113be5bd9f464e598f54efb",
+    "frontend/e2e/report-core-evaluation.spec.ts": "247ff3e158a8777367d654c4a54e1726baafbccde9dc0dcd671c4aab6a221420",
+    "frontend/e2e/report-flow.spec.ts": "a5a0b71834b629e8d4522f438411b0cc348db85ce8ea5f20c61442d588c457cb",
+    "frontend/e2e/report-search-helpers.ts": "9e71af75a642aa0f3168fddef5e0d43884a43c00c2058d6f442ab6af91aad55f",
+    "frontend/e2e/report-search.spec.ts": "5db6a40c29cfe4df1376a33432a6d7d74b45cafaed11765833b8c850f02dda29",
+    "frontend/e2e/report-verification.spec.ts": "0fd36c45b0f47d80df3e1828db431bbf082d968abbb1b20ebb5d9d3e4b4b0fc5",
+    "frontend/playwright.config.ts": "bfe6d0660a06774e1d3da7b94afea60b31fcb8fed10793a758bfc772a2b68ebb",
+    "frontend/src/report/report.test.ts": "56025e786a33be3fb3228c18af0d12c6e04a65793edb1075ea22b337a8fb4f42",
+    "frontend/src/report/search.test.ts": "23cfba2112981b16aeeac06461cd890c7d97fe86acca19fc3022607eb3a09494",
+    "tools/report_core_evaluation/run.py": "b8e4ce8d2727ece99bffaf6d98abcc24518560ebc487ecb7015732848de7f6a4",
+    "tools/report_evaluation_v1/report-cases.json": "a98d903137607ae05141fae1b99f59c989ca8042eacc5818d96019de28781a4b"
+  }
+}

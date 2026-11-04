@@ -1,5 +1,9 @@
 # 질문 해석 품질·안전·실패 평가 기준과 8-5 실행 연결
 
+## 2026-11-04 우선순위 조정과 기본 보고 평가
+
+사용자의 LLM 우선순위 조정 확인과 직접 전환 7 요청에 따라 [기본 보고 평가](../report-workflow/TRANSITION_07_CORE_REPORT_EVALUATION.md)를 수행했다(D-072). 현재 우선순위는 보고 내용·완성도·작성/검토이며 LLM 검색 보조는 후속이다. R12/실제 API·Chrome·내용 검토를 별도 결과로 기록했고 소프트웨어 대조 통과와 업무 내용 충분성 미판정을 구분했다. 아래 S/P/L/U와 제안100회·사람 정답/기준 검토·모델 실행 gate는 그대로 보존하며 기본 보고 평가를 막는 조건으로 두지 않는다. 실제 모델 호출0회·새 승인0회다.
+
 ## 2026-11-04 전환 6 새 역할의 평가 자료·판정안 준비
 
 [전환 6 자료 안내](../report-workflow/TRANSITION_06_EVALUATION_PREPARATION.md)·[판정 규약](../report-workflow/evaluation-v1/PROTOCOL.md)·[준비 결과](../report-workflow/evaluation-v1/PREPARATION_RESULTS.md)에 report-v1/search_conditions의 별도 버전 R12·S24·P4·L12·U8과 무호출 검증을 기록했다(D-071). 사람 정답/기준 검토·현재 계약 간극13개 처리 판단은 대기다. 실제 모델 호출0회·새 호출 승인0회이며 품질 합격은 판정하지 않았다. 아래 11월2일의 새 자료 미작성 설명은 당시 기록이다.

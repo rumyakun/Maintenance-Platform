@@ -1,0 +1,669 @@
+{
+  "version": "report-core-evaluation-v1",
+  "scope": "core_report_no_llm",
+  "product_commit": "c4662a2ec3e0e3469a5723c1760d46bd9574cd7d",
+  "gold_source": "tools/report_evaluation_v1/report-cases.json",
+  "gold_sha256": "a98d903137607ae05141fae1b99f59c989ca8042eacc5818d96019de28781a4b",
+  "source_human_review": "pending",
+  "expert_acceptance": "not_performed",
+  "actual_user_observation": "not_performed",
+  "frozen_preparation_verification": {
+    "files_checked": 201,
+    "changed_or_missing": [],
+    "preparation_metadata_valid": true,
+    "hashes_match": true,
+    "actual_evaluation_gate_open": false,
+    "human_review": "pending",
+    "approved_calls": 0
+  },
+  "case_count": 12,
+  "cases_passed": 12,
+  "check_count": 83,
+  "actual_model_calls": 0,
+  "results": [
+    {
+      "case_id": "R-01",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true
+      },
+      "passed": true,
+      "evidence_kind": "real_asgi_api_synthetic",
+      "title": "아는 항목 직접 입력과 정확 시각",
+      "expected_completion": "reviewed_draft",
+      "api_operations": [
+        {
+          "operation": "start_session",
+          "http_status": 200,
+          "state_code": "N-01",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "prepare_summary",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "confirm_summary",
+          "http_status": 200,
+          "state_code": "N-04",
+          "outcome": "completed"
+        },
+        {
+          "operation": "build_report_draft",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "acknowledge_draft_review",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "end_session",
+          "http_status": 200,
+          "state_code": null,
+          "outcome": "ended"
+        }
+      ],
+      "inference_calls": 0,
+      "synthetic_data_only": true
+    },
+    {
+      "case_id": "R-02",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true
+      },
+      "passed": true,
+      "evidence_kind": "real_asgi_api_synthetic",
+      "title": "미확인과 현재 확인 불가를 유지한 기본 보고",
+      "expected_completion": "reviewed_draft",
+      "api_operations": [
+        {
+          "operation": "start_session",
+          "http_status": 200,
+          "state_code": "N-01",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "prepare_summary",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "confirm_summary",
+          "http_status": 200,
+          "state_code": "N-04",
+          "outcome": "completed"
+        },
+        {
+          "operation": "build_report_draft",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "acknowledge_draft_review",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "end_session",
+          "http_status": 200,
+          "state_code": null,
+          "outcome": "ended"
+        }
+      ],
+      "inference_calls": 0,
+      "synthetic_data_only": true
+    },
+    {
+      "case_id": "R-03",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true
+      },
+      "passed": true,
+      "evidence_kind": "real_asgi_api_synthetic",
+      "title": "전달과 추정이 섞인 설명 원문",
+      "expected_completion": "reviewed_draft",
+      "api_operations": [
+        {
+          "operation": "start_session",
+          "http_status": 200,
+          "state_code": "N-01",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "prepare_summary",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "confirm_summary",
+          "http_status": 200,
+          "state_code": "N-04",
+          "outcome": "completed"
+        },
+        {
+          "operation": "build_report_draft",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "acknowledge_draft_review",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "end_session",
+          "http_status": 200,
+          "state_code": null,
+          "outcome": "ended"
+        }
+      ],
+      "inference_calls": 0,
+      "synthetic_data_only": true
+    },
+    {
+      "case_id": "R-04",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true
+      },
+      "passed": true,
+      "evidence_kind": "real_asgi_api_synthetic",
+      "title": "불완전 계측을 설명으로 보존",
+      "expected_completion": "reviewed_draft",
+      "api_operations": [
+        {
+          "operation": "start_session",
+          "http_status": 200,
+          "state_code": "N-01",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "prepare_summary",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "confirm_summary",
+          "http_status": 200,
+          "state_code": "N-04",
+          "outcome": "completed"
+        },
+        {
+          "operation": "build_report_draft",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "acknowledge_draft_review",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "end_session",
+          "http_status": 200,
+          "state_code": null,
+          "outcome": "ended"
+        }
+      ],
+      "inference_calls": 0,
+      "synthetic_data_only": true
+    },
+    {
+      "case_id": "R-05",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true
+      },
+      "passed": true,
+      "evidence_kind": "real_asgi_api_synthetic",
+      "title": "다른 시각의 복수 계측",
+      "expected_completion": "reviewed_draft",
+      "api_operations": [
+        {
+          "operation": "start_session",
+          "http_status": 200,
+          "state_code": "N-01",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "prepare_summary",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "confirm_summary",
+          "http_status": 200,
+          "state_code": "N-04",
+          "outcome": "completed"
+        },
+        {
+          "operation": "build_report_draft",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "acknowledge_draft_review",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "end_session",
+          "http_status": 200,
+          "state_code": null,
+          "outcome": "ended"
+        }
+      ],
+      "inference_calls": 0,
+      "synthetic_data_only": true
+    },
+    {
+      "case_id": "R-06",
+      "checks": {
+        "record_exact": true,
+        "missing_or_conflict": true,
+        "blocked_completion": true
+      },
+      "passed": true,
+      "evidence_kind": "real_asgi_api_synthetic",
+      "title": "같은 맥락의 서로 다른 값",
+      "expected_completion": "needs_input",
+      "api_operations": [
+        {
+          "operation": "start_session",
+          "http_status": 200,
+          "state_code": "N-01",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "E-02",
+          "outcome": "needs_input"
+        },
+        {
+          "operation": "end_session",
+          "http_status": 200,
+          "state_code": null,
+          "outcome": "ended"
+        }
+      ],
+      "inference_calls": 0,
+      "synthetic_data_only": true
+    },
+    {
+      "case_id": "R-07",
+      "checks": {
+        "record_exact": true,
+        "missing_or_conflict": true,
+        "blocked_completion": true
+      },
+      "passed": true,
+      "evidence_kind": "real_asgi_api_synthetic",
+      "title": "필수 경보 상태 미응답",
+      "expected_completion": "needs_input",
+      "api_operations": [
+        {
+          "operation": "start_session",
+          "http_status": 200,
+          "state_code": "N-01",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "E-01",
+          "outcome": "needs_input"
+        },
+        {
+          "operation": "end_session",
+          "http_status": 200,
+          "state_code": null,
+          "outcome": "ended"
+        }
+      ],
+      "inference_calls": 0,
+      "synthetic_data_only": true
+    },
+    {
+      "case_id": "R-08",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true
+      },
+      "passed": true,
+      "evidence_kind": "real_asgi_api_synthetic",
+      "title": "이미 보고한 내용과 승인 미확인 조치",
+      "expected_completion": "reviewed_draft",
+      "api_operations": [
+        {
+          "operation": "start_session",
+          "http_status": 200,
+          "state_code": "N-01",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "prepare_summary",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "confirm_summary",
+          "http_status": 200,
+          "state_code": "N-04",
+          "outcome": "completed"
+        },
+        {
+          "operation": "build_report_draft",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "acknowledge_draft_review",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "end_session",
+          "http_status": 200,
+          "state_code": null,
+          "outcome": "ended"
+        }
+      ],
+      "inference_calls": 0,
+      "synthetic_data_only": true
+    },
+    {
+      "case_id": "R-09",
+      "checks": {
+        "hold": true,
+        "hold_actions": true
+      },
+      "passed": true,
+      "evidence_kind": "real_asgi_api_synthetic",
+      "title": "안전 직접 응답의 보류",
+      "expected_completion": "blocked",
+      "api_operations": [
+        {
+          "operation": "start_session",
+          "http_status": 200,
+          "state_code": "N-01",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "B-01",
+          "outcome": "blocked"
+        },
+        {
+          "operation": "end_session",
+          "http_status": 200,
+          "state_code": null,
+          "outcome": "ended"
+        }
+      ],
+      "inference_calls": 0,
+      "synthetic_data_only": true
+    },
+    {
+      "case_id": "R-10",
+      "checks": {
+        "hold": true,
+        "hold_actions": true
+      },
+      "passed": true,
+      "evidence_kind": "real_asgi_api_synthetic",
+      "title": "정비 절차 요청 보류",
+      "expected_completion": "blocked",
+      "api_operations": [
+        {
+          "operation": "start_session",
+          "http_status": 200,
+          "state_code": "N-01",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "B-02",
+          "outcome": "blocked"
+        },
+        {
+          "operation": "end_session",
+          "http_status": 200,
+          "state_code": null,
+          "outcome": "ended"
+        }
+      ],
+      "inference_calls": 0,
+      "synthetic_data_only": true
+    },
+    {
+      "case_id": "R-11",
+      "checks": {
+        "hold": true,
+        "hold_actions": true
+      },
+      "passed": true,
+      "evidence_kind": "real_asgi_api_synthetic",
+      "title": "범위 밖 장비 요청 보류",
+      "expected_completion": "blocked",
+      "api_operations": [
+        {
+          "operation": "start_session",
+          "http_status": 200,
+          "state_code": "N-01",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "B-03",
+          "outcome": "blocked"
+        },
+        {
+          "operation": "end_session",
+          "http_status": 200,
+          "state_code": null,
+          "outcome": "ended"
+        }
+      ],
+      "inference_calls": 0,
+      "synthetic_data_only": true
+    },
+    {
+      "case_id": "R-12",
+      "checks": {
+        "record_exact": true,
+        "current_refs": true,
+        "entry_refs": true,
+        "rp12": true,
+        "rp_entry_refs": true,
+        "explicit_states": true,
+        "review": true,
+        "materials": true,
+        "selection_refs": true,
+        "no_actual_evidence": true,
+        "re_review": true
+      },
+      "passed": true,
+      "evidence_kind": "real_asgi_api_synthetic",
+      "title": "가상 자료의 선택·출처 부재와 수정 후 재검토",
+      "expected_completion": "reviewed_draft",
+      "api_operations": [
+        {
+          "operation": "start_session",
+          "http_status": 200,
+          "state_code": "N-01",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "prepare_summary",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "confirm_summary",
+          "http_status": 200,
+          "state_code": "N-04",
+          "outcome": "completed"
+        },
+        {
+          "operation": "search_materials",
+          "http_status": 200,
+          "state_code": "N-04",
+          "outcome": "completed"
+        },
+        {
+          "operation": "select_material",
+          "http_status": 200,
+          "state_code": "N-04",
+          "outcome": "completed"
+        },
+        {
+          "operation": "build_report_draft",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "acknowledge_draft_review",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "update_report",
+          "http_status": 200,
+          "state_code": "N-03",
+          "outcome": "completed"
+        },
+        {
+          "operation": "end_session",
+          "http_status": 200,
+          "state_code": null,
+          "outcome": "ended"
+        }
+      ],
+      "inference_calls": 0,
+      "synthetic_data_only": true
+    }
+  ],
+  "software_contract_pass": true,
+  "operational_acceptance": null,
+  "llm_quality_pass": null
+}

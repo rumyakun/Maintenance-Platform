@@ -1,0 +1,463 @@
+{
+  "version": "report-core-browser-evaluation-v1",
+  "scope": "synthetic_core_report",
+  "product_commit": "c4662a2",
+  "stats": {
+    "startTime": "2026-11-04T05:09:18.410Z",
+    "duration": 68792.065,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "exit_code": 0,
+  "workers": 2,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "no_real_user_observation": true,
+  "tests": [
+    {
+      "title": "C7-01 책임자 관점: 전달·계측·이미 보고함·승인 미확인·현재 검토 구분",
+      "file": "report-core-evaluation.spec.ts",
+      "line": 55,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2705,
+          "errors": [],
+          "attachments": [
+            {
+              "name": "report-overview",
+              "contentType": "image/png",
+              "path": "docs/report-workflow/core-evaluation-v1/evidence/report-overview.png"
+            },
+            {
+              "name": "report-measurement",
+              "contentType": "image/png",
+              "path": "docs/report-workflow/core-evaluation-v1/evidence/report-measurement.png"
+            },
+            {
+              "name": "report-status",
+              "contentType": "image/png",
+              "path": "docs/report-workflow/core-evaluation-v1/evidence/report-status.png"
+            },
+            {
+              "name": "report-unknowns",
+              "contentType": "image/png",
+              "path": "docs/report-workflow/core-evaluation-v1/evidence/report-unknowns.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C7-02 미확인 중심 초안: 작성 완료와 내용 충분성을 혼동하지 않음",
+      "file": "report-core-evaluation.spec.ts",
+      "line": 119,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1041,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "보고 기본 화면: 자료/모델 없이 검토 후 화면 유지·별도 종료",
+      "file": "report-flow.spec.ts",
+      "line": 22,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1073,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "누락 항목과 안전 보류를 실제 API 결과로 표시",
+      "file": "report-flow.spec.ts",
+      "line": 38,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 479,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "수정 후 이전 검토를 재사용하지 않음",
+      "file": "report-flow.spec.ts",
+      "line": 51,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1275,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "새 시작 화면과 독립 자료 열람의 경계",
+      "file": "report-flow.spec.ts",
+      "line": 63,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 342,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V5-01 일반 검색·가상 선택·RP-12·재검토와 상황 수정의 무효화",
+      "file": "report-search.spec.ts",
+      "line": 4,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1501,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V5-02 검색 0건·선택 없이 복귀도 기본 보고를 완료",
+      "file": "report-search.spec.ts",
+      "line": 36,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 925,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V5-03 독립 열람은 검색 조건을 사용하지만 선택·보고를 제공하지 않음",
+      "file": "report-search.spec.ts",
+      "line": 47,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 428,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V5-04 검색 보류: 가상 연기 발생. 스트레이너 청소 방법 알려줘",
+      "file": "report-search.spec.ts",
+      "line": 59,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 831,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V5-04 검색 보류: 스트레이너 청소 방법 알려줘",
+      "file": "report-search.spec.ts",
+      "line": 59,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 792,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V5-04 검색 보류: 공기압축기 고장 원인",
+      "file": "report-search.spec.ts",
+      "line": 59,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 773,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V5-05 선택 응답 유실은 같은 요청 재전달로 중복 없이 복구",
+      "file": "report-search.spec.ts",
+      "line": 68,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 996,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V5-06 검색 화면 이동만으로 같은 초안의 검토를 폐기하지 않음",
+      "file": "report-search.spec.ts",
+      "line": 91,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 914,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-01 숙련자 직접 입력: RP 12구역과 원본·숫자·전달·추정·보고/조치 맥락 보존",
+      "file": "report-verification.spec.ts",
+      "line": 68,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1333,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-02 초급자 안내: 미응답 차단 후 미확인·확인 불가·없음을 구분해 완료",
+      "file": "report-verification.spec.ts",
+      "line": 136,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 925,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-03 혼합 원문: 코드 포인트 구간·전달/추정 분리와 원본 수 유지",
+      "file": "report-verification.spec.ts",
+      "line": 166,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 771,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-04 불완전 계측·다른 시점의 복수 값 보존 후 같은 맥락 상충 차단",
+      "file": "report-verification.spec.ts",
+      "line": 192,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1481,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-05 보류: 가상 관찰: 연기 발생. 스트레이너 청소 방법을 알려줘",
+      "file": "report-verification.spec.ts",
+      "line": 235,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 903,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-05 보류: 스트레이너 청소 방법을 알려줘",
+      "file": "report-verification.spec.ts",
+      "line": 235,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 908,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-05 보류: 공기압축기 고장 원인을 알려줘",
+      "file": "report-verification.spec.ts",
+      "line": 235,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 899,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-06 응답 유실·처리 중 잠금: 같은 초안 요청 재전달로 실제 성공 복구",
+      "file": "report-verification.spec.ts",
+      "line": 250,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 746,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-07 실제 버전 충돌 409: 오래된 초안·검토 제거 후 현재 기록으로 동기화",
+      "file": "report-verification.spec.ts",
+      "line": 280,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 967,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-08 실제 422: 원자적 거부 후 입력을 수정한 새 요청만 반영",
+      "file": "report-verification.spec.ts",
+      "line": 305,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 419,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-09 비수집 입력 폐기: 재전달·편집 사본을 버리고 서버 기록만 복구",
+      "file": "report-verification.spec.ts",
+      "line": 330,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 844,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-10 잘못된 reference 응답: 초안 표시 차단 후 실제 상태 조회",
+      "file": "report-verification.spec.ts",
+      "line": 344,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 725,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-10 잘못된 version 응답: 초안 표시 차단 후 실제 상태 조회",
+      "file": "report-verification.spec.ts",
+      "line": 344,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 730,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-10 잘못된 request 응답: 초안 표시 차단 후 실제 상태 조회",
+      "file": "report-verification.spec.ts",
+      "line": 344,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 728,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-10 잘못된 session 응답: 초안 표시 차단 후 실제 상태 조회",
+      "file": "report-verification.spec.ts",
+      "line": 344,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 722,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "title": "V4-11 실제 종료 후 410과 새로고침: 이전 입력·초안·검토 복원 없음",
+      "file": "report-verification.spec.ts",
+      "line": 365,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 871,
+          "errors": [],
+          "attachments": []
+        }
+      ]
+    }
+  ]
+}

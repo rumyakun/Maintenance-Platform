@@ -2,6 +2,8 @@
 
 ## 2026-11-04 현재 진행
 
+전환 7은 사용자의 우선순위 조정에 따라 **기본 보고 중심 평가**로 수행했다(D-072). [평가 결과](./report-workflow/TRANSITION_07_CORE_REPORT_EVALUATION.md)·[내용/읽기 검토와 개선 권고3건](./report-workflow/core-evaluation-v1/CONTENT_REVIEW.md)에 실제 API12사례/83항목·관련 서버90/화면29·Chrome30과 판정의 한계를 기록했다. 정보 보존/차단/검토 흐름은 시험 범위 통과, 업무 내용 충분성/현장 적합성은 미판정이다. LLM 실제 호출0회·평가 후순위이며 전환 6의 자료·정답/기준 검토 대기와 제안100회를 보존한다. 다음 후보는 기본 보고 표시 개선 설계로 별도 요청/승인 대상이다. 아래 대기 표현은 각 단계 당시 기록이다.
+
 전환 6 평가 자료·판정안 작성과 무호출 검증을 완료했다(D-071). [준비 자료 안내](./report-workflow/TRANSITION_06_EVALUATION_PREPARATION.md)에서 [사람 정답 검토표](./report-workflow/evaluation-v1/preparation-r2/HUMAN_REVIEW.md)·[전체 보고 입력](./report-workflow/evaluation-v1/REPORT_REVIEW.md)·[판정 규약](./report-workflow/evaluation-v1/PROTOCOL.md)·[준비 결과](./report-workflow/evaluation-v1/PREPARATION_RESULTS.md)로 연결한다. R12·S24·P4·L12·U8, 준비 검사72개와 보고12개 대조를 확인했다. 사람 검토·계약 간극13개 처리 판단은 대기이며 실제 모델 호출0회·새 승인0회·품질 미판정이다. 다음은 해당 검토이고 전환 7 실제 평가는 별도 범위/호출 승인 후 진행한다. 아래 전환 5 이후 미착수 설명은 당시 기록이다.
 
 전환 5의 선택적 자료 검색·검색 조건 후보 연결/모의 검증을 완료했다(D-070). [전환 5 기록](./report-workflow/TRANSITION_05_SEARCH_IMPLEMENTATION.md)에 보고 소유 검색/선택·RP-12·새 검색 원문 계약·후보 검토·취소/실패 복구·호환과 한계를 기록했다. pytest466개·Vitest107개·기본 Chrome61개/별도 모의10개·정적 검사/빌드 통과이며 기본 실행에서 별도 설정23개 제외·실제 모델 호출0회다. [전환 4 결과](./report-workflow/TRANSITION_04_BASIC_FLOW_VERIFICATION.md)는 이전 고정 제품의 기본 보고 검증으로 보존한다. 다음 후보 전환 6은 별도 요청/승인 대상이다. 아래 화면 미구현·다음 전환 3 표현은 전환 2 당시 기록이다.
