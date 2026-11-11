@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { known, type Answer, type FactField, type Issue, type RecordData } from './contracts'
 import { AnswerControl, Field, TimeControl } from './ReportFields'
-import { editRecord, fieldId, fieldLabels, FormIssue, makeFact, missing, pathLabel, prepareRecord, qualityLabels, type FactDraft, type RecordDraft } from './model'
+import { editRecord, fieldId, fieldLabels, FormIssue, makeFact, missing, pathLabel, prepareRecord, qualityLabels, requiredFields, type FactDraft, type RecordDraft } from './model'
 
 function updateContent(entry: FactDraft, content: Answer): FactDraft {
   const next = { ...entry, content }
@@ -62,8 +62,19 @@ export function RecordEditor({ record, issues, disabled, onSubmit, onCancel }: {
   const [onlyMissing, setOnlyMissing] = useState(issues.length > 0)
   const [extraField, setExtraField] = useState<FactField>('environment')
   const patch = <K extends keyof RecordDraft>(key: K, value: RecordDraft[K]) => setDraft(prev => ({ ...prev, [key]: value }))
-  const shown = (path: string) => !onlyMissing || issues.some(i => i.field_path.startsWith(path) || path.startsWith(i.field_path))
-  const showEntry = (entry: FactDraft, i: number) => shown(`record.entries.${i}`) || issues.some(issue => issue.field_path === `record.entries.${entry.field_key}`)
+  // Server issue paths index the submitted record. Follow the same row as the draft changes.
+  const currentIssues = issues.flatMap(issue => {
+    const match = /^record\.entries\.(\d+)(\..*)?$/.exec(issue.field_path)
+    if (!match) return [issue]
+    const original = record?.entries[Number(match[1])]
+    if (!original) return [issue]
+    const index = draft.entries.findIndex(entry => entry.entry_id === original.entry_id)
+    return index < 0 ? [] : [{ ...issue, field_path: `record.entries.${index}${match[2] ?? ''}` }]
+  })
+  const filterIssues = onlyMissing && currentIssues.length > 0
+  const shown = (path: string) => !filterIssues || currentIssues.some(({ field_path }) =>
+    field_path === path || field_path.startsWith(`${path}.`) || path.startsWith(`${field_path}.`))
+  const showEntry = (entry: FactDraft, i: number) => shown(`record.entries.${i}`) || currentIssues.some(issue => issue.field_path === `record.entries.${entry.field_key}`)
   const status = (key: 'measurement_status' | 'alarm_status' | 'reporting_status' | 'action_status', value: Answer) => {
     const field: FactField = { measurement_status: 'measurement', alarm_status: 'alarm', reporting_status: 'reporting', action_status: 'performed_action' }[key] as FactField
     const present = { measurement_status: 'recorded', alarm_status: 'present', reporting_status: 'reported', action_status: 'performed' }[key]
@@ -73,7 +84,7 @@ export function RecordEditor({ record, issues, disabled, onSubmit, onCancel }: {
     setDraft({ ...draft, [key]: value, entries })
   }
   const focus = (path: string) => { const node = document.getElementById(fieldId(path)) ?? document.getElementById('report-editor'); node?.focus(); node?.scrollIntoView?.({ block: 'center' }) }
-  const displayedIssues = localIssue ? [{ field_path: localIssue.path, code: 'format_invalid', message: localIssue.messageText }] : issues.map(i => ({ ...i, message: i.code === 'conflicting' ? '같은 맥락의 상충 내용을 수정·재확인해 주세요.' : '값 또는 허용 상태를 기록해 주세요.' }))
+  const displayedIssues = localIssue ? [{ field_path: localIssue.path, code: 'format_invalid', message: localIssue.messageText }] : currentIssues.map(i => ({ ...i, message: i.code === 'conflicting' ? '같은 맥락의 상충 내용을 수정·재확인해 주세요.' : '값 또는 허용 상태를 기록해 주세요.' }))
   return <form className="rf-editor" id="report-editor" tabIndex={-1} noValidate onSubmit={event => {
     event.preventDefault()
     try { const data = prepareRecord(draft); setLocalIssue(null); onSubmit(data) }
@@ -81,7 +92,7 @@ export function RecordEditor({ record, issues, disabled, onSubmit, onCancel }: {
   }}>
     <div className="rf-page-heading"><div><p className="rf-eyebrow">상황 기록</p><h1 data-report-title tabIndex={-1}>{issues.length ? '보고에 필요한 정보를 확인해 주세요' : '관찰한 상황을 기록해 주세요'}</h1></div><span className="rf-badge">사용자 확인 입력</span></div>
     {displayedIssues.length > 0 && <section className="rf-alert" role="alert" aria-label="확인할 항목"><h2>확인할 항목 {displayedIssues.length}개</h2><ul>{displayedIssues.map((i, index) => <li key={`${i.field_path}-${index}`}><button type="button" onClick={() => { setOnlyMissing(false); requestAnimationFrame(() => focus(i.field_path)) }}>{pathLabel(i.field_path, { entries: draft.entries })}: {i.message}</button></li>)}</ul></section>}
-    {issues.length > 0 && <label className="rf-toggle"><input type="checkbox" checked={onlyMissing} onChange={e => setOnlyMissing(e.target.checked)} />확인할 항목만 보기</label>}
+    {currentIssues.length > 0 && <label className="rf-toggle"><input type="checkbox" checked={filterIssues} onChange={e => setOnlyMissing(e.target.checked)} />확인할 항목만 보기</label>}
     <fieldset disabled={disabled} className="rf-fieldset">
       {shown('record.safety') && <section className="rf-card" id={fieldId('record.safety')} tabIndex={-1}><h2>안전 관련 직접 응답</h2><p className="rf-hint">위험 징후 없음은 안전 판정이 아닙니다. 새 현장 확인이나 조작을 요청하지 않습니다.</p><div className="rf-grid">
         <Field label="현장 위험 징후" path="record.safety.safety_concern">{id => <select id={id} value={draft.safety.safety_concern} onChange={e => patch('safety', { ...draft.safety, safety_concern: e.target.value as RecordDraft['safety']['safety_concern'] })}><option value="">직접 선택해 주세요</option><option value="clear">위험 징후를 관찰하지 않음</option><option value="observed">위험 징후 관찰</option><option value="unknown">확인하지 못함</option></select>}</Field>
@@ -101,12 +112,22 @@ export function RecordEditor({ record, issues, disabled, onSubmit, onCancel }: {
         <details className="rf-help"><summary>설명의 정보 성격을 구분하는 방법</summary><p>한 성격이면 설명 전체를 아래 구절로 사용합니다. 관찰·전달·추정이 섞였으면 원문 구절을 직접 나누고 각 성격을 선택하세요. 자동 추출하지 않습니다.</p></details>
       </section>
       <section className="rf-card" hidden={!draft.entries.some(showEntry)}><h2>항목별 기록과 정보 성격</h2>
-        {draft.entries.map((entry, index) => showEntry(entry, index) && <FactEditor key={entry.entry_id} entry={entry} index={index} set={next => patch('entries', draft.entries.map((f, i) => i === index ? next : f))} remove={!['phenomenon', 'onset_time', 'trend', 'operating_context', 'recent_change'].includes(entry.field_key) && (entry.field_key !== 'description' || draft.entries.filter(e => e.field_key === 'description').length > 1) ? () => patch('entries', draft.entries.filter((_, i) => i !== index)) : undefined} />)}
+        {draft.entries.map((entry, index) => {
+          if (!showEntry(entry, index)) return null
+          const required = entry.field_key === 'description' || requiredFields.includes(entry.field_key)
+          const canRemove = !required || draft.entries.some(other => other.field_key === entry.field_key && other.entry_id !== entry.entry_id)
+          return <FactEditor key={entry.entry_id} entry={entry} index={index}
+            set={next => patch('entries', draft.entries.map((f, i) => i === index ? next : f))}
+            remove={canRemove ? () => {
+              patch('entries', draft.entries.filter(other => other.entry_id !== entry.entry_id))
+              setLocalIssue(null)
+            } : undefined} />
+        })}
       </section>
       <section className="rf-card" hidden={!['measurement_status', 'alarm_status', 'reporting_status', 'action_status'].some(k => shown(`record.${k}`))}><h2>계측·경보·이미 보고한 내용과 조치</h2><p className="rf-hint">없음과 미확인은 다릅니다. 상태를 바꾸면 해당 세부 기록이 입력에서 제외됩니다. 이미 수행한 내용만 기록하며 새로운 조치나 승인을 만들지 않습니다.</p>
         {(['measurement_status', 'alarm_status', 'reporting_status', 'action_status'] as const).map(key => shown(`record.${key}`) && <AnswerControl key={key} label={fieldLabels[key]} path={`record.${key}`} value={draft[key]} choices={key === 'measurement_status' ? { recorded: '계측 기록 있음', none: '계측 기록 없음' } : key === 'alarm_status' ? { present: '경보 있음', none: '경보를 관찰하지 않음' } : key === 'reporting_status' ? { reported: '이미 보고함', not_reported: '미보고' } : { performed: '기수행 조치 있음', none: '기수행 조치 없음' }} onChange={v => status(key, v)} />)}
       </section>
-      {!onlyMissing && <section className="rf-card"><h2>기록 추가와 선택 메모</h2><div className="rf-add-row"><Field label="추가할 항목" path="record.add">{id => <select id={id} value={extraField} onChange={e => setExtraField(e.target.value as FactField)}>{(['description', 'phenomenon', 'environment', 'measurement', 'alarm', 'reporting', 'performed_action', 'related_observation', 'impact_scope', 'unknown_items'] as FactField[]).map(key => <option key={key} value={key}>{fieldLabels[key]}</option>)}</select>}</Field><button type="button" className="button button--secondary" onClick={() => {
+      {!filterIssues && <section className="rf-card"><h2>기록 추가와 선택 메모</h2><div className="rf-add-row"><Field label="추가할 항목" path="record.add">{id => <select id={id} value={extraField} onChange={e => setExtraField(e.target.value as FactField)}>{(['description', 'phenomenon', 'environment', 'measurement', 'alarm', 'reporting', 'performed_action', 'related_observation', 'impact_scope', 'unknown_items'] as FactField[]).map(key => <option key={key} value={key}>{fieldLabels[key]}</option>)}</select>}</Field><button type="button" className="button button--secondary" onClick={() => {
         let next = { ...draft, entries: [...draft.entries, extraField === 'description' ? { ...makeFact(extraField), content: { resolution: 'answered' as const, value: '' } } : makeFact(extraField)] }
         const statusKey = { measurement: 'measurement_status', alarm: 'alarm_status', reporting: 'reporting_status', performed_action: 'action_status' }[extraField as 'measurement']
         if (statusKey) next = { ...next, [statusKey]: { resolution: 'answered', value: { measurement: 'recorded', alarm: 'present', reporting: 'reported', performed_action: 'performed' }[extraField as 'measurement'] } }

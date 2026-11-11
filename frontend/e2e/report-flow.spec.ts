@@ -11,9 +11,12 @@ async function entered(page: Page) {
   await page.getByLabel('설명 내용 정보 성격', { exact: true }).selectOption('estimated')
   await page.getByLabel('관찰 시각 상태·정확도', { exact: true }).selectOption('unavailable')
 }
+async function answerRequiredStates(page: Page) {
+  for (const label of ['장비 운전 상태', '관찰 현상', '처음 확인한 시점', '변화 추세', '운전 조건', '최근 변경·작업', '계측 기록 여부', '경보 여부', '책임자 보고 상태', '기수행 조치 여부']) await page.getByLabel(`${label} 답변 상태`, { exact: true }).selectOption('unknown')
+}
 async function ready(page: Page) {
   await entered(page)
-  for (const label of ['장비 운전 상태', '관찰 현상', '처음 확인한 시점', '변화 추세', '운전 조건', '최근 변경·작업', '계측 기록 여부', '경보 여부', '책임자 보고 상태', '기수행 조치 여부']) await page.getByLabel(`${label} 답변 상태`, { exact: true }).selectOption('unknown')
+  await answerRequiredStates(page)
   await page.getByRole('button', { name: '기록하고 누락 항목 확인', exact: true }).click()
   await page.getByRole('button', { name: '상황 요약 검토', exact: true }).click()
   await page.getByRole('button', { name: '현재 요약 확인', exact: true }).click()
@@ -47,6 +50,42 @@ test('누락 항목과 안전 보류를 실제 API 결과로 표시', async ({ p
   await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: '이전 입력 없이 새 상황 기록' }).click()
   await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveValue('')
+})
+test('추가 관찰 현상을 제외하면 필수 행과 다른 누락 안내가 남고 요약을 진행할 수 있음', async ({ page }) => {
+  await entered(page)
+  await answerRequiredStates(page)
+  const observation = '가상 차압 표시 변화 관찰'
+  await page.getByLabel('관찰 현상 답변 상태', { exact: true }).selectOption('answered')
+  await page.getByLabel('관찰 현상', { exact: true }).fill(observation)
+  await page.getByLabel('관찰 현상 정보 성격', { exact: true }).selectOption('observed')
+
+  const fieldToAdd = page.getByLabel('추가할 항목', { exact: true })
+  const add = page.getByRole('button', { name: '항목 추가', exact: true })
+  const removeObservation = page.getByRole('button', { name: '관찰 현상 제외', exact: true })
+  await fieldToAdd.selectOption('phenomenon')
+  await add.click()
+  await expect(removeObservation).toHaveCount(2)
+  await fieldToAdd.selectOption('environment')
+  await add.click()
+  await page.getByRole('button', { name: '기록하고 누락 항목 확인', exact: true }).click()
+
+  const issues = page.getByRole('alert', { name: '확인할 항목' })
+  await expect(issues).toContainText('확인할 항목 2개')
+  await expect(issues).toContainText('관찰 현상')
+  await removeObservation.click()
+  await expect(issues).toContainText('확인할 항목 1개')
+  await expect(issues).toContainText('해수·환경 맥락')
+  await expect(issues).not.toContainText('관찰 현상')
+  await page.getByLabel('해수·환경 맥락 답변 상태', { exact: true }).selectOption('unknown')
+
+  await page.getByLabel('확인할 항목만 보기').uncheck()
+  await expect(page.getByLabel('관찰 현상 답변 상태', { exact: true })).toHaveCount(1)
+  await expect(page.getByLabel('관찰 현상', { exact: true })).toHaveValue(observation)
+  await expect(removeObservation).toHaveCount(0)
+  await page.getByRole('button', { name: '답변 반영', exact: true }).click()
+  await page.getByRole('button', { name: '상황 요약 검토', exact: true }).click()
+  await expect(page.getByRole('region', { name: '관찰 현상', exact: true })).toContainText(observation)
+  await expect(page.getByRole('button', { name: '현재 요약 확인', exact: true })).toBeEnabled()
 })
 test('수정 후 이전 검토를 재사용하지 않음', async ({ page }) => {
   await ready(page)
