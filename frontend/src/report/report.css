@@ -71,6 +71,18 @@
 .rf-read-fields dt { color: #687b79; }
 .rf-read-fields dd { margin: 0; min-width: 0; }
 .rf-read-fields small { display: block; color: var(--muted); }
+.rf-draft-overview { border-top: 3px solid var(--teal); }
+.rf-overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; }
+.rf-overview-grid h3 { margin: 0 0 10px; font-size: 15px; color: var(--navy); }
+.rf-overview-grid > div > .rf-tag { margin-bottom: 6px; }
+.rf-overview-grid > div > a { display: inline-block; margin-top: 10px; font-size: 13px; }
+.rf-overview-grid > div .rf-preserve { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.rf-overview-status > div:first-child { padding-top: 0; }
+.rf-overview-status > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.rf-overview-status .rf-answer-view { display: flex; flex-wrap: wrap; align-items: baseline; }
+.rf-overview-status ul { margin: 5px 0 0; padding-left: 18px; }
+.rf-overview-grid a, .rf-read-fields a { color: var(--teal); }
+.rf-preview-sections > section { scroll-margin-top: 20px; }
 .rf-preview-fact { border-top: 1px solid #e2e8e1; padding-top: 21px; margin-top: 20px; }
 .rf-tag { display: inline-block; width: fit-content; padding: 2px 7px; font-size: 11px; color: #546a60; background: #e9efea; }
 .rf-tag--quality { background: #dfede8; color: var(--teal); margin-bottom: 16px; }

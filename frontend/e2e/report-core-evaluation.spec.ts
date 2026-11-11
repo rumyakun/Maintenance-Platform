@@ -81,6 +81,19 @@ test('C7-01 책임자 관점: 전달·계측·이미 보고함·승인 미확인
   await answer(page, '조치 승인 상태', 'unknown')
   await build(page)
 
+  const overview = region(page, '보고 초안 한눈에 보기')
+  await expect(overview).toBeInViewport({ ratio: 1 })
+  for (const text of ['가상 관찰: 차압계 표시 변화', '직접 관찰', '2026-11-04 09시 무렵', '이미 보고함', '남은 확인 사항']) {
+    await expect(overview).toContainText(text)
+  }
+  await expect(overview.getByRole('link', { name: '관찰 현상 상세 보기' })).toHaveAttribute('href', '#report-RP-02')
+  await overview.getByRole('link', { name: /확인 사항 \d+개 보기/ }).click()
+  const unresolved = region(page, '미확인·확인 불가·상충')
+  await expect(unresolved).toBeInViewport()
+  await expect(unresolved).not.toContainText('계기 표시를 기록했음')
+  await unresolved.getByRole('link', { name: '기수행 조치 · 승인 상태' }).click()
+  await expect(region(page, '기수행 조치')).toBeInViewport()
+
   for (const [title, expected] of [
     ['기본 정보', ['당직 기관사', '해수 냉각 스트레이너', '2026-11-04 09시 무렵']],
     ['관찰 현상', ['가상 관찰: 차압계 표시 변화', '직접 관찰']],
@@ -119,6 +132,13 @@ test('C7-01 책임자 관점: 전달·계측·이미 보고함·승인 미확인
 test('C7-02 미확인 중심 초안: 작성 완료와 내용 충분성을 혼동하지 않음', async ({ page }, info) => {
   await reportReady(page)
   await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
+  const overview = region(page, '보고 초안 한눈에 보기')
+  await expect(overview).toBeInViewport({ ratio: 1 })
+  await expect(overview).toContainText('미확인')
+  await expect(overview).toContainText('현재 확인 불가')
+  await expect(region(page, '계측 기록')).toContainText('미확인')
+  await expect(region(page, '계측 기록')).toContainText('상세 계측 기록 미입력')
+  await expect(region(page, '계측 기록')).not.toContainText('계측 기록 없음')
   await expect(region(page, '기본 정보')).toContainText('현재 확인 불가')
   await expect(region(page, '관찰 현상')).toContainText('미확인')
   await expect(region(page, '책임자 보고 상태')).toContainText('미확인')
