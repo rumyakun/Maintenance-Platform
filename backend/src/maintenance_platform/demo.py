@@ -26,7 +26,8 @@ def create_demo_app(frontend_dist: Path = DEFAULT_DIST) -> FastAPI:
     # Always use synthetic in-memory knowledge and disable model calls, even if
     # a research shell has database/model environment variables configured.
     application = create_app(
-        service=SessionService(), interpretation_adapter=UnavailableAdapter()
+        service=SessionService(), interpretation_adapter=UnavailableAdapter(),
+        report_search_assistance_enabled=False,
     )
 
     @application.get("/healthz", include_in_schema=False)

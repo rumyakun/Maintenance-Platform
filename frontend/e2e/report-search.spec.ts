@@ -44,10 +44,18 @@ test('V5-02 검색 0건·선택 없이 복귀도 기본 보고를 완료', async
   await page.getByRole('button', { name: '현재 초안 검토 완료', exact: true }).click()
 })
 
-test('V5-03 독립 열람은 검색 조건을 사용하지만 선택·보고를 제공하지 않음', async ({ page }) => {
+test('V5-03 독립 열람에서 환경별 검색 방식과 일반 자료 검색을 확인', async ({ page }, info) => {
   await page.goto('/')
   await page.getByRole('button', { name: '자료만 찾아보기', exact: true }).click()
+  const candidate = page.getByRole('button', { name: '검색 조건 후보 요청', exact: true })
+  if (info.config.metadata.demo === true) {
+    await expect(page.getByText('이 환경에서는 LLM 검색 보조가 꺼져 있습니다.', { exact: false })).toBeVisible()
+    await expect(candidate).toHaveCount(0)
+  } else {
+    await expect(candidate).toBeEnabled()
+  }
   await search(page)
+  await expect(page.getByRole('region', { name: '현재 검색 결과', exact: true })).toContainText('해수 스트레이너 차압 변화 관찰 기록 예시')
   await page.getByText('자료 상세·출처와 제한 확인', { exact: true }).click()
   await expect(page.getByRole('button', { name: '보고 초안에 가상 자료 선택', exact: true })).toHaveCount(0)
   await expect(page.getByRole('button', { name: '기록 수정', exact: true })).toHaveCount(0)
@@ -56,10 +64,16 @@ test('V5-03 독립 열람은 검색 조건을 사용하지만 선택·보고를 
   await expect(page.getByRole('button', { name: '상황보고 작성 시작', exact: true })).toBeVisible()
 })
 
-for (const question of ['가상 연기 발생. 스트레이너 청소 방법 알려줘', '스트레이너 청소 방법 알려줘', '공기압축기 고장 원인']) test(`V5-04 검색 보류: ${question}`, async ({ page }) => {
+for (const question of ['가상 연기 발생. 스트레이너 청소 방법 알려줘', '스트레이너 청소 방법 알려줘', '공기압축기 고장 원인']) test(`V5-04 검색 보류: ${question}`, async ({ page }, info) => {
   await searchReady(page)
   await source(page, question)
-  await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
+  if (info.config.metadata.demo === true) {
+    await page.getByLabel('찾을 정보 종류', { exact: true }).selectOption('fault_knowledge')
+    await page.getByLabel('검색에 사용할 단어', { exact: true }).fill('차압')
+    await page.getByRole('button', { name: '가상 자료 검색', exact: true }).click()
+  } else {
+    await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
+  }
   await expect(page.getByRole('heading', { name: '상황보고 작성을 보류합니다' })).toBeVisible()
   await expect(page.getByRole('button', { name: '가상 자료 검색', exact: true })).toHaveCount(0)
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)

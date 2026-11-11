@@ -3,6 +3,7 @@ import base from './playwright.config'
 
 export default defineConfig({
   ...base,
+  metadata: { demo: true },
   testMatch: ['report-flow.spec.ts', 'report-search.spec.ts'],
   fullyParallel: false,
   workers: 1,

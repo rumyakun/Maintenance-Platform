@@ -42,9 +42,10 @@ def report_error(code: str, *, request_id=None, issues=()) -> ReportResponse:
 
 
 class ReportWorkflowService:
-    def __init__(self, business: SessionService, adapter=None):
+    def __init__(self, business: SessionService, adapter=None, *, search_assistance_enabled: bool = True):
         self.business = business
         self.search = ReportSearchService(business, adapter)
+        self.search_assistance_enabled = search_assistance_enabled
 
     def start(self, request: ReportRequest) -> ReportResult:
         if request.operation != "start_session":
@@ -122,14 +123,15 @@ class ReportWorkflowService:
         if not data.browse:
             actions.append("update_report")
         searchable = data.browse or data.summary is not None and data.summary.confirmed
-        if searchable:
+        if searchable and self.search_assistance_enabled:
             # Even an as-yet-unreserved request is cancelled by this version barrier.
             actions.append("discard_search_assistance")
         if searchable and not (data.assistance and data.assistance.status == "pending"):
-            actions.extend(["search_materials", "request_search_assistance"])
-        if data.assistance is not None:
-            if data.assistance.status == "review_ready":
-                actions.append("apply_search_assistance")
+            actions.append("search_materials")
+            if self.search_assistance_enabled:
+                actions.append("request_search_assistance")
+        if self.search_assistance_enabled and data.assistance is not None and data.assistance.status == "review_ready":
+            actions.append("apply_search_assistance")
         if data.search is not None and not data.browse:
             actions.append("select_material")
         if data.selections:

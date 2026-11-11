@@ -25,6 +25,7 @@ function conditions(question: string, category: Category | '', text: string, saf
 function SearchForm({ adapter, initial, disabled }: { adapter: ReportAdapter; initial?: SearchConditions; disabled: boolean }) {
   const [question, setQuestion] = useState(initial?.question ?? ''), [category, setCategory] = useState<Category | ''>(initial?.category ?? '')
   const [terms, setTerms] = useState(initial?.terms.join(' ') ?? ''), [safety, setSafety] = useState<Safety>(''), [immediate, setImmediate] = useState(''), [error, setError] = useState('')
+  const assistanceOffered = adapter.getState().response?.allowed_operations.includes('request_search_assistance')
   const submit = (assisted: boolean) => {
     try {
       setError('')
@@ -35,8 +36,10 @@ function SearchForm({ adapter, initial, disabled }: { adapter: ReportAdapter; in
     } catch (e) { setError((e as Error).message) }
   }
   return <form className="rf-card rf-editor" noValidate onSubmit={e => { e.preventDefault(); submit(false) }}>
-    <h2>일반 검색 또는 선택적 검색 보조</h2>
-    <p>질문과 직접 확인한 조건으로 가상 자료를 찾습니다. 검색 보조는 조건 후보만 제안하며 사실이나 근거를 확인하지 않습니다.</p>
+    <h2>{assistanceOffered ? '일반 검색 또는 선택적 검색 보조' : '가상 자료 검색'}</h2>
+    <p>{assistanceOffered
+      ? '질문과 직접 확인한 조건으로 가상 자료를 찾습니다. 검색 보조는 조건 후보만 제안하며 사실이나 근거를 확인하지 않습니다.'
+      : '이 환경에서는 LLM 검색 보조가 꺼져 있습니다. 정보 종류와 검색어를 직접 지정해 가상 자료를 찾을 수 있습니다.'}</p>
     {error && <p className="rf-alert" role="alert">{error}</p>}
     <fieldset disabled={disabled} className="rf-fieldset">
       <Field label="찾고 싶은 내용" path="search.question">{id => <textarea id={id} rows={3} value={question} onChange={e => setQuestion(e.target.value)} />}</Field>
@@ -44,9 +47,9 @@ function SearchForm({ adapter, initial, disabled }: { adapter: ReportAdapter; in
       <SafetyFields safety={safety} immediate={immediate} onSafety={setSafety} onImmediate={setImmediate} />
       <CategoryField value={category} onChange={setCategory} />
       <Field label="검색에 사용할 단어" path="search.terms">{id => <input id={id} value={terms} onChange={e => setTerms(e.target.value)} />}</Field>
-      <p className="rf-hint">검색어는 공백으로 구분해 6개 이내로 입력합니다. 검색 보조 없이도 검색·보고를 계속할 수 있습니다.</p>
+      <p className="rf-hint">검색어는 공백으로 구분해 6개 이내로 입력합니다.{assistanceOffered && ' 검색 보조 없이도 검색·보고를 계속할 수 있습니다.'}</p>
       <div className="rf-form-actions"><button className="button button--primary" disabled={!adapter.can('search_materials')} type="submit">가상 자료 검색</button>
-        <button className="button button--secondary" disabled={!adapter.can('request_search_assistance')} type="button" onClick={() => submit(true)}>검색 조건 후보 요청</button></div>
+        {assistanceOffered && <button className="button button--secondary" disabled={!adapter.can('request_search_assistance')} type="button" onClick={() => submit(true)}>검색 조건 후보 요청</button>}</div>
     </fieldset>
   </form>
 }
