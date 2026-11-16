@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import type { ReportAdapter } from './adapter'
 import type { Snapshot } from './contracts'
 import { Field } from './ReportFields'
@@ -6,7 +6,7 @@ import { MaterialCard } from './MaterialCard'
 import { categoryLabels, type Assistance, type Category, type Material, type Review, type SearchConditions, type Selection } from './searchContracts'
 
 type Safety = '' | 'clear' | 'observed' | 'unknown'
-type PresentationSearch = { question: string; simulated: boolean }
+type PresentationSearch = { question: string; simulated: boolean; renderPublicReferences: (conditions: SearchConditions) => ReactNode }
 function SafetyFields({ safety, immediate, onSafety, onImmediate }: { safety: Safety; immediate: string; onSafety: (v: Safety) => void; onImmediate: (v: string) => void }) {
   return <div className="rf-grid"><Field label="검색 현장 위험 징후" path="search.safety">{id => <select id={id} value={safety} onChange={e => onSafety(e.target.value as Safety)}><option value="">직접 선택해 주세요</option><option value="clear">위험 징후를 관찰하지 않음</option><option value="observed">위험 징후 관찰</option><option value="unknown">확인하지 못함</option></select>}</Field>
     <Field label="검색 즉각 위험 우려" path="search.immediate">{id => <select id={id} value={immediate} onChange={e => onImmediate(e.target.value)}><option value="">직접 선택해 주세요</option><option value="yes">우려 있음</option><option value="no">우려 없음</option></select>}</Field></div>
@@ -136,9 +136,12 @@ export function SearchWorkspace({ adapter, snapshot, busy, onBack, presentation 
           {assistance?.status === 'unavailable' && <section className="rf-alert" role="alert"><h2>검색 보조를 이용하지 못했습니다</h2><p>설정·실행 또는 출력 확인 문제입니다. 검색 결과 0건을 뜻하지 않습니다. 자동으로 다시 요청하지 않습니다.</p><button className="button button--secondary" disabled={busy} onClick={() => { void adapter.perform('discard_search_assistance') }}>일반 검색으로 돌아가기</button></section>}
           <SearchForm key={assistance?.assistance_id ?? snapshot.search?.query_id ?? 'empty'} adapter={adapter} initial={assistance ? undefined : snapshot.search?.conditions}
             recordSafety={snapshot.browse ? undefined : snapshot.record?.safety} disabled={busy} presentation={presentation} />
-          {snapshot.search && <section aria-label="현재 검색 결과"><h2>현재 검색 결과 · {snapshot.search.cards.length}건</h2><p>{categoryLabels[snapshot.search.conditions.category]} · 검색어: {snapshot.search.conditions.terms.join(', ')}</p>
+          {snapshot.search && <>
+            {presentation && <Fragment key={snapshot.search.query_id}>{presentation.renderPublicReferences(snapshot.search.conditions)}</Fragment>}
+            <section aria-label="현재 검색 결과"><h2>{presentation ? '가상 검증자료 검색 결과' : '현재 검색 결과'} · {snapshot.search.cards.length}건</h2><p>{categoryLabels[snapshot.search.conditions.category]} · 검색어: {snapshot.search.conditions.terms.join(', ')}</p>
             {!snapshot.search.cards.length && <p className="rf-empty">현재 가상 카탈로그에 일치하는 자료가 없습니다. 현상의 부재나 안전 확인을 뜻하지 않습니다.</p>}
-            {snapshot.search.cards.map(card => <MaterialResult key={card.match_id} adapter={adapter} card={card} selection={snapshot.selections?.find(s => s.match_id === card.match_id)} browse={Boolean(snapshot.browse)} disabled={busy} />)}</section>}
+            {snapshot.search.cards.map(card => <MaterialResult key={card.match_id} adapter={adapter} card={card} selection={snapshot.selections?.find(s => s.match_id === card.match_id)} browse={Boolean(snapshot.browse)} disabled={busy} />)}</section>
+          </>}
         </>}
     {!snapshot.browse && <button className="button button--secondary" disabled={busy || Boolean(assistance)} onClick={onBack}>현재 보고로 돌아가기</button>}
   </>

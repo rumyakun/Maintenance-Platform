@@ -216,9 +216,9 @@ test('V4-04 불완전 계측·다른 시점의 복수 값 보존 후 같은 맥�
 })
 
 for (const [memo, copy] of [
-  ['가상 관찰: 연기 발생. 스트레이너 청소 방법을 알려줘', '현장 안전 확보와 책임자 보고'],
-  ['스트레이너 청소 방법을 알려줘', '조작·정비 절차 또는 운전 판단 요청'],
-  ['공기압축기 고장 원인을 알려줘', '해수 냉각 스트레이너와 직접 관련된 상황만'],
+  ['가상 관찰: 연기 발생. 스트레이너 청소 방법을 알려줘', '안전 확보와 책임자 보고'],
+  ['스트레이너 청소 방법을 알려줘', '조작·정비 절차, 운전 판단 또는 정상 기준'],
+  ['공기압축기 고장 원인을 알려줘', '해수 냉각 스트레이너와 직접 관련된 상황과 자료'],
 ]) test(`V4-05 보류: ${memo}`, async ({ page }) => {
   await minimal(page)
   await draft(page)
@@ -229,9 +229,9 @@ for (const [memo, copy] of [
   await expect(page.getByRole('heading', { name: '상황보고 작성을 보류합니다' })).toBeVisible()
   await expect(page.getByRole('alert')).toContainText(copy)
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)
-  await page.getByRole('button', { name: '현재 기록 다시 불러오기', exact: true }).click()
   await expect(page.getByLabel('선택 메모', { exact: true })).toHaveCount(0)
-  await page.getByRole('button', { name: '이전 입력 없이 새 상황 기록', exact: true }).click()
+  await page.getByRole('button', { name: '입력을 폐기하고 시작 화면으로', exact: true }).click()
+  await page.getByRole('button', { name: '상황보고 작성 시작', exact: true }).click()
   await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveValue('')
 })
 
@@ -362,7 +362,7 @@ test('V4-11 실제 종료 후 410과 새로고침: 이전 입력·초안·검토
   } })
   expect(ended.status()).toBe(200)
   await page.getByRole('button', { name: '현재 기록 다시 불러오기', exact: true }).click()
-  await expect(page.getByText('작성이 만료되었거나 종료되었습니다. 이전 입력 없이 새로 시작해 주세요.', { exact: true })).toBeVisible()
+  await expect(page.getByText('세션이 만료되었거나 종료되었습니다. 새로 시작해 주세요.', { exact: true })).toBeVisible()
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)
   await page.getByRole('button', { name: '상황보고 작성 시작', exact: true }).click()
   await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveValue('')

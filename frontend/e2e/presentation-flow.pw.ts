@@ -3,12 +3,17 @@ import { openQuestions, reviewLabel, safety, search } from './report-search-help
 
 const card = '해수 스트레이너 차압 변화 관찰 기록 예시'
 const checkRecord = '기록하고 누락 항목 확인'
+const sessionStatus = (page: Page) => page.getByRole('status', { name: '세션 상태' })
 
 async function startCase(page: Page) {
   await page.goto('/')
   await expect(page.getByText('발표용 데모 · 모의 추론')).toBeVisible()
+  await expect(sessionStatus(page)).toHaveText('진행 중인 세션 없음')
+  const references = page.getByRole('region', { name: '공개 참고자료' })
+  await expect(references.getByRole('heading')).toHaveText('공개 참고자료 · 5건')
   await page.getByRole('button', { name: '가상 사례로 시작' }).click()
   await expect(page.getByLabel('관찰 설명 원문')).toHaveValue(/차압 표시가 흔들리는/)
+  await expect(sessionStatus(page)).toHaveText('상황보고 세션 진행 중')
 }
 
 test('one case shows validation, an unassisted draft, search candidate review, and final review', async ({ page, request }) => {
@@ -47,6 +52,17 @@ test('one case shows validation, an unassisted draft, search candidate review, a
   await safety(page)
   await page.getByRole('button', { name: '확인한 조건으로 검색' }).click()
   await expect(page.getByRole('region', { name: '현재 검색 결과' })).toContainText(card)
+  const references = page.getByRole('region', { name: '공개 참고자료' })
+  await expect(references.getByRole('heading')).toHaveText('공개 참고자료 · 2건')
+  await references.getByText('스트레이너 이물질과 냉각수 흐름 감소', { exact: true }).click()
+  await expect(references.getByText('인쇄 4쪽, 사례 1', { exact: true })).toBeVisible()
+  await expect(references.getByRole('link', { name: '공식 원문 열기 (새 탭)' })).toHaveAttribute('href', /2023-SD1-SafetyDigest\.pdf#page=6$/)
+  await references.getByText('조사에서 스트레이너 막힘 가설을 배제한 사례', { exact: true }).click()
+  await expect(references.getByText(/이 가설을 배제했다/)).toBeVisible()
+  await references.getByRole('button', { name: '공개 참고자료 전체 5건 보기' }).click()
+  await expect(references).toContainText('MAIB Safety Digest 3/1995')
+  await expect(references).toContainText('PERKO 0594')
+  await expect(references).toContainText('GROCO · 932 Series Duplex')
 
   await page.getByText('자료 상세·출처와 제한 확인', { exact: true }).click()
   const select = page.getByRole('button', { name: '보고 초안에 가상 자료 선택' })
@@ -65,7 +81,8 @@ test('one case shows validation, an unassisted draft, search candidate review, a
   await search(page, '차압')
   await expect(page.getByRole('region', { name: '현재 검색 결과' })).toContainText(card)
   await page.getByRole('button', { name: '종료하고 입력 폐기' }).click()
-  await expect(page.getByText('작성을 종료하고 입력을 폐기했습니다.', { exact: false })).toBeVisible()
+  await expect(page.getByText('세션을 종료하고 입력을 폐기했습니다.', { exact: true })).toBeVisible()
+  await expect(sessionStatus(page)).toHaveText('진행 중인 세션 없음')
 })
 
 test('the same case demonstrates the safe handoff when the presenter selects a risk', async ({ page }) => {
@@ -76,6 +93,16 @@ test('the same case demonstrates the safe handoff when the presenter selects a r
   await expect(page.getByRole('heading', { name: '상황보고 작성을 보류합니다' })).toBeVisible()
   await expect(page.getByRole('region', { name: '책임자에게 전달할 메모' })).toBeVisible()
   await expect(page.getByRole('button', { name: '확인하고 초안 보기' })).toHaveCount(0)
-  await page.getByRole('button', { name: '가상 사례 다시 불러오기' }).click()
+  await expect(sessionStatus(page)).toHaveText('세션 보류 중')
+  const end = page.waitForRequest(r => r.url().endsWith('/sessions/end'))
+  await page.getByRole('button', { name: '입력을 폐기하고 시작 화면으로' }).click()
+  await expect(sessionStatus(page)).toHaveText('진행 중인 세션 없음')
+  await expect(page.getByRole('region', { name: '책임자에게 전달할 메모' })).toHaveCount(0)
+  const oldSession = (await end).postDataJSON().session_id
+  const ended = await page.request.post('/api/report-v1/session-operations', { data: {
+    contract_version: 'report-v1', request_id: 'closed-presentation-session', operation: 'sync_session_state', session_id: oldSession,
+  } })
+  expect(ended.status()).toBe(410)
+  await page.getByRole('button', { name: '가상 사례로 시작' }).click()
   await expect(page.getByLabel('현장 위험 징후', { exact: true })).toHaveValue('clear')
 })

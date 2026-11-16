@@ -10,6 +10,12 @@
 .rf-scope-boundary { margin-left: auto; }
 .rf-layout { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 38px; padding: 36px 44px 60px; align-items: start; }
 .rf-sidebar { position: sticky; top: 24px; }
+.rf-session-panel { margin: 0 0 22px; padding: 13px 15px; background: #f8faf6; border: 1px solid var(--line); }
+.rf-session-panel .button { width: 100%; min-height: 38px; margin-top: 10px; padding: 8px 12px; }
+.rf-session-state { display: flex; align-items: center; gap: 8px; margin: 0; color: #455b5e; font-size: 13px; font-weight: 700; }
+.rf-session-state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #718581; }
+.rf-session-state[data-state='active']::before { background: var(--teal); }
+.rf-session-state[data-state='held']::before { background: #995322; }
 .rf-eyebrow { margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--teal); }
 .rf-sidebar ol { padding: 0; margin: 22px 0 32px; list-style: none; }
 .rf-sidebar li { display: flex; gap: 14px; padding: 17px 10px; border-bottom: 1px solid var(--line); color: #617679; }
