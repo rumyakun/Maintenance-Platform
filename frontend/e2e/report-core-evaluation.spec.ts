@@ -1,5 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test'
-import { reviewLabel, reportReady } from './report-search-helpers'
+import { answer, openQuestions, reportReady, reviewLabel } from './report-search-helpers'
 
 // Synthetic software/content inspection only. No inference, real users or data.
 const operations = new WeakMap<Page, string[]>()
@@ -19,14 +19,6 @@ test.afterEach(({ page }) => {
   expect(operations.get(page)).not.toContain('request_interpretation')
 })
 
-async function answer(page: Page, label: string, resolution: string, value?: string, choice = false) {
-  await page.getByLabel(`${label} 답변 상태`, { exact: true }).selectOption(resolution)
-  if (value !== undefined) {
-    const input = page.getByLabel(label, { exact: true })
-    if (choice) await input.selectOption(value)
-    else await input.fill(value)
-  }
-}
 async function fact(page: Page, label: string, text: string, quality = 'observed') {
   await answer(page, label, 'answered', text)
   await page.getByLabel(`${label} 정보 성격`, { exact: true }).selectOption(quality)
@@ -57,24 +49,26 @@ test('C7-01 책임자 관점: 전달·계측·이미 보고함·승인 미확인
   await page.getByRole('button', { name: '기록 수정', exact: true }).click()
   await page.getByLabel('관찰 시각 상태·정확도', { exact: true }).selectOption('answered/approximate')
   await page.getByLabel('관찰 시각', { exact: true }).fill('2026-11-04 09시 무렵')
+  await openQuestions(page, 'required')
+  await openQuestions(page, 'optional')
   await fact(page, '관찰 현상', '가상 관찰: 차압계 표시 변화')
   await fact(page, '처음 확인한 시점', '가상 당직 중 처음 인지')
-  await answer(page, '계측 기록 여부', 'answered', 'recorded', true)
+  await answer(page, '계측 기록 여부', 'answered', 'recorded')
   await fact(page, '계측 기록', '가상 계기 표시 0.27 bar')
   await page.getByLabel('완성 계측값 (선택)', { exact: true }).fill('0.27')
   for (const [label, value] of [['계측 기록 단위', 'bar'], ['계측 기록 계측 위치', '스트레이너 차압계'], ['계측 기록 계기 출처', '현장 표시계']]) await answer(page, label, 'answered', value)
   await page.getByLabel('계측 시각 상태·정확도', { exact: true }).selectOption('answered/approximate')
   await page.getByLabel('계측 시각', { exact: true }).fill('09시 무렵')
-  await answer(page, '경보 여부', 'answered', 'present', true)
+  await answer(page, '경보 여부', 'answered', 'present')
   await fact(page, '경보 내용', '가상 경보 표시를 전달받음', 'received')
   await answer(page, '경보 내용 전달 업무 역할', 'answered', '당직 기관사')
   await page.getByLabel('경보 내용 전달 시각 상태·정확도', { exact: true }).selectOption('unknown')
   await page.getByLabel('경보 시각 상태·정확도', { exact: true }).selectOption('unavailable')
-  await answer(page, '책임자 보고 상태', 'answered', 'reported', true)
+  await answer(page, '책임자 보고 상태', 'answered', 'reported')
   await fact(page, '이미 보고한 내용', '가상 관찰 내용을 구두 전달했음')
   await answer(page, '보고 대상 역할', 'answered', '일등기관사')
   await page.getByLabel('보고 시각 상태·정확도', { exact: true }).selectOption('unknown')
-  await answer(page, '기수행 조치 여부', 'answered', 'performed', true)
+  await answer(page, '기수행 조치 여부', 'answered', 'performed')
   await fact(page, '기수행 조치', '계기 표시를 기록했음')
   await page.getByLabel('수행 시각 상태·정확도', { exact: true }).selectOption('unavailable')
   await answer(page, '조치 후 관찰 결과', 'answered', '표시 기록 완료')
@@ -121,6 +115,7 @@ test('C7-01 책임자 관점: 전달·계측·이미 보고함·승인 미확인
   await page.getByRole('button', { name: '현재 초안 검토 완료', exact: true }).click()
   await expect(page.getByText('현재 초안 검토를 마쳤습니다. 내용 변경 시 다시 검토해야 합니다.', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: '기록 수정', exact: true }).click()
+  await openQuestions(page, 'optional')
   await page.getByLabel('선택 메모', { exact: true }).fill('가상 내용 검토 후 추가한 메모')
   await build(page)
   await expect(region(page, '관찰 현상')).toContainText('가상 내용 검토 후 추가한 메모')

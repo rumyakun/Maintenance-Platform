@@ -1,17 +1,38 @@
-import { expect, type Page } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
 
 export const reviewLabel = '현재 초안의 정보 성격·미확인 사항·자료 제한을 검토했습니다.'
-export async function reportReady(page: Page) {
+export async function openQuestions(page: Page, group: 'required' | 'optional') {
+  const summary = page.locator('summary').filter({
+    hasText: group === 'required' ? '보고에 필요한 추가 질문' : '알고 있는 세부 정보 추가',
+  })
+  if (await summary.locator('..').getAttribute('open') === null) await summary.click()
+}
+const choiceQuestions = ['장비 운전 상태', '계측 기록 여부', '경보 여부', '책임자 보고 상태', '기수행 조치 여부', '조치 승인 상태']
+export async function answer(form: Page | Locator, label: string, resolution: string, value?: string) {
+  if (choiceQuestions.includes(label)) {
+    await form.getByLabel(label, { exact: true }).selectOption(value === undefined ? resolution : 'value:' + value)
+    return
+  }
+  await form.getByLabel(`${label} 답변 상태`, { exact: true }).selectOption(resolution)
+  if (value !== undefined) await form.getByLabel(label, { exact: true }).fill(value)
+}
+export async function enterReportBasics(page: Page, description = '가상 보고 기록: 표시 변화') {
   await page.goto('/')
   await page.getByRole('button', { name: '상황보고 작성 시작', exact: true }).click()
   await page.getByLabel('현장 위험 징후', { exact: true }).selectOption('clear')
   await page.getByLabel('즉각 위험 우려', { exact: true }).selectOption('no')
   await page.getByLabel('작성 역할', { exact: true }).fill('당직 기관사')
   await page.getByLabel('일반 장비 표현', { exact: true }).fill('해수 냉각 스트레이너')
-  await page.getByLabel('관찰 설명 원문', { exact: true }).fill('가상 보고 기록: 표시 변화')
-  await page.getByLabel('설명 내용 정보 성격', { exact: true }).selectOption('estimated')
+  await page.getByLabel('관찰 설명 원문', { exact: true }).fill(description)
+  await page.getByLabel('이 내용은 어떻게 알았나요?', { exact: true }).selectOption('estimated')
   await page.getByLabel('관찰 시각 상태·정확도', { exact: true }).selectOption('unavailable')
-  for (const label of ['장비 운전 상태', '관찰 현상', '처음 확인한 시점', '변화 추세', '운전 조건', '최근 변경·작업', '계측 기록 여부', '경보 여부', '책임자 보고 상태', '기수행 조치 여부']) await page.getByLabel(`${label} 답변 상태`, { exact: true }).selectOption('unknown')
+}
+export async function reportReady(page: Page) {
+  await enterReportBasics(page)
+  await openQuestions(page, 'required')
+  await page.getByRole('button', { name: '위 9개를 미확인으로 표시', exact: true }).click()
+  await openQuestions(page, 'optional')
+  await answer(page, '계측 기록 여부', 'unknown')
   await page.getByRole('button', { name: '기록하고 누락 항목 확인', exact: true }).click()
   await page.getByRole('button', { name: '상황 요약 검토', exact: true }).click()
   await page.getByRole('button', { name: '현재 요약 확인', exact: true }).click()

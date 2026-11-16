@@ -2,13 +2,36 @@ import { useId, type ReactNode } from 'react'
 import { known, type Answer, type TimeAnswer, type TimeValue } from './contracts'
 import { fieldId, resolutionLabels } from './model'
 
-export function Field({ label, path, children }: { label: string; path: string; children: (id: string) => ReactNode }) {
+type Importance = '필수' | '선택'
+
+export function Field({ label, path, importance, children }: { label: string; path: string; importance?: Importance; children: (id: string) => ReactNode }) {
   const id = useId()
-  return <div className="rf-field" id={fieldId(path)} tabIndex={-1}><label htmlFor={id}>{label}</label>{children(id)}</div>
+  return <div className="rf-field" id={fieldId(path)} tabIndex={-1}>
+    <div className="rf-field-label"><label htmlFor={id}>{label}</label>{importance && <span className={importance === '필수' ? 'rf-required' : 'rf-optional'}>{importance}</span>}</div>
+    {children(id)}
+  </div>
 }
-export function AnswerControl({ label, path, value, onChange, choices }: { label: string; path: string; value: Answer; onChange: (value: Answer) => void; choices?: Record<string, string> }) {
+export function AnswerControl({ label, path, value, onChange, choices, importance }: { label: string; path: string; value: Answer; onChange: (value: Answer) => void; choices?: Record<string, string>; importance?: Importance }) {
+  // With a fixed list of values, one selection carries both the answer and its state.
+  // Keep explicit conflict editing available for records with a conflicting value.
+  const combined = choices && value.resolution !== 'conflicting'
+  if (combined) return <Field label={label} path={path} importance={importance}>{id =>
+    <select id={id} aria-required={importance === '필수' || undefined}
+      value={known(value) && value.value ? `value:${value.value}` : known(value) ? 'missing' : value.resolution}
+      onChange={e => {
+        const selected = e.target.value
+        onChange(selected.startsWith('value:') ? { resolution: 'answered', value: selected.slice(6) }
+          : selected === 'conflicting' ? { resolution: 'conflicting', value: value.value ?? '' }
+            : { resolution: selected as 'missing' | 'unknown' | 'unavailable' })
+      }}>
+      <option value="missing">선택해 주세요</option>
+      {Object.entries(choices).map(([key, text]) => <option key={key} value={`value:${key}`}>{text}</option>)}
+      <option value="unknown">미확인</option><option value="unavailable">현재 확인 불가</option>
+      <option value="conflicting">기록이 서로 다름</option>
+    </select>
+  }</Field>
   return <div className="rf-answer">
-    <Field label={`${label} 답변 상태`} path={path}>{id => <select id={id} value={value.resolution} onChange={e => onChange(['answered', 'conflicting'].includes(e.target.value) ? { resolution: e.target.value as Answer['resolution'], value: '' } : { resolution: e.target.value as Answer['resolution'] })}>
+    <Field label={`${label} 답변 상태`} path={path} importance={importance}>{id => <select id={id} aria-required={importance === '필수' || undefined} value={value.resolution} onChange={e => onChange(['answered', 'conflicting'].includes(e.target.value) ? { resolution: e.target.value as Answer['resolution'], value: value.value ?? '' } : { resolution: e.target.value as Answer['resolution'] })}>
       {Object.entries(resolutionLabels).map(([key, text]) => <option key={key} value={key}>{text}</option>)}
     </select>}</Field>
     {known(value) && <Field label={label} path={`${path}.value`}>{id => choices
@@ -16,10 +39,10 @@ export function AnswerControl({ label, path, value, onChange, choices }: { label
       : <textarea id={id} rows={2} value={value.value ?? ''} onChange={e => onChange({ ...value, value: e.target.value })} />}</Field>}
   </div>
 }
-export function TimeControl({ label, path, value, onChange }: { label: string; path: string; value: TimeAnswer; onChange: (value: TimeAnswer) => void }) {
+export function TimeControl({ label, path, value, onChange, importance }: { label: string; path: string; value: TimeAnswer; onChange: (value: TimeAnswer) => void; importance?: Importance }) {
   const current = known(value) ? `${value.resolution}/${value.value?.time_kind}` : value.resolution
   return <div className="rf-time">
-    <Field label={`${label} 상태·정확도`} path={path}>{id => <select id={id} value={current} onChange={e => {
+    <Field label={`${label} 상태·정확도`} path={path} importance={importance}>{id => <select id={id} aria-required={importance === '필수' || undefined} value={current} onChange={e => {
       const [resolution, kind] = e.target.value.split('/')
       if (!kind) onChange({ resolution: resolution as TimeAnswer['resolution'] })
       else onChange({ resolution: resolution as TimeAnswer['resolution'], value: { time_kind: kind as TimeValue['time_kind'], ...(kind === 'exact' ? { timestamp: '' } : { display_text: '', ...(kind === 'relative' ? { reference_time: '' } : {}) }) } })

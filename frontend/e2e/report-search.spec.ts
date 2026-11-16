@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { reportReady, reviewLabel, searchReady, search, source } from './report-search-helpers'
+import { openQuestions, reportReady, reviewLabel, searchReady, search, source } from './report-search-helpers'
 
 test('V5-01 일반 검색·가상 선택·RP-12·재검토와 상황 수정의 무효화', async ({ page }) => {
   const calls: string[] = []
@@ -27,6 +27,7 @@ test('V5-01 일반 검색·가상 선택·RP-12·재검토와 상황 수정의 �
   await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
   await expect(page.getByLabel(reviewLabel)).not.toBeChecked()
   await page.getByRole('button', { name: '기록 수정', exact: true }).click()
+  await openQuestions(page, 'optional')
   await page.getByLabel('선택 메모', { exact: true }).fill('가상 기록 수정')
   await page.getByRole('button', { name: '기록하고 누락 항목 확인', exact: true }).click()
   await expect(page.getByRole('button', { name: '참고자료 찾아보기', exact: true })).toHaveCount(0)

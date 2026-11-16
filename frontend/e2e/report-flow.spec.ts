@@ -1,18 +1,12 @@
 import { expect, test, type Page } from '@playwright/test'
+import { enterReportBasics, openQuestions } from './report-search-helpers'
 
 async function entered(page: Page) {
-  await page.goto('/')
-  await page.getByRole('button', { name: '상황보고 작성 시작', exact: true }).click()
-  await page.getByLabel('현장 위험 징후', { exact: true }).selectOption('clear')
-  await page.getByLabel('즉각 위험 우려', { exact: true }).selectOption('no')
-  await page.getByLabel('작성 역할', { exact: true }).fill('당직 기관사')
-  await page.getByLabel('일반 장비 표현', { exact: true }).fill('해수 냉각 스트레이너')
-  await page.getByLabel('관찰 설명 원문', { exact: true }).fill('가상 기록: 스트레이너 차압 표시 변화')
-  await page.getByLabel('설명 내용 정보 성격', { exact: true }).selectOption('estimated')
-  await page.getByLabel('관찰 시각 상태·정확도', { exact: true }).selectOption('unavailable')
+  await enterReportBasics(page, '가상 기록: 스트레이너 차압 표시 변화')
 }
 async function answerRequiredStates(page: Page) {
-  for (const label of ['장비 운전 상태', '관찰 현상', '처음 확인한 시점', '변화 추세', '운전 조건', '최근 변경·작업', '계측 기록 여부', '경보 여부', '책임자 보고 상태', '기수행 조치 여부']) await page.getByLabel(`${label} 답변 상태`, { exact: true }).selectOption('unknown')
+  await openQuestions(page, 'required')
+  await page.getByRole('button', { name: '위 9개를 미확인으로 표시', exact: true }).click()
 }
 async function ready(page: Page) {
   await entered(page)
@@ -22,6 +16,43 @@ async function ready(page: Page) {
   await page.getByRole('button', { name: '현재 요약 확인', exact: true }).click()
   await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
 }
+test('기본 입력부터 시작해 남은 필수 질문만 확인하고 선택 항목 없이 초안을 구성', async ({ page }, info) => {
+  await entered(page)
+  const facts = page.locator('details.rf-question-group').filter({ hasText: '보고에 필요한 추가 질문' })
+  const optional = page.locator('details.rf-question-group').filter({ hasText: '알고 있는 세부 정보 추가' })
+  await expect(facts).not.toHaveAttribute('open', '')
+  await expect(optional).not.toHaveAttribute('open', '')
+  await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveAttribute('aria-required', 'true')
+  await expect(page.getByLabel('원문에서 구분할 구절', { exact: true })).toHaveCount(0)
+  await expect(page.getByLabel('계측 기록 여부', { exact: true })).toBeHidden()
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect(page.getByRole('button', { name: '기록하고 누락 항목 확인', exact: true })).toBeInViewport()
+  await page.screenshot({ path: info.outputPath('guided-report-start.png'), fullPage: true })
+
+  await page.getByRole('button', { name: '기록하고 누락 항목 확인', exact: true }).click()
+  await expect(page.getByRole('heading', { name: '보고에 필요한 정보를 확인해 주세요' })).toBeFocused()
+  await expect(optional).toBeHidden()
+  await page.getByLabel('책임자 보고 상태', { exact: true }).selectOption('value:not_reported')
+  const unknownPanel = page.locator('.rf-unknown-panel')
+  await expect(unknownPanel).toContainText('경보 여부')
+  await expect(unknownPanel).not.toContainText('책임자 보고 상태')
+  await unknownPanel.getByRole('button', { name: '위 8개를 미확인으로 표시' }).click()
+  await expect(page.getByLabel('책임자 보고 상태', { exact: true })).toHaveValue('value:not_reported')
+  await expect(page.getByLabel('경보 여부', { exact: true })).toHaveValue('unknown')
+
+  const [submitted] = await Promise.all([
+    page.waitForResponse(response => response.url().endsWith('/session-operations') &&
+      response.request().postDataJSON().operation === 'update_report'),
+    page.getByRole('button', { name: '답변 반영', exact: true }).click(),
+  ])
+  const { snapshot } = await submitted.json()
+  expect(snapshot.issues).toEqual([])
+  expect(snapshot.record.measurement_status).toEqual({ resolution: 'missing' })
+  await page.getByRole('button', { name: '상황 요약 검토', exact: true }).click()
+  await page.getByRole('button', { name: '현재 요약 확인', exact: true }).click()
+  await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
+  await expect(page.getByRole('heading', { name: '현재 보고 초안을 검토해 주세요' })).toBeVisible()
+})
 test('보고 기본 화면: 자료/모델 없이 검토 후 화면 유지·별도 종료', async ({ page }) => {
   const calls: string[] = []; page.on('request', r => { if (r.url().includes('/api/')) calls.push(r.url()) })
   await ready(page)
@@ -59,6 +90,7 @@ test('추가 관찰 현상을 제외하면 필수 행과 다른 누락 안내가
   await page.getByLabel('관찰 현상', { exact: true }).fill(observation)
   await page.getByLabel('관찰 현상 정보 성격', { exact: true }).selectOption('observed')
 
+  await openQuestions(page, 'optional')
   const fieldToAdd = page.getByLabel('추가할 항목', { exact: true })
   const add = page.getByRole('button', { name: '항목 추가', exact: true })
   const removeObservation = page.getByRole('button', { name: '관찰 현상 제외', exact: true })
@@ -92,6 +124,7 @@ test('수정 후 이전 검토를 재사용하지 않음', async ({ page }) => {
   await page.getByLabel('현재 초안의 정보 성격·미확인 사항·자료 제한을 검토했습니다.').check()
   await page.getByRole('button', { name: '현재 초안 검토 완료', exact: true }).click()
   await page.getByRole('button', { name: '기록 수정', exact: true }).click()
+  await openQuestions(page, 'optional')
   await page.getByLabel('선택 메모', { exact: true }).fill('가상 메모 변경')
   await page.getByRole('button', { name: '기록하고 누락 항목 확인', exact: true }).click()
   await page.getByRole('button', { name: '상황 요약 검토', exact: true }).click()
