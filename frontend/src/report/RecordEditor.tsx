@@ -37,7 +37,7 @@ function FactEditor({ entry, index, set, remove, primaryDescription, editFragmen
       if (e.target.value === 'received') next.received = received; else delete next.received
       if (!e.target.value) delete next.quality_state
       set(next)
-    }}><option value="">선택해 주세요</option>{Object.entries(qualityChoices).map(([key, text]) => <option key={key} value={key}>{text}</option>)}</select>}</Field>}
+    }}><option value="" disabled hidden>선택해 주세요</option>{Object.entries(qualityChoices).map(([key, text]) => <option key={key} value={key}>{text}</option>)}</select>}</Field>}
     {entry.quality_state === 'received' && <div className="rf-context" id={fieldId(`${path}.received`)} tabIndex={-1}><h4>누구에게 언제 들었나요?</h4>
       <AnswerControl label={`${label} 전달 업무 역할`} path={`${path}.received.role`} value={received.role} importance="필수" onChange={role => set({ ...entry, received: { ...received, role } })} />
       <TimeControl label={`${label} 전달 시각`} path={`${path}.received.time`} value={received.time} importance="필수" onChange={time => set({ ...entry, received: { ...received, time } })} />
@@ -274,10 +274,10 @@ export function RecordEditor({ record, issues, disabled, onSubmit, onCancel }: {
         <h2>안전 확인</h2>
         <div className="rf-grid">
           <Field label="현장 위험 징후" path="record.safety.safety_concern" importance="필수">{id => <select id={id} aria-required="true" value={draft.safety.safety_concern} onChange={e => patch('safety', { ...draft.safety, safety_concern: e.target.value as RecordDraft['safety']['safety_concern'] })}>
-            <option value="">선택해 주세요</option><option value="clear">위험 징후를 관찰하지 않음</option><option value="observed">위험 징후를 봄</option><option value="unknown">확인하지 못함</option>
+            <option value="" disabled hidden>선택해 주세요</option><option value="clear">위험 징후를 관찰하지 않음</option><option value="observed">위험 징후를 봄</option><option value="unknown">확인하지 못함</option>
           </select>}</Field>
           <Field label="즉각 위험 우려" path="record.safety.immediate_risk_concern" importance="필수">{id => <select id={id} aria-required="true" value={draft.safety.immediate_risk_concern === '' ? '' : draft.safety.immediate_risk_concern ? 'yes' : 'no'} onChange={e => patch('safety', { ...draft.safety, immediate_risk_concern: e.target.value === '' ? '' : e.target.value === 'yes' })}>
-            <option value="">선택해 주세요</option><option value="yes">지금 위험할 우려가 있음</option><option value="no">지금 위험할 우려가 없음</option>
+            <option value="" disabled hidden>선택해 주세요</option><option value="yes">지금 위험할 우려가 있음</option><option value="no">지금 위험할 우려가 없음</option>
           </select>}</Field>
         </div>
         <p className="rf-hint">이미 관찰한 상황을 기준으로 직접 답해 주세요.</p>

@@ -25,6 +25,13 @@ test('기본 입력부터 시작해 남은 필수 질문만 확인하고 선택 
   await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveAttribute('aria-required', 'true')
   await expect(page.getByLabel('원문에서 구분할 구절', { exact: true })).toHaveCount(0)
   await expect(page.getByLabel('계측 기록 여부', { exact: true })).toBeHidden()
+  const emptyRequiredOptions = page.locator('select[aria-required="true"] option[value=""], select[aria-required="true"] option[value="missing"]')
+  expect(await emptyRequiredOptions.evaluateAll(options =>
+    options.length > 0 && options.every(option => (option as HTMLOptionElement).disabled && option.hasAttribute('hidden')),
+  )).toBe(true)
+  const optionalBlank = page.getByLabel('계측 기록 여부', { exact: true }).locator('option[value="missing"]')
+  await expect(optionalBlank).toHaveText('비워 두기')
+  await expect(optionalBlank).toBeEnabled()
   await page.evaluate(() => window.scrollTo(0, 0))
   await expect(page.getByRole('button', { name: '기록하고 누락 항목 확인', exact: true })).toBeInViewport()
   await page.screenshot({ path: info.outputPath('guided-report-start.png'), fullPage: true })

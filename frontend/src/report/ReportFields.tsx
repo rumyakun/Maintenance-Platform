@@ -3,6 +3,7 @@ import { known, type Answer, type TimeAnswer, type TimeValue } from './contracts
 import { fieldId, resolutionLabels } from './model'
 
 type Importance = '필수' | '선택'
+const answerResolutions = ['answered', 'unknown', 'unavailable', 'conflicting'] as const
 
 export function Field({ label, path, importance, children }: { label: string; path: string; importance?: Importance; children: (id: string) => ReactNode }) {
   const id = useId()
@@ -15,8 +16,9 @@ export function AnswerControl({ label, path, value, onChange, choices, importanc
   // With a fixed list of values, one selection carries both the answer and its state.
   // Keep explicit conflict editing available for records with a conflicting value.
   const combined = choices && value.resolution !== 'conflicting'
+  const required = importance === '필수'
   if (combined) return <Field label={label} path={path} importance={importance}>{id =>
-    <select id={id} aria-required={importance === '필수' || undefined}
+    <select id={id} aria-required={required || undefined}
       value={known(value) && value.value ? `value:${value.value}` : known(value) ? 'missing' : value.resolution}
       onChange={e => {
         const selected = e.target.value
@@ -24,30 +26,33 @@ export function AnswerControl({ label, path, value, onChange, choices, importanc
           : selected === 'conflicting' ? { resolution: 'conflicting', value: value.value ?? '' }
             : { resolution: selected as 'missing' | 'unknown' | 'unavailable' })
       }}>
-      <option value="missing">선택해 주세요</option>
+      <option value="missing" disabled={required} hidden={required}>{required ? '선택해 주세요' : '비워 두기'}</option>
       {Object.entries(choices).map(([key, text]) => <option key={key} value={`value:${key}`}>{text}</option>)}
       <option value="unknown">미확인</option><option value="unavailable">현재 확인 불가</option>
       <option value="conflicting">기록이 서로 다름</option>
     </select>
   }</Field>
   return <div className="rf-answer">
-    <Field label={`${label} 답변 상태`} path={path} importance={importance}>{id => <select id={id} aria-required={importance === '필수' || undefined} value={value.resolution} onChange={e => onChange(['answered', 'conflicting'].includes(e.target.value) ? { resolution: e.target.value as Answer['resolution'], value: value.value ?? '' } : { resolution: e.target.value as Answer['resolution'] })}>
-      {Object.entries(resolutionLabels).map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+    <Field label={`${label} 답변 상태`} path={path} importance={importance}>{id => <select id={id} aria-required={required || undefined} value={value.resolution} onChange={e => onChange(['answered', 'conflicting'].includes(e.target.value) ? { resolution: e.target.value as Answer['resolution'], value: value.value ?? '' } : { resolution: e.target.value as Answer['resolution'] })}>
+      <option value="missing" disabled={required} hidden={required}>{required ? '선택해 주세요' : '비워 두기'}</option>
+      {answerResolutions.map(key => <option key={key} value={key}>{resolutionLabels[key]}</option>)}
     </select>}</Field>
     {known(value) && <Field label={label} path={`${path}.value`}>{id => choices
-      ? <select id={id} value={value.value ?? ''} onChange={e => onChange({ ...value, value: e.target.value })}><option value="">선택해 주세요</option>{Object.entries(choices).map(([key, text]) => <option key={key} value={key}>{text}</option>)}</select>
+      ? <select id={id} aria-required="true" value={value.value ?? ''} onChange={e => onChange({ ...value, value: e.target.value })}><option value="" disabled hidden>선택해 주세요</option>{Object.entries(choices).map(([key, text]) => <option key={key} value={key}>{text}</option>)}</select>
       : <textarea id={id} rows={2} value={value.value ?? ''} onChange={e => onChange({ ...value, value: e.target.value })} />}</Field>}
   </div>
 }
 export function TimeControl({ label, path, value, onChange, importance }: { label: string; path: string; value: TimeAnswer; onChange: (value: TimeAnswer) => void; importance?: Importance }) {
   const current = known(value) ? `${value.resolution}/${value.value?.time_kind}` : value.resolution
+  const required = importance === '필수'
   return <div className="rf-time">
-    <Field label={`${label} 상태·정확도`} path={path} importance={importance}>{id => <select id={id} aria-required={importance === '필수' || undefined} value={current} onChange={e => {
+    <Field label={`${label} 상태·정확도`} path={path} importance={importance}>{id => <select id={id} aria-required={required || undefined} value={current} onChange={e => {
       const [resolution, kind] = e.target.value.split('/')
       if (!kind) onChange({ resolution: resolution as TimeAnswer['resolution'] })
       else onChange({ resolution: resolution as TimeAnswer['resolution'], value: { time_kind: kind as TimeValue['time_kind'], ...(kind === 'exact' ? { timestamp: '' } : { display_text: '', ...(kind === 'relative' ? { reference_time: '' } : {}) }) } })
     }}>
-      <option value="missing">미응답</option><option value="unknown">미확인</option><option value="unavailable">현재 확인 불가</option>
+      <option value="missing" disabled={required} hidden={required}>{required ? '선택해 주세요' : '비워 두기'}</option>
+      <option value="unknown">미확인</option><option value="unavailable">현재 확인 불가</option>
       {['answered', 'conflicting'].flatMap(state => [['exact', '정확 시각'], ['approximate', '대략 시각'], ['relative', '상대 시각']].map(([kind, text]) => <option key={`${state}/${kind}`} value={`${state}/${kind}`}>{state === 'conflicting' ? '상충 · ' : ''}{text} 기록</option>))}
     </select>}</Field>
     {known(value) && value.value && <>
