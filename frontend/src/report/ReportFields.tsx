@@ -42,6 +42,30 @@ export function AnswerControl({ label, path, value, onChange, choices, importanc
       : <textarea id={id} rows={2} value={value.value ?? ''} onChange={e => onChange({ ...value, value: e.target.value })} />}</Field>}
   </div>
 }
+const offsets = ['Z', ...Array.from({ length: 105 }, (_, index) => {
+  const minutes = (index - 48) * 15
+  if (!minutes) return ''
+  const hour = String(Math.floor(Math.abs(minutes) / 60)).padStart(2, '0')
+  const minute = String(Math.abs(minutes) % 60).padStart(2, '0')
+  return `${minutes < 0 ? '-' : '+'}${hour}:${minute}`
+}).filter(Boolean)]
+
+function TimestampFields({ label, path, value, onChange }: { label: string; path: string; value: string; onChange: (value: string) => void }) {
+  const offset = value.match(/(?:Z|[+-]\d{2}:\d{2})$/)?.[0] ?? ''
+  const local = (offset ? value.slice(0, -offset.length) : value).replace(' ', 'T')
+  return <div className="rf-grid">
+    <Field label={label} path={path}>{id => <input id={id} type="datetime-local" step="any" aria-required="true"
+      value={local} onChange={e => onChange(e.target.value + offset)} />}</Field>
+    <Field label={`${label} 시간대`} path={`${path}.offset`}>{id => <select id={id} aria-required="true"
+      value={offset} onChange={e => onChange(local + e.target.value)}>
+      <option value="" hidden disabled>시간대를 선택해 주세요</option>
+      <option value="+09:00">UTC+09:00 (한국)</option><option value="Z">UTC+00:00</option>
+      {!offsets.includes(offset) && offset && <option value={offset}>UTC{offset}</option>}
+      {offsets.filter(code => code !== 'Z' && code !== '+09:00').map(code => <option key={code} value={code}>UTC{code}</option>)}
+    </select>}</Field>
+  </div>
+}
+
 export function TimeControl({ label, path, value, onChange, importance }: { label: string; path: string; value: TimeAnswer; onChange: (value: TimeAnswer) => void; importance?: Importance }) {
   const current = known(value) ? `${value.resolution}/${value.value?.time_kind}` : value.resolution
   const required = importance === '필수'
@@ -56,9 +80,13 @@ export function TimeControl({ label, path, value, onChange, importance }: { labe
       {['answered', 'conflicting'].flatMap(state => [['exact', '정확 시각'], ['approximate', '대략 시각'], ['relative', '상대 시각']].map(([kind, text]) => <option key={`${state}/${kind}`} value={`${state}/${kind}`}>{state === 'conflicting' ? '상충 · ' : ''}{text} 기록</option>))}
     </select>}</Field>
     {known(value) && value.value && <>
-      <Field label={label} path={`${path}.value`}>{id => <input id={id} value={(value.value!.time_kind === 'exact' ? value.value!.timestamp : value.value!.display_text) ?? ''} onChange={e => onChange({ ...value, value: { ...value.value!, ...(value.value!.time_kind === 'exact' ? { timestamp: e.target.value } : { display_text: e.target.value }) } })} placeholder={value.value!.time_kind === 'exact' ? '예: 2026-11-03T09:00:00+09:00' : '예: 약 20분 전'} />}</Field>
-      {value.value.time_kind === 'relative' && <Field label={`${label} 기준 시각`} path={`${path}.reference_time`}>{id => <input id={id} value={value.value!.reference_time ?? ''} onChange={e => onChange({ ...value, value: { ...value.value!, reference_time: e.target.value } })} placeholder="시간대가 포함된 기준 시각" />}</Field>}
-      <p className="rf-hint">알고 있는 시각만 기록합니다. 정확·기준 시각에는 시간대를 포함해 주세요.</p>
+      {value.value.time_kind === 'exact' ? <TimestampFields label={label} path={`${path}.value`} value={value.value.timestamp ?? ''}
+        onChange={timestamp => onChange({ ...value, value: { ...value.value!, timestamp } })} />
+        : <Field label={label} path={`${path}.value`}>{id => <input id={id} value={value.value!.display_text ?? ''}
+          onChange={e => onChange({ ...value, value: { ...value.value!, display_text: e.target.value } })}
+          placeholder={value.value!.time_kind === 'relative' ? '예: 약 20분 전' : '예: 오전 9시 무렵'} />}</Field>}
+      {value.value.time_kind === 'relative' && <TimestampFields label={`${label} 기준 시각`} path={`${path}.reference_time`}
+        value={value.value.reference_time ?? ''} onChange={reference_time => onChange({ ...value, value: { ...value.value!, reference_time } })} />}
     </>}
   </div>
 }

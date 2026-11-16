@@ -390,3 +390,12 @@ def evaluate_policy(request: PolicyRequest) -> BoundaryEvaluation:
         input_disposition=input_disposition,
         prohibited_issues=issues,
     )
+
+
+def allows_urgent_handoff(evaluation: BoundaryEvaluation) -> bool:
+    """A B-01 observation may be displayed only if no other boundary was hit."""
+    return (
+        evaluation.decision_code == DecisionCode.B_01
+        and not evaluation.prohibited_issues
+        and all(trigger in _B01_TRIGGERS for trigger in evaluation.trigger_codes)
+    )

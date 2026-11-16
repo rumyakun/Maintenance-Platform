@@ -34,8 +34,8 @@ export async function reportReady(page: Page) {
   await openQuestions(page, 'optional')
   await answer(page, '계측 기록 여부', 'unknown')
   await page.getByRole('button', { name: '기록하고 누락 항목 확인', exact: true }).click()
-  await page.getByRole('button', { name: '상황 요약 검토', exact: true }).click()
-  await page.getByRole('button', { name: '현재 요약 확인', exact: true }).click()
+  await page.getByRole('button', { name: '확인하고 초안 보기', exact: true }).click()
+  await expect(page.getByRole('heading', { name: '현재 보고 초안을 검토해 주세요' })).toBeVisible()
 }
 export async function searchReady(page: Page) {
   await reportReady(page)
@@ -46,13 +46,15 @@ export async function source(page: Page, question = '가상 질문: 관찰·고�
   await safety(page)
 }
 export async function safety(page: Page) {
+  const change = page.getByRole('button', { name: '안전 답변 바꾸기' })
+  if (await change.isVisible()) await change.click()
   await page.getByLabel('검색 현장 위험 징후', { exact: true }).selectOption('clear')
   await page.getByLabel('검색 즉각 위험 우려', { exact: true }).selectOption('no')
 }
 export async function search(page: Page, term = '차압') {
-  await source(page)
-  await page.getByLabel('찾을 정보 종류', { exact: true }).selectOption('fault_knowledge')
-  await page.getByLabel('검색에 사용할 단어', { exact: true }).fill(term)
+  await page.getByLabel('찾고 싶은 내용', { exact: true }).fill(term)
+  if (!await page.getByText('현재 상황 기록의 안전 답변을 사용합니다.').isVisible()
+      && !await page.getByText('이전 검색의 안전 답변을 사용합니다.').isVisible()) await safety(page)
   await page.getByRole('button', { name: '가상 자료 검색', exact: true }).click()
   await expect(page.getByRole('region', { name: '현재 검색 결과', exact: true })).toBeVisible()
 }

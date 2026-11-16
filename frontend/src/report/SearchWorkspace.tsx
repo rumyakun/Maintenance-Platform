@@ -22,9 +22,17 @@ function conditions(question: string, category: Category | '', text: string, saf
   return { question, category, terms, safety: { safety_concern: safety, immediate_risk_concern: immediate === 'yes' } }
 }
 
-function SearchForm({ adapter, initial, disabled }: { adapter: ReportAdapter; initial?: SearchConditions; disabled: boolean }) {
-  const [question, setQuestion] = useState(initial?.question ?? ''), [category, setCategory] = useState<Category | ''>(initial?.category ?? '')
-  const [terms, setTerms] = useState(initial?.terms.join(' ') ?? ''), [safety, setSafety] = useState<Safety>(''), [immediate, setImmediate] = useState(''), [error, setError] = useState('')
+function SearchForm({ adapter, initial, recordSafety, disabled }: {
+  adapter: ReportAdapter; initial?: SearchConditions; recordSafety?: SearchConditions['safety']; disabled: boolean
+}) {
+  const [question, setQuestion] = useState(initial?.question ?? '')
+  const [category, setCategory] = useState<Category | ''>(initial?.category ?? 'fault_knowledge')
+  const [terms, setTerms] = useState(initial && initial.terms.join(' ') !== initial.question.trim() ? initial.terms.join(' ') : '')
+  const previousSafety = initial?.safety ?? recordSafety
+  const [safety, setSafety] = useState<Safety>(previousSafety?.safety_concern ?? '')
+  const [immediate, setImmediate] = useState(previousSafety ? previousSafety.immediate_risk_concern ? 'yes' : 'no' : '')
+  const [changeSafety, setChangeSafety] = useState(!previousSafety)
+  const [error, setError] = useState('')
   const assistanceOffered = adapter.getState().response?.allowed_operations.includes('request_search_assistance')
   const submit = (assisted: boolean) => {
     try {
@@ -32,22 +40,25 @@ function SearchForm({ adapter, initial, disabled }: { adapter: ReportAdapter; in
       if (assisted) {
         if (!question.trim() || Array.from(question).length > 1000 || !safety || !immediate) throw new Error('1,000자 이내 질문과 두 안전 관련 응답을 직접 입력해 주세요.')
         void adapter.perform('request_search_assistance', { assistance_input: { question, safety: { safety_concern: safety, immediate_risk_concern: immediate === 'yes' } } })
-      } else void adapter.perform('search_materials', { search: conditions(question, category, terms, safety, immediate) })
+      } else void adapter.perform('search_materials', { search: conditions(question, category, terms.trim() || question, safety, immediate) })
     } catch (e) { setError((e as Error).message) }
   }
   return <form className="rf-card rf-editor" noValidate onSubmit={e => { e.preventDefault(); submit(false) }}>
     <h2>{assistanceOffered ? '일반 검색 또는 선택적 검색 보조' : '가상 자료 검색'}</h2>
     <p>{assistanceOffered
       ? '질문과 직접 확인한 조건으로 가상 자료를 찾습니다. 검색 보조는 조건 후보만 제안하며 사실이나 근거를 확인하지 않습니다.'
-      : '이 환경에서는 LLM 검색 보조가 꺼져 있습니다. 정보 종류와 검색어를 직접 지정해 가상 자료를 찾을 수 있습니다.'}</p>
+      : '이 환경에서는 LLM 검색 보조가 꺼져 있습니다. 찾고 싶은 단어를 입력하면 가상 자료를 검색합니다.'}</p>
     {error && <p className="rf-alert" role="alert">{error}</p>}
     <fieldset disabled={disabled} className="rf-fieldset">
-      <Field label="찾고 싶은 내용" path="search.question">{id => <textarea id={id} rows={3} value={question} onChange={e => setQuestion(e.target.value)} />}</Field>
-      <p className="rf-hint">새 질문만 사용합니다. 실제 식별정보를 입력하지 마세요. 원문 {Array.from(question).length} / 1,000자</p>
-      <SafetyFields safety={safety} immediate={immediate} onSafety={setSafety} onImmediate={setImmediate} />
-      <CategoryField value={category} onChange={setCategory} />
-      <Field label="검색에 사용할 단어" path="search.terms">{id => <input id={id} value={terms} onChange={e => setTerms(e.target.value)} />}</Field>
-      <p className="rf-hint">검색어는 공백으로 구분해 6개 이내로 입력합니다.{assistanceOffered && ' 검색 보조 없이도 검색·보고를 계속할 수 있습니다.'}</p>
+      <Field label="찾고 싶은 내용" path="search.question">{id => <input id={id} value={question} placeholder="예: 차압 표시" onChange={e => { setQuestion(e.target.value); setTerms('') }} />}</Field>
+      <p className="rf-hint">검색어는 공백으로 구분해 6개까지 입력할 수 있습니다.</p>
+      {changeSafety ? <SafetyFields safety={safety} immediate={immediate} onSafety={setSafety} onImmediate={setImmediate} />
+        : <div className="rf-search-safety"><span>{initial ? '이전 검색' : '현재 상황 기록'}의 안전 답변을 사용합니다.</span>
+          <button type="button" className="button button--ghost" onClick={() => setChangeSafety(true)}>안전 답변 바꾸기</button></div>}
+      <details className="rf-help"><summary>검색 조건 자세히 · {category ? categoryLabels[category] : '정보 종류 선택'}</summary>
+        <CategoryField value={category} onChange={setCategory} />
+        <Field label="검색에 사용할 단어" path="search.terms">{id => <input id={id} value={terms} placeholder="비워 두면 위에 입력한 단어를 사용합니다" onChange={e => setTerms(e.target.value)} />}</Field>
+      </details>
       <div className="rf-form-actions"><button className="button button--primary" disabled={!adapter.can('search_materials')} type="submit">가상 자료 검색</button>
         {assistanceOffered && <button className="button button--secondary" disabled={!adapter.can('request_search_assistance')} type="button" onClick={() => submit(true)}>검색 조건 후보 요청</button>}</div>
     </fieldset>
@@ -121,7 +132,8 @@ export function SearchWorkspace({ adapter, snapshot, busy, onBack }: { adapter: 
       : assistance?.status === 'review_ready' ? <CandidateReview key={assistance.assistance_id} adapter={adapter} assistance={assistance} disabled={busy} />
         : <>
           {assistance?.status === 'unavailable' && <section className="rf-alert" role="alert"><h2>검색 보조를 이용하지 못했습니다</h2><p>설정·실행 또는 출력 확인 문제입니다. 검색 결과 0건을 뜻하지 않습니다. 자동으로 다시 요청하지 않습니다.</p><button className="button button--secondary" disabled={busy} onClick={() => { void adapter.perform('discard_search_assistance') }}>일반 검색으로 돌아가기</button></section>}
-          <SearchForm key={assistance?.assistance_id ?? snapshot.search?.query_id ?? 'empty'} adapter={adapter} initial={assistance ? undefined : snapshot.search?.conditions} disabled={busy} />
+          <SearchForm key={assistance?.assistance_id ?? snapshot.search?.query_id ?? 'empty'} adapter={adapter} initial={assistance ? undefined : snapshot.search?.conditions}
+            recordSafety={snapshot.browse ? undefined : snapshot.record?.safety} disabled={busy} />
           {snapshot.search && <section aria-label="현재 검색 결과"><h2>현재 검색 결과 · {snapshot.search.cards.length}건</h2><p>{categoryLabels[snapshot.search.conditions.category]} · 검색어: {snapshot.search.conditions.terms.join(', ')}</p>
             {!snapshot.search.cards.length && <p className="rf-empty">현재 가상 카탈로그에 일치하는 자료가 없습니다. 현상의 부재나 안전 확인을 뜻하지 않습니다.</p>}
             {snapshot.search.cards.map(card => <MaterialResult key={card.match_id} adapter={adapter} card={card} selection={snapshot.selections?.find(s => s.match_id === card.match_id)} browse={Boolean(snapshot.browse)} disabled={busy} />)}</section>}

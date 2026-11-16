@@ -25,9 +25,7 @@ async function fact(page: Page, label: string, text: string, quality = 'observed
 }
 async function build(page: Page) {
   await page.getByRole('button', { name: '기록하고 누락 항목 확인', exact: true }).click()
-  await page.getByRole('button', { name: '상황 요약 검토', exact: true }).click()
-  await page.getByRole('button', { name: '현재 요약 확인', exact: true }).click()
-  await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
+  await page.getByRole('button', { name: '확인하고 초안 보기', exact: true }).click()
 }
 async function observe(page: Page, info: TestInfo, name: string) {
   const sections = page.locator('.rf-preview-sections > section')
@@ -126,7 +124,6 @@ test('C7-01 책임자 관점: 전달·계측·이미 보고함·승인 미확인
 
 test('C7-02 미확인 중심 초안: 작성 완료와 내용 충분성을 혼동하지 않음', async ({ page }, info) => {
   await reportReady(page)
-  await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
   const overview = region(page, '보고 초안 한눈에 보기')
   await expect(overview).toBeInViewport({ ratio: 1 })
   await expect(overview).toContainText('미확인')

@@ -38,14 +38,12 @@ async function minimal(page: Page) {
   await openQuestions(page, 'required')
   await page.getByRole('button', { name: '위 9개를 미확인으로 표시', exact: true }).click()
 }
-async function confirmed(page: Page) {
-  await act(page, 'update_report', '기록하고 누락 항목 확인')
-  await act(page, 'prepare_summary', '상황 요약 검토')
-  return act(page, 'confirm_summary', '현재 요약 확인')
+async function recorded(page: Page) {
+  return act(page, 'update_report', '기록하고 누락 항목 확인')
 }
 async function draft(page: Page) {
-  await confirmed(page)
-  return act(page, 'build_report_draft', '자료 선택 없이 초안 구성')
+  await recorded(page)
+  return act(page, 'build_report_draft', '확인하고 초안 보기')
 }
 const region = (page: Page, title: string) => page.getByRole('region', { name: title, exact: true })
 
@@ -55,7 +53,8 @@ test('V4-01 숙련자 직접 입력: RP 12구역과 원본·숫자·전달·추�
   await openQuestions(page, 'optional')
   await page.getByLabel('장비 위치', { exact: true }).fill('기관실 공통 구역')
   await page.getByLabel('관찰 시각 상태·정확도', { exact: true }).selectOption('answered/exact')
-  await page.getByLabel('관찰 시각', { exact: true }).fill('2026-11-04T09:00:00+09:00')
+  await page.getByLabel('관찰 시각', { exact: true }).fill('2026-11-04T09:00')
+  await page.getByLabel('관찰 시각 시간대', { exact: true }).selectOption('+09:00')
   await answer(page, '장비 운전 상태', 'answered', 'running')
   for (const [label, value] of [['관찰 현상', '차압계 표시 변화'], ['처음 확인한 시점', '당직 시작 무렵'], ['변화 추세', '변화 추세는 판단 보류'], ['운전 조건', '운전 상태 표시 확인'], ['최근 변경·작업', '전달받은 최근 작업 없음']]) await fact(page, label, value)
   await answer(page, '계측 기록 여부', 'answered', 'recorded')
@@ -86,18 +85,16 @@ test('V4-01 숙련자 직접 입력: RP 12구역과 원본·숫자·전달·추�
 
   const submitted = await act(page, 'update_report', '기록하고 누락 항목 확인')
   expect(submitted.snapshot?.issues).toEqual([])
-  const prepared = await act(page, 'prepare_summary', '상황 요약 검토')
-  expect(prepared.snapshot?.summary?.confirmed).toBe(false)
-  await expect(page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true })).toHaveCount(0)
-  await act(page, 'confirm_summary', '현재 요약 확인')
-  const built = await act(page, 'build_report_draft', '자료 선택 없이 초안 구성')
+  await expect(region(page, '입력한 상황 한눈에 보기')).toContainText('차압계 표시 변화')
+  const built = await act(page, 'build_report_draft', '확인하고 초안 보기')
+  expect(built.snapshot?.summary?.confirmed).toBe(true)
   expect(built.snapshot?.record).toEqual(submitted.snapshot?.record)
   expect(built.snapshot?.summary?.entry_refs).toEqual(submitted.snapshot?.record?.entries.map(e => e.entry_id))
   expect(built.snapshot?.evidence_selection_refs).toEqual([])
   expect(built.snapshot?.draft?.sections.map(s => s.section_id)).toEqual(Array.from({ length: 12 }, (_, i) => `RP-${String(i + 1).padStart(2, '0')}`))
   // Independent user-facing expectations; do not derive the oracle from expectedSections().
   for (const [title, values] of [
-    ['기본 정보', ['당직 기관사', '기관실 공통 구역', '해수 냉각 스트레이너', '2026-11-04T09:00:00+09:00']],
+    ['기본 정보', ['당직 기관사', '기관실 공통 구역', '해수 냉각 스트레이너', '2026-11-04 09:00:00 (UTC+09:00)']],
     ['관찰 현상', [description, '차압계 표시 변화', '가상 검증 메모 보존']],
     ['계측 기록', ['0.18', 'bar', '현장 표시계', '09시 무렵']],
     ['운전·환경 맥락', ['운전 상태 표시 확인', '해수 상태에 관한 추가 관찰 없음']],
@@ -126,7 +123,7 @@ test('V4-02 초급자 안내: 미응답 차단 후 미확인·확인 불가·없
   await expect(page.getByText(/원문 구절을 직접 나누고 각 성격을 선택하세요/)).toBeVisible()
   await page.getByRole('button', { name: '기록하고 누락 항목 확인', exact: true }).click()
   await expect(page.getByRole('heading', { name: '보고에 필요한 정보를 확인해 주세요' })).toBeFocused()
-  await expect(page.getByRole('button', { name: '상황 요약 검토', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '확인하고 초안 보기', exact: true })).toHaveCount(0)
   await expect(page.getByLabel('관찰 시각 상태·정확도', { exact: true })).toHaveCount(0)
   await expect(page.getByRole('alert', { name: '확인할 항목' }).getByRole('button', { name: /^관찰 시각/ })).toHaveCount(0)
   await answer(page, '장비 운전 상태', 'unavailable')
@@ -138,9 +135,7 @@ test('V4-02 초급자 안내: 미응답 차단 후 미확인·확인 불가·없
   await openQuestions(page, 'optional')
   await answer(page, '계측 기록 여부', 'answered', 'none')
   await act(page, 'update_report', '답변 반영')
-  await act(page, 'prepare_summary', '상황 요약 검토')
-  await act(page, 'confirm_summary', '현재 요약 확인')
-  await act(page, 'build_report_draft', '자료 선택 없이 초안 구성')
+  await act(page, 'build_report_draft', '확인하고 초안 보기')
   await expect(region(page, '기본 정보')).toContainText('현재 확인 불가')
   await expect(region(page, '관찰 현상')).toContainText('미확인')
   await expect(region(page, '계측 기록')).toContainText('계측 기록 없음')
@@ -216,7 +211,7 @@ test('V4-04 불완전 계측·다른 시점의 복수 값 보존 후 같은 맥�
   await page.getByRole('button', { name: '기록하고 누락 항목 확인', exact: true }).click()
   await expect(page.getByRole('heading', { name: '보고에 필요한 정보를 확인해 주세요' })).toBeVisible()
   await expect(page.getByRole('alert', { name: '확인할 항목' })).toContainText('상충')
-  await expect(page.getByRole('button', { name: '현재 요약 확인', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '확인하고 초안 보기', exact: true })).toHaveCount(0)
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)
 })
 
@@ -234,7 +229,7 @@ for (const [memo, copy] of [
   await expect(page.getByRole('heading', { name: '상황보고 작성을 보류합니다' })).toBeVisible()
   await expect(page.getByRole('alert')).toContainText(copy)
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)
-  await page.getByRole('button', { name: '현재 상태 확인', exact: true }).click()
+  await page.getByRole('button', { name: '현재 기록 다시 불러오기', exact: true }).click()
   await expect(page.getByLabel('선택 메모', { exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: '이전 입력 없이 새 상황 기록', exact: true }).click()
   await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveValue('')
@@ -242,7 +237,7 @@ for (const [memo, copy] of [
 
 test('V4-06 응답 유실·처리 중 잠금: 같은 초안 요청 재전달로 실제 성공 복구', async ({ page }) => {
   await minimal(page)
-  await confirmed(page)
+  await recorded(page)
   const bodies: string[] = [], ids: string[] = []
   let release!: () => void
   const gate = new Promise<void>(resolve => { release = resolve })
@@ -256,10 +251,10 @@ test('V4-06 응답 유실·처리 중 잠금: 같은 초안 요청 재전달로 
     if (bodies.length === 1) { intercepted(); await gate; await route.abort() }
     else await route.fulfill({ response })
   })
-  await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
+  await page.getByRole('button', { name: '확인하고 초안 보기', exact: true }).click()
   await waiting
-  await expect(page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: '현재 상태 확인', exact: true })).toBeDisabled()
+  await expect(page.getByRole('button', { name: '초안 보기', exact: true })).toBeDisabled()
+  await expect(page.getByRole('button', { name: '현재 기록 다시 불러오기', exact: true })).toBeDisabled()
   release()
   await expect(page.getByRole('button', { name: '같은 요청 다시 보내기', exact: true })).toBeVisible()
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)
@@ -275,7 +270,7 @@ test('V4-07 실제 버전 충돌 409: 오래된 초안·검토 제거 후 현재
   const built = await draft(page)
   await page.getByLabel(reviewLabel).check()
   await act(page, 'acknowledge_draft_review', '현재 초안 검토 완료')
-  const synced = await act(page, 'sync_session_state', '현재 상태 확인')
+  const synced = await act(page, 'sync_session_state', '현재 기록 다시 불러오기')
   const changed = structuredClone(built.snapshot!.record!)
   changed.memo = '다른 요청에서 수정된 가상 기록'
   const external = await page.request.post('/api/report-v1/session-operations', { data: {
@@ -290,9 +285,10 @@ test('V4-07 실제 버전 충돌 409: 오래된 초안·검토 제거 후 현재
   await expect(page.getByRole('alert')).toContainText('기록 상태가 바뀌었습니다')
   await expect(page.getByLabel('선택 메모', { exact: true })).toHaveCount(0)
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)
-  await act(page, 'sync_session_state', '현재 상태 확인')
+  await act(page, 'sync_session_state', '현재 기록 다시 불러오기')
+  await page.getByText('입력한 내용 전체 보기', { exact: true }).click()
   await expect(region(page, '관찰 현상')).toContainText(changed.memo)
-  await expect(page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '확인하고 초안 보기', exact: true })).toBeVisible()
   await expect(page.getByText(/현재 초안 검토를 마쳤습니다/)).toHaveCount(0)
 })
 
@@ -332,13 +328,13 @@ test('V4-09 비수집 입력 폐기: 재전달·편집 사본을 버리고 서�
   await expect(page.getByLabel('선택 메모', { exact: true })).toHaveCount(0)
   await expect(page.getByRole('button', { name: '같은 요청 다시 보내기', exact: true })).toHaveCount(0)
   await expect(page.locator('body')).not.toContainText('IMO1234567')
-  await act(page, 'sync_session_state', '현재 상태 확인')
+  await act(page, 'sync_session_state', '현재 기록 다시 불러오기')
   await expect(page.getByLabel('선택 메모', { exact: true })).toHaveValue('')
 })
 
 for (const corruption of ['reference', 'version', 'request', 'session']) test(`V4-10 잘못된 ${corruption} 응답: 초안 표시 차단 후 실제 상태 조회`, async ({ page }) => {
   await minimal(page)
-  await confirmed(page)
+  await recorded(page)
   await page.route(api, async route => {
     if (route.request().postDataJSON().operation !== 'build_report_draft') return route.continue()
     const response = await route.fetch(), data = await response.json()
@@ -348,11 +344,11 @@ for (const corruption of ['reference', 'version', 'request', 'session']) test(`V
     if (corruption === 'session') data.session.session_id = 'foreign-session'
     await route.fulfill({ response, json: data })
   })
-  await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
+  await page.getByRole('button', { name: '확인하고 초안 보기', exact: true }).click()
   await expect(page.getByRole('alert')).toContainText('요청 결과를 확인하지 못했습니다')
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)
   await expect(page.getByRole('button', { name: '현재 초안 검토 완료', exact: true })).toHaveCount(0)
-  await act(page, 'sync_session_state', '현재 상태 확인')
+  await act(page, 'sync_session_state', '현재 기록 다시 불러오기')
   await expect(page.getByRole('heading', { name: '현재 보고 초안을 검토해 주세요' })).toBeVisible()
   await expect(page.getByLabel(reviewLabel)).not.toBeChecked()
 })
@@ -365,7 +361,7 @@ test('V4-11 실제 종료 후 410과 새로고침: 이전 입력·초안·검토
     session_id: built.session!.session_id, expected_version: built.version,
   } })
   expect(ended.status()).toBe(200)
-  await page.getByRole('button', { name: '현재 상태 확인', exact: true }).click()
+  await page.getByRole('button', { name: '현재 기록 다시 불러오기', exact: true }).click()
   await expect(page.getByText('작성이 만료되었거나 종료되었습니다. 이전 입력 없이 새로 시작해 주세요.', { exact: true })).toBeVisible()
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)
   await page.getByRole('button', { name: '상황보고 작성 시작', exact: true }).click()

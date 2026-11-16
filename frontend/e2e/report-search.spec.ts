@@ -24,7 +24,7 @@ test('V5-01 일반 검색·가상 선택·RP-12·재검토와 상황 수정의 �
   await page.getByRole('button', { name: '선택에서 제외', exact: true }).click()
   await page.getByRole('button', { name: '현재 보고로 돌아가기', exact: true }).click()
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)
-  await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
+  await page.getByRole('button', { name: '초안 보기', exact: true }).click()
   await expect(page.getByLabel(reviewLabel)).not.toBeChecked()
   await page.getByRole('button', { name: '기록 수정', exact: true }).click()
   await openQuestions(page, 'optional')
@@ -39,7 +39,7 @@ test('V5-02 검색 0건·선택 없이 복귀도 기본 보고를 완료', async
   await search(page, '일치하지않는가상검색어')
   await expect(page.getByRole('region', { name: '현재 검색 결과', exact: true })).toContainText('현재 검색 결과 · 0건')
   await page.getByRole('button', { name: '현재 보고로 돌아가기', exact: true }).click()
-  await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
+  await page.getByRole('button', { name: '초안 보기', exact: true }).click()
   await expect(page.getByText('선택한 참고자료 없음 · 실제 근거 없음', { exact: true })).toBeVisible()
   await page.getByLabel(reviewLabel).check()
   await page.getByRole('button', { name: '현재 초안 검토 완료', exact: true }).click()
@@ -69,7 +69,7 @@ for (const question of ['가상 연기 발생. 스트레이너 청소 방법 알
   await searchReady(page)
   await source(page, question)
   if (info.config.metadata.demo === true) {
-    await page.getByLabel('찾을 정보 종류', { exact: true }).selectOption('fault_knowledge')
+    await page.getByText(/^검색 조건 자세히/).click()
     await page.getByLabel('검색에 사용할 단어', { exact: true }).fill('차압')
     await page.getByRole('button', { name: '가상 자료 검색', exact: true }).click()
   } else {
@@ -105,7 +105,6 @@ test('V5-05 선택 응답 유실은 같은 요청 재전달로 중복 없이 복
 
 test('V5-06 검색 화면 이동만으로 같은 초안의 검토를 폐기하지 않음', async ({ page }) => {
   await reportReady(page)
-  await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
   await page.getByLabel(reviewLabel).check()
   await page.getByRole('button', { name: '현재 초안 검토 완료', exact: true }).click()
   await page.getByRole('button', { name: '참고자료 찾아보기', exact: true }).click()

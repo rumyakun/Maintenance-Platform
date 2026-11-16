@@ -1,5 +1,6 @@
 import { InvalidResponse } from '../api/contracts'
 import { parseResponse, type Operation, type RecordData, type ReportRequest, type ReportResponse } from './contracts'
+import { handoffLines, type HandoffLine } from './model'
 
 export type Sender = (operation: Operation, body: string) => Promise<{ status: number; response: ReportResponse }>
 export function createSender(fetcher: typeof fetch = (...args) => fetch(...args)): Sender {
@@ -20,6 +21,7 @@ export interface ReportState {
   response: ReportResponse | null
   issue: 'format' | 'discarded' | 'conflict' | 'server' | 'transport' | 'invalid' | null
   canRetry: boolean; epoch: number
+  handoff?: HandoffLine[]
 }
 const empty = (): ReportState => ({ phase: 'idle', response: null, issue: null, canRetry: false, epoch: 0 })
 interface Pending { request: ReportRequest; body: string; generation: number }
@@ -51,7 +53,10 @@ export class ReportAdapter {
       request.session_id = this.sessionId
       if (operation !== 'sync_session_state') { if (this.version === null) throw new InvalidResponse(); request.expected_version = this.version }
     }
-    if (record) request.record = record
+    if (record) {
+      request.record = record
+      request.handoff_requested = true
+    }
     return request
   }
   private async send(request: ReportRequest, replay?: Pending) {
@@ -79,12 +84,15 @@ export class ReportAdapter {
         this.pending = null
         this.publish({ ...prior, phase: this.sessionId && request.operation !== 'end_session' ? 'ready' : 'recover', response: request.operation === 'end_session' ? null : prior.response, issue: 'format', canRetry: false }); return
       }
-      if (!response.session || response.version === undefined) throw new InvalidResponse()
+      if (!response.session || response.version === undefined || (response.handoff_allowed && !request.record)) throw new InvalidResponse()
       if (this.version !== null && response.version < this.version) throw new InvalidResponse()
       if (request.expected_version !== undefined && response.version !== request.expected_version + 1) throw new InvalidResponse()
       this.sessionId = response.session.session_id; this.version = response.version; this.pending = null
       if (request.operation === 'discard_search_assistance' && !response.snapshot?.assistance) this.cancelRequested = false
-      this.publish({ phase: 'ready', response, issue: null, canRetry: false, epoch: prior.epoch + 1 })
+      const handoff = response.handoff_allowed && request.record ? handoffLines(request.record)
+        : request.operation === 'sync_session_state' && response.state_code === 'B-01' && prior.response?.version === response.version
+          ? prior.handoff : undefined
+      this.publish({ phase: 'ready', response, issue: null, canRetry: false, epoch: prior.epoch + 1, handoff })
     } catch (error) {
       if (this.disposed || pending.generation !== this.generation) return
       this.publish({ ...empty(), phase: 'uncertain', issue: error instanceof InvalidResponse ? 'invalid' : 'transport', canRetry: true, epoch: prior.epoch + 1 })

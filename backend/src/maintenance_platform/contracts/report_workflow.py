@@ -366,6 +366,7 @@ class ReportRequest(ContractModel):
     session_id: OpaqueId | None = None
     expected_version: int | None = Field(default=None, strict=True, ge=0)
     record: ReportRecord | None = None
+    handoff_requested: Literal[True] | None = None
     mode: Literal["browse"] | None = None
     search: SearchConditions | None = None
     assistance_input: AssistanceInput | None = None
@@ -386,6 +387,8 @@ class ReportRequest(ContractModel):
             raise ValueError("current version required")
         if (self.operation == "update_report") != (self.record is not None):
             raise ValueError("record is only accepted for update_report")
+        if self.handoff_requested is not None and self.operation != "update_report":
+            raise ValueError("handoff is only accepted for update_report")
         fields = {
             "search": {"search_materials", "apply_search_assistance"},
             "assistance_input": {"request_search_assistance"},
@@ -410,6 +413,7 @@ class ReportResponse(ContractModel):
     version: int | None = Field(default=None, strict=True, ge=0)
     allowed_operations: list[ReportOperation] = Field(default_factory=list)
     snapshot: ReportSnapshot | None = None
+    handoff_allowed: Literal[True] | None = None
     error_code: NonEmptyStr | None = None
     field_issues: list[ReportIssue] = Field(default_factory=list)
     input_disposition: Literal["accepted", "not_committed", "discarded", "not_received"] = "not_committed"

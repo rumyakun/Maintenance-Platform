@@ -1,4 +1,4 @@
-import { known, parseRecord, type Fact, type FactField, type RecordData } from './contracts'
+import { known, parseRecord, type Answer, type Fact, type FactField, type RecordData, type TimeAnswer } from './contracts'
 
 export const missing = () => ({ resolution: 'missing' as const })
 export const fieldLabels: Record<string, string> = {
@@ -26,6 +26,54 @@ export function pathLabel(path: string, record?: Pick<RecordData, 'entries'>): s
   return tokens.map(p => /^\d+$/.test(p) ? fieldLabels[record?.entries[Number(p)]?.field_key ?? ''] ?? '기록 항목' : fieldLabels[p] ?? '입력 항목').filter((p, i, list) => !i || p !== list[i - 1]).join(' · ')
 }
 export function fieldId(path: string) { return `report-${path.replace(/[^a-zA-Z0-9_-]/g, '-')}` }
+
+export function formatTimestamp(value: string): string {
+  const offset = value.match(/(?:Z|[+-]\d{2}:\d{2})$/)?.[0]
+  if (!offset || !Number.isFinite(Date.parse(value))) return ''
+  return `${value.slice(0, -offset.length).replace('T', ' ')} (UTC${offset === 'Z' ? '+00:00' : offset})`
+}
+
+export function timeText(answer: TimeAnswer): string {
+  if (answer.resolution !== 'answered') return answer.resolution === 'missing' ? '' : resolutionLabels[answer.resolution]
+  const time = answer.value
+  if (!time) return ''
+  if (time.time_kind === 'exact') return formatTimestamp(time.timestamp ?? '')
+  if (time.time_kind === 'relative' && time.reference_time) {
+    const reference = formatTimestamp(time.reference_time)
+    return time.display_text && reference ? `${time.display_text} · 기준 ${reference}` : ''
+  }
+  return time.display_text ?? ''
+}
+
+export type HandoffLine = { label: string; text: string }
+
+export function handoffLines(record: RecordDraft): HandoffLine[] {
+  const lines: HandoffLine[] = []
+  const add = (label: string, text?: string) => {
+    if (text?.trim() && !lines.some(line => line.label === label && line.text === text)) lines.push({ label, text })
+  }
+  const addStatus = (label: string, answer: Answer) => {
+    if (answer.resolution === 'answered') add(label, valueLabels[answer.value ?? ''])
+    else if (answer.resolution !== 'missing') add(label, resolutionLabels[answer.resolution])
+  }
+  add('장비', record.equipment_context.functional_label)
+  add('위치', record.equipment_context.functional_location)
+  add('관찰 시각', timeText(record.observation_time))
+  if (record.safety.safety_concern === 'observed') add('위험 징후', '위험 징후를 봄')
+  if (record.safety.immediate_risk_concern === true) add('즉각 위험 우려', '우려 있음')
+  const descriptions = record.entries.filter(entry => entry.field_key === 'description')
+  const single = descriptions.length === 1 && descriptions[0].content.value === record.original_description ? descriptions[0] : undefined
+  add(single?.quality_state ? qualityLabels[single.quality_state] : '입력한 상황 설명', record.original_description)
+  for (const entry of record.entries) {
+    if (!['phenomenon', 'alarm', 'measurement', 'impact_scope', 'performed_action', 'reporting'].includes(entry.field_key)) continue
+    if (entry.content.resolution !== 'answered' || !entry.content.value || !entry.quality_state) continue
+    if (entry.field_key === 'phenomenon' && entry.content.value === single?.content.value && entry.quality_state === single?.quality_state) continue
+    add(`${fieldLabels[entry.field_key]} · ${qualityLabels[entry.quality_state]}`, entry.content.value)
+  }
+  addStatus('책임자 보고 상태', record.reporting_status)
+  addStatus('이미 한 조치 여부', record.action_status)
+  return lines
+}
 export function resolveField(record: RecordData, path: string): unknown {
   if (!path.startsWith('record.')) return undefined
   let value: unknown = record

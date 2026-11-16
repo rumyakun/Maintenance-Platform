@@ -1,12 +1,20 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useId, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import { known, type Answer, type FactField, type Issue, type RecordData } from './contracts'
 import { AnswerControl, Field, TimeControl } from './ReportFields'
-import { editRecord, fieldId, fieldLabels, FormIssue, makeFact, missing, pathLabel, prepareRecord, requiredFields, type FactDraft, type RecordDraft } from './model'
+import { editRecord, fieldId, fieldLabels, FormIssue, handoffLines, makeFact, missing, pathLabel, prepareRecord, requiredFields, timeText, type FactDraft, type RecordDraft } from './model'
+import { UrgentHandoff } from './UrgentHandoff'
 
 const qualityChoices = {
   observed: '직접 봤거나 확인함',
   received: '다른 사람에게 들음',
   estimated: '내가 추정한 내용',
+}
+const questionExamples: Partial<Record<FactField, string>> = {
+  phenomenon: '예: 차압계 표시가 올라감',
+  onset_time: '예: 09시 순찰 중 처음 확인함',
+  trend: '예: 10분 간격으로 두 번 봤고 표시가 계속 올라감',
+  operating_context: '예: 관찰 당시 펌프 운전 중',
+  recent_change: '예: 오늘 교대 때 최근 작업을 전달받음',
 }
 
 function updateContent(entry: FactDraft, content: Answer): FactDraft {
@@ -14,13 +22,14 @@ function updateContent(entry: FactDraft, content: Answer): FactDraft {
   if (!known(content)) { delete next.quality_state; delete next.received; delete next.measurement; delete next.comparison; delete next.numeric_text }
   return next
 }
-function FactEditor({ entry, index, set, remove, primaryDescription, editFragment }: {
+function FactEditor({ entry, index, set, remove, primaryDescription, editFragment, reuse }: {
   entry: FactDraft
   index: number
   set: (entry: FactDraft) => void
   remove?: () => void
   primaryDescription?: boolean
   editFragment?: boolean
+  reuse?: { label: string; entry: FactDraft }
 }) {
   const path = `record.entries.${index}`, label = fieldLabels[entry.field_key]
   const received = entry.received ?? { role: missing(), time: missing() }
@@ -30,6 +39,8 @@ function FactEditor({ entry, index, set, remove, primaryDescription, editFragmen
   const comparison = entry.comparison ?? { baseline: missing(), time: missing() }
   return <article className={primaryDescription ? 'rf-description-fact' : 'rf-fact'} id={fieldId(path)} tabIndex={-1}>
     {(!primaryDescription || editFragment) && <div className="rf-fact-heading"><h3>{label}</h3>{remove && <button type="button" className="button button--ghost" onClick={remove}>{label} 제외</button>}</div>}
+    {questionExamples[entry.field_key] && <p className="rf-hint">{questionExamples[entry.field_key]}</p>}
+    {reuse && <button type="button" className="button button--secondary rf-reuse" onClick={() => set(reuse.entry)}>{reuse.label}</button>}
     {entry.field_key === 'description' ? (!primaryDescription || editFragment) && <Field label="원문에서 구분할 구절" path={`${path}.content`} importance="필수">{id => <textarea id={id} aria-required="true" rows={2} value={entry.content.value ?? ''} onChange={e => set({ ...entry, content: { ...entry.content, value: e.target.value } })} />}</Field>
       : <AnswerControl label={label} path={`${path}.content`} value={entry.content} importance="필수" onChange={content => set(updateContent(entry, content))} />}
     {known(entry.content) && <Field label={primaryDescription && !editFragment ? '이 내용은 어떻게 알았나요?' : `${label} 정보 성격`} path={`${path}.quality_state`} importance="필수">{id => <select id={id} aria-required="true" value={entry.quality_state ?? ''} onChange={e => {
@@ -101,18 +112,24 @@ function QuestionGroup({ title, badge, caption, visible, initiallyOpen, children
   </details>
 }
 
-export function RecordEditor({ record, issues, disabled, onSubmit, onCancel }: {
+export function RecordEditor({ record, issues, disabled, onSubmit, onCancel, onDirty }: {
   record?: RecordData
   issues: Issue[]
   disabled: boolean
   onSubmit: (record: RecordData) => void
   onCancel?: () => void
+  onDirty: () => void
 }) {
-  const [draft, setDraft] = useState<RecordDraft>(() => editRecord(record))
+  const [draft, setDraftState] = useState<RecordDraft>(() => editRecord(record))
+  const setDraft: Dispatch<SetStateAction<RecordDraft>> = value => {
+    onDirty()
+    setDraftState(value)
+  }
   const [localIssue, setLocalIssue] = useState<FormIssue | null>(null)
   const [onlyMissing, setOnlyMissing] = useState(issues.length > 0)
   const [extraField, setExtraField] = useState<FactField>('environment')
   const descriptions = draft.entries.filter(entry => entry.field_key === 'description')
+  const urgent = draft.safety.safety_concern === 'observed' || draft.safety.immediate_risk_concern === true
   const [splitting, setSplitting] = useState(() => descriptions.length > 1 || descriptions[0]?.content.value !== draft.original_description)
   const patch = <K extends keyof RecordDraft>(key: K, value: RecordDraft[K]) => setDraft(prev => ({ ...prev, [key]: value }))
 
@@ -204,7 +221,20 @@ export function RecordEditor({ record, issues, disabled, onSubmit, onCancel }: {
     const required = entry.field_key === 'description' || requiredFields.includes(entry.field_key) ||
       (event && known(draft[event]) && draft[event].value === eventQuestions[event].present)
     const canRemove = !required || draft.entries.some(other => other.field_key === entry.field_key && other.entry_id !== entry.entry_id)
-    return <FactEditor key={entry.entry_id} entry={entry} index={index} primaryDescription={primaryDescription} editFragment={splitting}
+    const description = descriptions.length === 1 && descriptions[0].content.value === draft.original_description ? descriptions[0] : undefined
+    const canReuse = entry.content.resolution !== 'answered' && entry.content.resolution !== 'conflicting' &&
+      draft.entries.find(fact => fact.field_key === entry.field_key)?.entry_id === entry.entry_id
+    const observedAt = draft.observation_time.resolution === 'answered' ? timeText(draft.observation_time) : ''
+    const reuse = !canReuse ? undefined
+      : entry.field_key === 'phenomenon' && description?.quality_state && description.content.value?.trim() ? {
+        label: '관찰 설명 가져오기',
+        entry: { ...entry, content: description.content, quality_state: description.quality_state,
+          received: description.received, comparison: description.comparison },
+      } : entry.field_key === 'onset_time' && observedAt ? {
+        label: '관찰 시각 가져오기',
+        entry: { ...entry, content: { resolution: 'answered' as const, value: observedAt } },
+      } : undefined
+    return <FactEditor key={entry.entry_id} entry={entry} index={index} primaryDescription={primaryDescription} editFragment={splitting} reuse={reuse}
       set={next => patch('entries', draft.entries.map((fact, i) => i === index ? next : fact))}
       remove={canRemove ? () => {
         patch('entries', draft.entries.filter(other => other.entry_id !== entry.entry_id))
@@ -281,8 +311,10 @@ export function RecordEditor({ record, issues, disabled, onSubmit, onCancel }: {
           </select>}</Field>
         </div>
         <p className="rf-hint">이미 관찰한 상황을 기준으로 직접 답해 주세요.</p>
-        {(draft.safety.safety_concern === 'observed' || draft.safety.immediate_risk_concern === true) &&
-          <p className="rf-alert" role="status">위험 징후나 우려가 있다면 현장 안전 확보와 책임자 보고를 우선하세요.</p>}
+        {urgent && <>
+          <p className="rf-alert" role="status">위험 징후나 우려가 있다면 현장 안전 확보와 책임자 보고를 우선하세요.</p>
+          <UrgentHandoff lines={handoffLines(draft)} />
+        </>}
       </section>}
       {(showDescription || ['record.observer_role', 'record.equipment_context.functional_label', 'record.observation_time'].some(shown)) &&
         <section className="rf-card rf-editor-card">

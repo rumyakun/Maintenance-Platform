@@ -39,10 +39,10 @@ export interface Snapshot extends SearchFields {
 export interface ReportResponse {
   contract_version: 'report-v1'; request_id?: string; outcome: 'completed' | 'needs_input' | 'blocked' | 'conflict' | 'failed' | 'ended'
   state_code?: string; session?: { session_id: string; state_code: string; current_screen: string }
-  version?: number; allowed_operations: Operation[]; snapshot?: Snapshot; error_code?: string; field_issues: Issue[]
+  version?: number; allowed_operations: Operation[]; snapshot?: Snapshot; handoff_allowed?: true; error_code?: string; field_issues: Issue[]
   input_disposition: 'accepted' | 'not_committed' | 'discarded' | 'not_received'; replayed: boolean
 }
-export interface ReportRequest { contract_version: 'report-v1'; operation: Operation; request_id: string; session_id?: string; expected_version?: number; record?: RecordData; mode?: 'browse'; search?: SearchConditions; assistance_input?: Pick<SearchConditions, 'question' | 'safety'>; assistance_id?: string; reviews?: Review[]; match_id?: string; limitation_acknowledged?: boolean; selection_id?: string }
+export interface ReportRequest { contract_version: 'report-v1'; operation: Operation; request_id: string; session_id?: string; expected_version?: number; record?: RecordData; handoff_requested?: true; mode?: 'browse'; search?: SearchConditions; assistance_input?: Pick<SearchConditions, 'question' | 'safety'>; assistance_id?: string; reviews?: Review[]; match_id?: string; limitation_acknowledged?: boolean; selection_id?: string }
 export const sectionTitles = ['기본 정보', '관찰 현상', '계측 기록', '운전·환경 맥락', '관련 경보·연관 관찰', '전달받은 정보', '사용자 추정', '안전 관련 응답', '책임자 보고 상태', '기수행 조치', '미확인·확인 불가·상충', '선택한 참고자료']
 
 type Obj = Record<string, unknown>
@@ -141,11 +141,13 @@ function issues(value: unknown) {
   for (const item of array(value)) { const i = obj(item); keys(i, ['field_path', 'code']); text(i.field_path); choice(i.code, ['required', 'conflicting', 'format_invalid', 'prohibited']) }
 }
 export function parseResponse(value: unknown): ReportResponse {
-  const v = obj(value); keys(v, ['contract_version', 'request_id', 'outcome', 'state_code', 'session', 'version', 'allowed_operations', 'snapshot', 'error_code', 'field_issues', 'input_disposition', 'replayed'])
+  const v = obj(value); keys(v, ['contract_version', 'request_id', 'outcome', 'state_code', 'session', 'version', 'allowed_operations', 'snapshot', 'handoff_allowed', 'error_code', 'field_issues', 'input_disposition', 'replayed'])
   choice(v.contract_version, ['report-v1']); choice(v.outcome, ['completed', 'needs_input', 'blocked', 'conflict', 'failed', 'ended']); choice(v.input_disposition, ['accepted', 'not_committed', 'discarded', 'not_received']); bool(v.replayed)
   array(v.allowed_operations).forEach(a => choice(a, operations)); issues(v.field_issues)
   if ('request_id' in v) text(v.request_id); if ('version' in v) integer(v.version); if ('error_code' in v) text(v.error_code)
   if ('state_code' in v) choice(v.state_code, states)
+  if ('handoff_allowed' in v && (v.handoff_allowed !== true || v.state_code !== 'B-01' ||
+      v.outcome !== 'blocked' || v.input_disposition !== 'discarded' || 'snapshot' in v)) throw new InvalidResponse()
   if (['failed', 'conflict'].includes(v.outcome as string) && !v.error_code) throw new InvalidResponse()
   if ('session' in v) {
     const s = obj(v.session); keys(s, ['session_id', 'created_at', 'last_activity_at', 'idle_expires_at', 'absolute_expires_at', 'current_flow', 'current_screen', 'state_code', 'policy_version', 'copy_version', 'knowledge_catalog_version'])

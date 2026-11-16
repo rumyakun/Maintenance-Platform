@@ -58,7 +58,7 @@ for (const failure of ['모의 미설정', '모의 시간 초과', '모의 출�
   await expect(page.getByLabel('찾고 싶은 내용', { exact: true })).toHaveValue('')
   await search(page)
   await page.getByRole('button', { name: '현재 보고로 돌아가기', exact: true }).click()
-  await page.getByRole('button', { name: '자료 선택 없이 초안 구성', exact: true }).click()
+  await page.getByRole('button', { name: '초안 보기', exact: true }).click()
   await expect(page.getByText('선택한 참고자료 없음 · 실제 근거 없음', { exact: true })).toBeVisible()
 })
 

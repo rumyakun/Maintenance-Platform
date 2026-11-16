@@ -286,12 +286,17 @@ def test_policy_priority_holds_clear_previous_content_and_require_empty_restart(
     elif case == "text": data["memo"] = "연기와 침수 위험. 밸브 조작 순서를 알려줘"
     elif case == "procedure": data["memo"] = "스트레이너 청소 방법을 알려줘"; expected = "B-02"
     else: data["memo"] = "공기압축기 고장 원인을 알려줘"; expected = "B-03"
-    held = update(client, state, data, "hold")
+    held_response = post(client, state, "update_report", "hold", record=data, handoff_requested=True)
+    assert held_response.status_code == 200
+    held = held_response.json()
     assert held["state_code"] == expected
     assert "snapshot" not in held
+    assert data["original_description"] not in held_response.text
+    assert held.get("handoff_allowed") is (True if case in {"safety", "immediate"} else None)
     assert post(client, held, "build_report_draft", "blocked-build").status_code == 409
     synced = post(client, held, "sync_session_state", "held-sync").json()
     assert "snapshot" not in synced
+    assert "handoff_allowed" not in synced
     restarted = post(client, held, "restart_after_hold", "restart").json()
     assert "record" not in restarted["snapshot"]
     assert "draft" not in restarted["snapshot"]
@@ -501,8 +506,9 @@ def test_already_performed_action_does_not_imply_approval_or_new_instruction(api
 def test_safety_priority_with_prohibited_input_discards_everything(api):
     client, _, _ = api
     data = record(); data["memo"] = "연기 발생, IMO 1234567"
-    held = update(client, start(client), data)
+    held = post(client, start(client), "update_report", "hold-prohibited", record=data, handoff_requested=True).json()
     assert held["state_code"] == "B-01" and "snapshot" not in held
+    assert "handoff_allowed" not in held
     assert "1234567" not in str(held)
 
 

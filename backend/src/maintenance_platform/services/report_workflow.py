@@ -13,7 +13,7 @@ from maintenance_platform.contracts.report_workflow import (
     ReportSnapshot, ReportSummary,
 )
 from maintenance_platform.rules.policy import (
-    POLICY_VERSION, PolicyExternalResult, PolicyRequest, PolicyText, evaluate_policy,
+    POLICY_VERSION, PolicyExternalResult, PolicyRequest, PolicyText, allows_urgent_handoff, evaluate_policy,
 )
 from maintenance_platform.rules.report_workflow import report_issues, report_sections
 from maintenance_platform.store.memory import (
@@ -215,6 +215,7 @@ class ReportWorkflowService:
             return ReportResult(report_error("RECEIPT_LIMIT", request_id=request.request_id), 429), False
 
         outcome, disposition = "completed", "accepted"
+        handoff_allowed = None
         screening = request.record or request.search or request.assistance_input
         if screening is not None:
             evaluation = self._screen(screening)
@@ -224,6 +225,8 @@ class ReportWorkflowService:
                     error_code="POLICY_REENTRY", version=data.version, input_disposition="discarded",
                     field_issues=[ReportIssue(field_path=i.field_key, code="prohibited") for i in evaluation.prohibited_issues]), 422), False
             if evaluation.external_result == PolicyExternalResult.BLOCKED:
+                if request.handoff_requested and allows_urgent_handoff(evaluation):
+                    handoff_allowed = True
                 data.record = data.summary = data.draft = data.review = None
                 self.search.clear(data)
                 session.context = session.context.model_copy(update={"state_code": evaluation.decision_code.value})
@@ -244,6 +247,8 @@ class ReportWorkflowService:
             old.response = None
         self._touch(session)
         response = self._response(session, request, outcome=outcome, disposition=disposition)
+        if handoff_allowed:
+            response.handoff_allowed = True
         data.receipts[request.request_id] = ReportReceipt(signature, data.version, response.model_copy(deep=True))
         return ReportResult(response), True
 

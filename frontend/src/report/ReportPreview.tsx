@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import { known, type Answer, type Fact, type RecordData, type Section, type Snapshot, type TimeValue } from './contracts'
-import { fieldLabels, pathLabel, qualityLabels, resolutionLabels, resolveField, valueLabels } from './model'
+import { fieldLabels, formatTimestamp, pathLabel, qualityLabels, resolutionLabels, resolveField, valueLabels } from './model'
 import { MaterialCard } from './MaterialCard'
 import type { Material, Selection } from './searchContracts'
 
 function AnswerView({ answer, enumValue = false }: { answer: Answer<unknown>; enumValue?: boolean }) {
   const value = answer.value
-  return <span className="rf-answer-view"><span className={`rf-tag rf-tag--${answer.resolution}`}>{resolutionLabels[answer.resolution]}</span>{known(answer) && <span className="rf-preserve">{typeof value === 'object' && value ? ((value as TimeValue).display_text ?? (value as TimeValue).timestamp) : enumValue ? valueLabels[String(value)] ?? String(value) : String(value)}</span>}
-    {known(answer) && typeof value === 'object' && value && (value as TimeValue).reference_time && <small>기준 시각: {(value as TimeValue).reference_time}</small>}
+  const time = typeof value === 'object' && value ? value as TimeValue : undefined
+  const display = time ? time.display_text ?? formatTimestamp(time.timestamp ?? '')
+    : enumValue ? valueLabels[String(value)] ?? String(value) : String(value)
+  return <span className="rf-answer-view"><span className={`rf-tag rf-tag--${answer.resolution}`}>{resolutionLabels[answer.resolution]}</span>{known(answer) && <span className="rf-preserve">{display}</span>}
+    {known(answer) && time?.reference_time && <small>기준 시각 {formatTimestamp(time.reference_time)}</small>}
   </span>
 }
 function FieldValue({ value, label }: { value: unknown; label: string }) {
@@ -28,28 +31,32 @@ function FactView({ entry, record }: { entry: Fact; record: RecordData }) {
 }
 const emptyCopy: Record<string, string> = { 'report.no_selected_materials_no_actual_evidence': '선택한 참고자료 없음 · 실제 근거 없음', 'report.rp_03.no_entries': '계측 기록 없음', 'report.rp_03.not_included': '상세 계측 기록 미입력', 'report.rp_06.no_entries': '전달받은 정보로 구분한 기록 없음', 'report.rp_07.no_entries': '사용자 추정으로 구분한 기록 없음', 'report.rp_11.no_entries': '현재 기록에서 표시한 미확인·확인 불가·상충 항목 없음' }
 
-function DraftOverview({ record, sections }: { record: RecordData; sections: Section[] }) {
+export function DraftOverview({ record, sections, summary = false, onOpenDetails }: { record: RecordData; sections: Section[]; summary?: boolean; onOpenDetails?: () => void }) {
   const observations = record.entries.filter(entry => entry.field_key === 'phenomenon')
-  const firstObservation = observations[0]
+  const firstObservation = observations.find(entry => entry.content.resolution === 'answered')
+  const descriptions = record.entries.filter(entry => entry.field_key === 'description' && entry.content.resolution === 'answered')
+  const headline = firstObservation ? [firstObservation] : descriptions
   const unknownPaths = sections.find(section => section.section_id === 'RP-11')?.field_refs ?? []
   const noteCount = record.entries.filter(entry => entry.field_key === 'unknown_items' && entry.content.resolution === 'answered').length
   const unresolvedCount = unknownPaths.length + noteCount
   return <section className="rf-card rf-draft-overview" aria-labelledby="report-overview-title">
-    <h2 id="report-overview-title">보고 초안 한눈에 보기</h2>
+    <h2 id="report-overview-title">{summary ? '입력한 상황 한눈에 보기' : '보고 초안 한눈에 보기'}</h2>
     <div className="rf-overview-grid">
       <div>
         <h3>관찰 현상</h3>
-        {firstObservation && <>
-          {firstObservation.quality_state && <span className="rf-tag rf-tag--quality">{qualityLabels[firstObservation.quality_state]}</span>}
-          <AnswerView answer={firstObservation.content} />
-        </>}
-        <a href="#report-RP-02">관찰 현상 상세 보기{observations.length > 1 && ` (전체 ${observations.length}건)`}</a>
+        {headline.map(entry => <div key={entry.entry_id}>
+          {entry.quality_state && <span className="rf-tag rf-tag--quality">{qualityLabels[entry.quality_state]}</span>}
+          <AnswerView answer={entry.content} />
+        </div>)}
+        {!headline.length && <p className="rf-preserve">{record.original_description}</p>}
+        <a href="#report-RP-02" onClick={onOpenDetails}>관찰 현상 상세 보기{observations.length > 1 && ` (전체 ${observations.length}건)`}</a>
       </div>
       <dl className="rf-read-fields rf-overview-status">
+        <div><dt>장비</dt><dd>{record.equipment_context.functional_label}{record.equipment_context.functional_location && ` · ${record.equipment_context.functional_location}`}</dd></div>
         <div><dt>관찰 시각</dt><dd><AnswerView answer={record.observation_time} /></dd></div>
         <div><dt>책임자 보고 상태</dt><dd><AnswerView answer={record.reporting_status} enumValue /></dd></div>
         <div><dt>남은 확인 사항</dt><dd>{unresolvedCount > 0
-          ? <><a href="#report-RP-11">확인 사항 {unresolvedCount}개 보기</a>
+          ? <><a href="#report-RP-11" onClick={onOpenDetails}>확인 사항 {unresolvedCount}개 보기</a>
             {unknownPaths.length > 0 && <ul>{unknownPaths.slice(0, 3).map(path => {
               const answer = resolveField(record, path) as Answer<unknown>
               return <li key={path}>{pathLabel(path, record)} · {resolutionLabels[answer.resolution]}</li>
@@ -100,9 +107,10 @@ function ReportReview({ snapshot, disabled, onReview, onEdit, onSearch }: { snap
     <div className="rf-page-heading"><div><p className="rf-eyebrow">초안 검토</p><h1 data-report-title tabIndex={-1}>현재 보고 초안을 검토해 주세요</h1><p>세션 내 초안 · 실제 보고가 전송된 상태는 아닙니다.</p></div><span className="rf-badge">{snapshot.review ? '검토 완료' : '검토 전'}</span></div>
     {snapshot.review && <p className="rf-success" role="status">현재 초안 검토를 마쳤습니다. 내용 변경 시 다시 검토해야 합니다.</p>}
     <DraftOverview record={snapshot.record} sections={snapshot.draft.sections} />
+    <div className="rf-action-bar"><button className="button button--secondary" disabled={disabled} onClick={onEdit}>기록 수정</button><button className="button button--secondary" disabled={disabled} onClick={onSearch}>참고자료 찾아보기</button></div>
     <RecordSections record={snapshot.record} sections={snapshot.draft.sections} selections={snapshot.selections} cards={snapshot.search?.cards} />
     <section className="rf-card rf-review-actions"><label className="rf-toggle"><input type="checkbox" checked={snapshot.review ? true : checked} disabled={disabled || Boolean(snapshot.review)} onChange={e => setChecked(e.target.checked)} />현재 초안의 정보 성격·미확인 사항·자료 제한을 검토했습니다.</label>
-      <div className="rf-form-actions"><button className="button button--primary" disabled={disabled || !checked || Boolean(snapshot.review)} onClick={onReview}>현재 초안 검토 완료</button><button className="button button--secondary" disabled={disabled} onClick={onEdit}>기록 수정</button><button className="button button--secondary" disabled={disabled} onClick={onSearch}>참고자료 찾아보기</button></div>
+      <div className="rf-form-actions"><button className="button button--primary" disabled={disabled || !checked || Boolean(snapshot.review)} onClick={onReview}>현재 초안 검토 완료</button></div>
       <p className="rf-hint">실제 보고 전달·책임자 승인·고장 판단·안전 확인을 뜻하지 않습니다. 종료는 별도 행동입니다.</p>
     </section>
   </>
