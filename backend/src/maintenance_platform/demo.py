@@ -15,14 +15,6 @@ DEFAULT_DIST = Path(__file__).resolve().parents[3] / "frontend" / "dist"
 
 
 def create_demo_app(frontend_dist: Path = DEFAULT_DIST) -> FastAPI:
-    dist = frontend_dist.resolve()
-    index = dist / "index.html"
-    assets = dist / "assets"
-    if not index.is_file() or not assets.is_dir():
-        raise RuntimeError("Frontend build missing. Run Start-Demo.cmd without --skip-build.")
-    if not index.resolve().is_relative_to(dist) or not assets.resolve().is_relative_to(dist):
-        raise RuntimeError("Frontend build must be contained in its dist directory.")
-
     # Always use synthetic in-memory knowledge and disable model calls, even if
     # a research shell has database/model environment variables configured.
     application = create_app(
@@ -34,6 +26,19 @@ def create_demo_app(frontend_dist: Path = DEFAULT_DIST) -> FastAPI:
     def health() -> dict[str, str]:
         return {"status": "ok", "mode": "demo", "sessions": "memory", "llm": "disabled"}
 
+    mount_demo_ui(application, frontend_dist, "index.html", "Start-Demo.cmd")
+    return application
+
+
+def mount_demo_ui(application: FastAPI, frontend_dist: Path, entrypoint: str, launcher: str) -> None:
+    dist = frontend_dist.resolve()
+    index = dist / entrypoint
+    assets = dist / "assets"
+    if not index.is_file() or not assets.is_dir():
+        raise RuntimeError(f"Frontend build missing. Run {launcher} without --skip-build.")
+    if not index.resolve().is_relative_to(dist) or not assets.resolve().is_relative_to(dist):
+        raise RuntimeError("Frontend build must be contained in its dist directory.")
+
     @application.get("/", include_in_schema=False)
     def home() -> FileResponse:
         return FileResponse(index, media_type="text/html")
@@ -41,4 +46,3 @@ def create_demo_app(frontend_dist: Path = DEFAULT_DIST) -> FastAPI:
     # Only these build assets are public. No repository directory, legacy page,
     # source tree, or catch-all HTML fallback is mounted.
     application.mount("/assets", StaticFiles(directory=assets), name="demo-assets")
-    return application

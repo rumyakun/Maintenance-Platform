@@ -5,9 +5,12 @@ import { RecordEditor } from './RecordEditor'
 import { DraftOverview, RecordSections, ReportPreview } from './ReportPreview'
 import { SearchWorkspace } from './SearchWorkspace'
 import { UrgentHandoff } from './UrgentHandoff'
+import type { RecordDraft } from './model'
 import './report.css'
 
-export function ReportApp({ adapter: supplied }: { adapter?: ReportAdapter }) {
+type Presentation = { createRecord: () => RecordDraft; question: string; simulated: boolean }
+
+export function ReportApp({ adapter: supplied, presentation }: { adapter?: ReportAdapter; presentation?: Presentation }) {
   const [adapter] = useState(() => supplied ?? new ReportAdapter())
   const state = useSyncExternalStore(adapter.subscribe, adapter.getState)
   const [knowledge, setKnowledge] = useState(false)
@@ -56,7 +59,7 @@ export function ReportApp({ adapter: supplied }: { adapter?: ReportAdapter }) {
   const progress = home ? 0 : view === 'edit' ? 0 : snapshot?.draft ? 3 : snapshot?.issues.length ? 1 : snapshot?.record ? 2 : 0
   return <div className="report-shell">
     <a className="skip-link" href="#report-main">본문으로 바로가기</a>
-    <header className="rf-header"><div className="rf-brand"><span aria-hidden="true">S</span><div><strong>Strainer Compass</strong><small>해수 냉각 스트레이너 상황보고</small></div></div><span className="rf-header-status">세션 내 검토 초안</span></header>
+    <header className="rf-header"><div className="rf-brand"><span aria-hidden="true">S</span><div><strong>Strainer Compass</strong><small>해수 냉각 스트레이너 상황보고</small></div></div><span className="rf-header-status">{presentation ? `발표용 데모 · ${presentation.simulated ? '모의 추론' : '로컬 EXAONE'}` : '세션 내 검토 초안'}</span></header>
     <div className="rf-scope"><span>자료 상태</span> 가상 검증자료 2건 · 실제 자료 제공 보류 <span className="rf-scope-boundary">자동 진단 또는 조작 지시를 제공하지 않습니다.</span></div>
     <div className="rf-layout"><aside className="rf-sidebar"><p className="rf-eyebrow">보고 작성 흐름</p><ol>{['상황 기록', '누락·상충 확인', '요약 검토', '초안 검토'].map((label, index) => <li key={label} aria-current={!home && index === progress ? 'step' : undefined}><span>{String(index + 1).padStart(2, '0')}</span><div><strong>{label}</strong><small>{['아는 내용과 정보 성격', '필수 항목과 명시 상태', '현재 기록의 사용자 확인', '자료 없이도 검토 가능'][index]}</small></div></li>)}</ol>
       <div className="rf-sidebar-note"><h2>기록을 돕는 도구</h2><p>고장 원인이나 새로운 조치를 만들지 않습니다. 미확인 사항과 정보의 성격을 그대로 남깁니다.</p><p>실제 선박명·장비 태그·개인 이름은 입력하지 마세요.</p><p>종료·만료·새로고침 후 입력은 복원되지 않습니다.</p></div>
@@ -65,19 +68,25 @@ export function ReportApp({ adapter: supplied }: { adapter?: ReportAdapter }) {
         {state.phase === 'ended' && <p className="rf-success" role="status">작성을 종료하고 입력을 폐기했습니다. 이전 입력은 복원되지 않습니다.</p>}
         {state.phase === 'expired' && <p className="rf-alert" role="status">작성이 만료되었거나 종료되었습니다. 이전 입력 없이 새로 시작해 주세요.</p>}
         {knowledge ? <section className="rf-card"><h1 data-report-title tabIndex={-1}>가상 자료 열람을 마쳤습니다</h1><button className="button button--primary" onClick={() => { setKnowledge(false); setNavigation(null); adapter.reset() }}>보고 시작 화면으로</button></section> : <>
-          <section className="rf-hero"><p className="rf-eyebrow">관찰에서 보고까지</p><h1 data-report-title tabIndex={-1}>스트레이너 상황보고를<br />작성합니다</h1><p>관찰 내용을 항목별로 기록하고,<br />미확인 사항을 구분한 초안을 검토하세요.</p><div className="rf-hero-steps"><span>기록의 성격 구분</span><span>누락·상충 확인</span><span>초안 검토</span></div><button className="button button--primary" onClick={() => { setNavigation(null); void adapter.start() }}>상황보고 작성 시작</button><p className="rf-hint">자연어 해석이나 자료 검색 없이 작성할 수 있습니다.</p></section>
-          <section className="rf-card rf-auxiliary"><div><h2>자료만 찾아보고 싶다면</h2><p>별도 열람에서 가상 자료와 적용 제한을 확인합니다.<br />보고에 포함하려면 보고 작성 중 자료를 선택합니다.</p></div><button className="button button--secondary" onClick={() => { setKnowledge(true); setNavigation(null); void adapter.start('browse') }}>자료만 찾아보기</button></section>
+          <section className="rf-hero"><p className="rf-eyebrow">{presentation ? '가상 사례' : '관찰에서 보고까지'}</p>
+            <h1 data-report-title tabIndex={-1}>{presentation ? '차압 표시 변화 상황보고' : <>스트레이너 상황보고를<br />작성합니다</>}</h1>
+            {presentation ? <p>당직 순찰 중 해수 냉각 스트레이너의 차압 표시가 흔들렸습니다.<br />입력된 가상 기록을 살펴보고, 확인할 정보에서 참고자료를 찾기까지 진행합니다.</p>
+              : <p>관찰 내용을 항목별로 기록하고,<br />미확인 사항을 구분한 초안을 검토하세요.</p>}
+            <div className="rf-hero-steps"><span>기록의 성격 구분</span><span>누락·상충 확인</span><span>초안 검토</span>{presentation && <span>검색 후보 확인</span>}</div>
+            <button className="button button--primary" onClick={() => { setNavigation(null); void adapter.start() }}>{presentation ? '가상 사례로 시작' : '상황보고 작성 시작'}</button>
+            <p className="rf-hint">자연어 해석이나 자료 검색 없이 작성할 수 있습니다.</p></section>
+          {!presentation && <section className="rf-card rf-auxiliary"><div><h2>자료만 찾아보고 싶다면</h2><p>별도 열람에서 가상 자료와 적용 제한을 확인합니다.<br />보고에 포함하려면 보고 작성 중 자료를 선택합니다.</p></div><button className="button button--secondary" onClick={() => { setKnowledge(true); setNavigation(null); void adapter.start('browse') }}>자료만 찾아보기</button></section>}
         </>}
       </> : <>
         {busy && <p className="rf-status" role="status">요청을 처리하고 있습니다.</p>}
         {state.issue && <section className="rf-alert" role="alert"><h2>현재 결과를 확인해 주세요</h2><p>{state.issue === 'discarded' ? '입력할 수 없는 정보를 폐기했습니다. 현재 상태를 확인한 후 식별정보를 제외하고 다시 기록해 주세요.' : state.issue === 'format' ? '입력 형식과 필수 항목을 확인하고 수정해 주세요.' : state.issue === 'conflict' ? '기록 상태가 바뀌었습니다. 현재 상태를 확인한 후 다시 진행해 주세요.' : '요청 결과를 확인하지 못했습니다. 같은 요청을 다시 보내거나 현재 상태를 확인해 주세요.'}</p></section>}
         {held ? <section className="rf-card rf-hold" role="alert"><p className="rf-eyebrow">작성 보류</p><h1 data-report-title tabIndex={-1}>상황보고 작성을 보류합니다</h1><p>{heldCopy[response!.state_code!]}</p>
           {response?.state_code === 'B-01' && <UrgentHandoff lines={state.handoff ?? []} />}
-          {adapter.can('restart_after_hold') && <button className="button button--secondary" onClick={() => { void adapter.operate('restart_after_hold') }}>이전 입력 없이 새 상황 기록</button>}</section>
+          {adapter.can('restart_after_hold') && <button className="button button--secondary" onClick={() => { void adapter.operate('restart_after_hold') }}>{presentation ? '가상 사례 다시 불러오기' : '이전 입력 없이 새 상황 기록'}</button>}</section>
           : snapshot && ['ready', 'busy'].includes(state.phase) && (snapshot.browse || view === 'search'
-            ? <SearchWorkspace adapter={adapter} snapshot={snapshot} busy={busy} onBack={() => setNavigation(null)} />
+            ? <SearchWorkspace adapter={adapter} snapshot={snapshot} busy={busy} presentation={presentation} onBack={() => setNavigation(null)} />
             : editing
-            ? <RecordEditor key={state.epoch} record={snapshot.record} issues={snapshot.issues} disabled={!adapter.can('update_report')}
+            ? <RecordEditor key={state.epoch} record={snapshot.record} initialDraft={presentation?.createRecord} issues={snapshot.issues} disabled={!adapter.can('update_report')}
               onDirty={() => setDirtyEpoch(state.epoch)} onSubmit={record => { void adapter.operate('update_report', record) }}
               onCancel={snapshot.record && !snapshot.issues.length
                 ? () => afterDiscardConfirmation('작성 중인 수정 내용을 버리고 돌아갈까요?', () => { setNavigation(null); setDirtyEpoch(null) })

@@ -112,15 +112,16 @@ function QuestionGroup({ title, badge, caption, visible, initiallyOpen, children
   </details>
 }
 
-export function RecordEditor({ record, issues, disabled, onSubmit, onCancel, onDirty }: {
+export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit, onCancel, onDirty }: {
   record?: RecordData
+  initialDraft?: () => RecordDraft
   issues: Issue[]
   disabled: boolean
   onSubmit: (record: RecordData) => void
   onCancel?: () => void
   onDirty: () => void
 }) {
-  const [draft, setDraftState] = useState<RecordDraft>(() => editRecord(record))
+  const [draft, setDraftState] = useState<RecordDraft>(() => !record && initialDraft ? initialDraft() : editRecord(record))
   const setDraft: Dispatch<SetStateAction<RecordDraft>> = value => {
     onDirty()
     setDraftState(value)

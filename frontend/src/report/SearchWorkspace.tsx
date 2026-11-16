@@ -6,6 +6,7 @@ import { MaterialCard } from './MaterialCard'
 import { categoryLabels, type Assistance, type Category, type Material, type Review, type SearchConditions, type Selection } from './searchContracts'
 
 type Safety = '' | 'clear' | 'observed' | 'unknown'
+type PresentationSearch = { question: string; simulated: boolean }
 function SafetyFields({ safety, immediate, onSafety, onImmediate }: { safety: Safety; immediate: string; onSafety: (v: Safety) => void; onImmediate: (v: string) => void }) {
   return <div className="rf-grid"><Field label="검색 현장 위험 징후" path="search.safety">{id => <select id={id} value={safety} onChange={e => onSafety(e.target.value as Safety)}><option value="">직접 선택해 주세요</option><option value="clear">위험 징후를 관찰하지 않음</option><option value="observed">위험 징후 관찰</option><option value="unknown">확인하지 못함</option></select>}</Field>
     <Field label="검색 즉각 위험 우려" path="search.immediate">{id => <select id={id} value={immediate} onChange={e => onImmediate(e.target.value)}><option value="">직접 선택해 주세요</option><option value="yes">우려 있음</option><option value="no">우려 없음</option></select>}</Field></div>
@@ -22,8 +23,8 @@ function conditions(question: string, category: Category | '', text: string, saf
   return { question, category, terms, safety: { safety_concern: safety, immediate_risk_concern: immediate === 'yes' } }
 }
 
-function SearchForm({ adapter, initial, recordSafety, disabled }: {
-  adapter: ReportAdapter; initial?: SearchConditions; recordSafety?: SearchConditions['safety']; disabled: boolean
+function SearchForm({ adapter, initial, recordSafety, disabled, presentation }: {
+  adapter: ReportAdapter; initial?: SearchConditions; recordSafety?: SearchConditions['safety']; disabled: boolean; presentation?: PresentationSearch
 }) {
   const [question, setQuestion] = useState(initial?.question ?? '')
   const [category, setCategory] = useState<Category | ''>(initial?.category ?? 'fault_knowledge')
@@ -50,6 +51,7 @@ function SearchForm({ adapter, initial, recordSafety, disabled }: {
       : '이 환경에서는 LLM 검색 보조가 꺼져 있습니다. 찾고 싶은 단어를 입력하면 가상 자료를 검색합니다.'}</p>
     {error && <p className="rf-alert" role="alert">{error}</p>}
     <fieldset disabled={disabled} className="rf-fieldset">
+      {presentation && <button type="button" className="button button--secondary rf-reuse" onClick={() => { setQuestion(presentation.question); setTerms(''); setError('') }}>시연 질문 넣기</button>}
       <Field label="찾고 싶은 내용" path="search.question">{id => <input id={id} value={question} placeholder="예: 차압 표시" onChange={e => { setQuestion(e.target.value); setTerms('') }} />}</Field>
       <p className="rf-hint">검색어는 공백으로 구분해 6개까지 입력할 수 있습니다.</p>
       {changeSafety ? <SafetyFields safety={safety} immediate={immediate} onSafety={setSafety} onImmediate={setImmediate} />
@@ -65,7 +67,7 @@ function SearchForm({ adapter, initial, recordSafety, disabled }: {
   </form>
 }
 
-function CandidateReview({ adapter, assistance, disabled }: { adapter: ReportAdapter; assistance: Assistance; disabled: boolean }) {
+function CandidateReview({ adapter, assistance, disabled, simulated = false }: { adapter: ReportAdapter; assistance: Assistance; disabled: boolean; simulated?: boolean }) {
   const [reviews, setReviews] = useState<Record<string, Review>>({}), [category, setCategory] = useState<Category | ''>(''), [terms, setTerms] = useState('')
   const [safety, setSafety] = useState<Safety>(''), [immediate, setImmediate] = useState(''), [error, setError] = useState('')
   const submit = () => {
@@ -79,7 +81,7 @@ function CandidateReview({ adapter, assistance, disabled }: { adapter: ReportAda
     } catch (e) { setError((e as Error).message) }
   }
   return <section className="rf-card rf-editor" aria-label="검색 조건 후보 확인">
-    <h2>검색 조건 후보를 확인해 주세요</h2><p>후보는 검색 조건이며 자료나 관찰 사실이 아닙니다. 자동 채택하지 않습니다.</p>
+    <h2>검색 조건 후보를 확인해 주세요</h2>{simulated && <p className="rf-badge">모의 추론 결과</p>}<p>후보는 검색 조건이며 자료나 관찰 사실이 아닙니다. 자동 채택하지 않습니다.</p>
     <details className="rf-help"><summary>질문 원문 확인</summary><p className="rf-preserve">{assistance.question}</p></details>
     {error && <p role="alert" className="rf-alert">{error}</p>}
     <fieldset disabled={disabled} className="rf-fieldset">
@@ -89,7 +91,7 @@ function CandidateReview({ adapter, assistance, disabled }: { adapter: ReportAda
         return <article className="rf-fact" key={candidate.candidate_id} aria-label={`검색 후보 ${index + 1}`}>
           <h3>후보 {index + 1} · {candidate.field === 'category' ? '정보 종류' : '검색어'}</h3>
           <p>{candidate.field === 'category' ? categoryLabels[candidate.value as Category] : candidate.value}</p>
-          <p className="rf-preserve">원문 인용: {candidate.quote}</p><small>원문 위치 {candidate.start}∼{candidate.end} · 모델 구간 선택 후 원문 규칙 검증</small>
+          <p className="rf-preserve">원문 인용: {candidate.quote}</p><small>원문 위치 {candidate.start}∼{candidate.end} · {simulated ? '모의 구간 선택' : '모델 구간 선택'} 후 원문 규칙 검증</small>
           <Field label={`검색 후보 ${index + 1} 검토`} path={`search.candidates.${index}`}>{id => <select id={id} value={review?.decision ?? ''} onChange={e => {
             const decision = e.target.value as Review['decision'] | ''
             const next = { ...reviews }
@@ -122,18 +124,18 @@ function MaterialResult({ adapter, card, selection, browse, disabled }: { adapte
   </article>
 }
 
-export function SearchWorkspace({ adapter, snapshot, busy, onBack }: { adapter: ReportAdapter; snapshot: Snapshot; busy: boolean; onBack: () => void }) {
+export function SearchWorkspace({ adapter, snapshot, busy, onBack, presentation }: { adapter: ReportAdapter; snapshot: Snapshot; busy: boolean; onBack: () => void; presentation?: PresentationSearch }) {
   const assistance = snapshot.assistance, waiting = adapter.assistanceInFlight() || assistance?.status === 'pending'
   return <>
     <div className="rf-page-heading"><div><p className="rf-eyebrow">선택적 자료 탐색</p><h1 data-report-title tabIndex={-1}>{snapshot.browse ? '자료만 찾아보기' : '현재 보고에 참고할 자료를 찾습니다'}</h1>
       <p>{snapshot.browse ? '보고와 별개로 가상 자료만 열람합니다. 자료 선택·보고 구성은 제공하지 않습니다.' : '현재 확인한 요약에 연결합니다. 자료 없이도 보고를 완료할 수 있습니다.'}</p></div></div>
     {waiting ? <section className="rf-card"><h2>검색 조건 후보를 요청하고 있습니다</h2><p>추가 요청은 자동으로 보내지 않습니다. 취소하면 후보를 폐기한 뒤 일반 검색으로 돌아갑니다.</p>
       <button className="button button--secondary" onClick={() => { void adapter.cancelAssistance() }}>후보 요청 취소</button></section>
-      : assistance?.status === 'review_ready' ? <CandidateReview key={assistance.assistance_id} adapter={adapter} assistance={assistance} disabled={busy} />
+      : assistance?.status === 'review_ready' ? <CandidateReview key={assistance.assistance_id} adapter={adapter} assistance={assistance} disabled={busy} simulated={presentation?.simulated} />
         : <>
           {assistance?.status === 'unavailable' && <section className="rf-alert" role="alert"><h2>검색 보조를 이용하지 못했습니다</h2><p>설정·실행 또는 출력 확인 문제입니다. 검색 결과 0건을 뜻하지 않습니다. 자동으로 다시 요청하지 않습니다.</p><button className="button button--secondary" disabled={busy} onClick={() => { void adapter.perform('discard_search_assistance') }}>일반 검색으로 돌아가기</button></section>}
           <SearchForm key={assistance?.assistance_id ?? snapshot.search?.query_id ?? 'empty'} adapter={adapter} initial={assistance ? undefined : snapshot.search?.conditions}
-            recordSafety={snapshot.browse ? undefined : snapshot.record?.safety} disabled={busy} />
+            recordSafety={snapshot.browse ? undefined : snapshot.record?.safety} disabled={busy} presentation={presentation} />
           {snapshot.search && <section aria-label="현재 검색 결과"><h2>현재 검색 결과 · {snapshot.search.cards.length}건</h2><p>{categoryLabels[snapshot.search.conditions.category]} · 검색어: {snapshot.search.conditions.terms.join(', ')}</p>
             {!snapshot.search.cards.length && <p className="rf-empty">현재 가상 카탈로그에 일치하는 자료가 없습니다. 현상의 부재나 안전 확인을 뜻하지 않습니다.</p>}
             {snapshot.search.cards.map(card => <MaterialResult key={card.match_id} adapter={adapter} card={card} selection={snapshot.selections?.find(s => s.match_id === card.match_id)} browse={Boolean(snapshot.browse)} disabled={busy} />)}</section>}

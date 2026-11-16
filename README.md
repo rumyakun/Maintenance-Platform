@@ -1,5 +1,7 @@
 # Maintenance Platform
 
+2026-11-16 **발표용 데모**는 `Start-Presentation-Demo.cmd`로 실행하고 `http://127.0.0.1:8082/`에서 엽니다. 차압 표시 변화 사례 하나로 보고 작성과 LLM 검색 보조의 역할을 시연합니다. 기본 실행은 모의 추론입니다. [발표 순서와 실제 EXAONE 실행 옵션](./docs/phase-09-deployment/PRESENTATION_DEMO_GUIDE.md)을 참조하세요.
+
 2026-11-06 **9-1 이 PC의 데모 서버 준비**: `Start-Demo.cmd`로 Docker 없이 화면과 API를 `http://127.0.0.1:8080/`에서 함께 실행합니다. 네트워크 모드와 회사 밖 접속에 필요한 VPN/전산팀 설정은 [로컬 데모 안내](./docs/phase-09-deployment/LOCAL_DEMO_GUIDE.md)를 따릅니다. 준비·로컬 검증 범위이며 회사 밖 접속 완료는 아닙니다. LLM은 데모에서 비활성화하고 가상 자료 2건을 유지합니다. 아래는 이전 단계의 완료·보류 이력입니다.
 
 2026-11-04 **전환 7 기본 보고 중심 평가 완료**. [평가 결과](./docs/report-workflow/TRANSITION_07_CORE_REPORT_EVALUATION.md)와 [내용·읽기 검토](./docs/report-workflow/core-evaluation-v1/CONTENT_REVIEW.md)를 참조하세요. 보고12사례/83항목·관련 서버90/화면29·Chrome30과 빌드/새 검사 정적 검증이 통과했습니다. 읽기 개선 권고3건을 남겼으며 업무 내용 충분성·현장 적합성은 미판정입니다. LLM 평가는 후순위로 두고 실제 호출0회를 유지했습니다. 다음 기본 보고 표시 개선은 별도 요청/승인 대상입니다. 아래 전환 6 이후 대기 설명은 당시 기록입니다.

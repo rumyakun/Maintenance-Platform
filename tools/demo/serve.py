@@ -51,7 +51,7 @@ def check_port(host: str, port: int) -> None:
         probe.bind((host, port))
 
 
-def build_frontend() -> None:
+def build_frontend(*vite_args: str) -> None:
     node = executable("node", RUNTIME / "node" / "bin" / "node.exe")
     pnpm_name = "pnpm.cmd" if os.name == "nt" else "pnpm"
     pnpm = executable(pnpm_name, RUNTIME / "bin" / "fallback" / "pnpm.cmd")
@@ -60,7 +60,14 @@ def build_frontend() -> None:
     environment = os.environ.copy()
     environment["PATH"] = str(node.parent) + os.pathsep + environment.get("PATH", "")
     print("Building the demo UI with existing local dependencies...", flush=True)
-    subprocess.run([str(pnpm), "run", "build"], cwd=FRONTEND, env=environment, check=True)
+    subprocess.run([str(pnpm), "run", "build", *vite_args], cwd=FRONTEND, env=environment, check=True)
+
+
+def clear_research_environment() -> None:
+    for key in ("MAINTENANCE_SYNTHETIC_CATALOG_DB", "MAINTENANCE_EXAONE_SERVER",
+                "MAINTENANCE_EXAONE_MODEL", "MAINTENANCE_INTERPRETATION_LEDGER",
+                "MAINTENANCE_INTERPRETATION_CALL_LIMIT"):
+        os.environ.pop(key, None)
 
 
 def main() -> int:
@@ -80,10 +87,7 @@ def main() -> int:
             build_frontend()
         # Only this demo process is changed; the parent shell's research
         # configuration and the on-disk call ledger remain untouched.
-        for key in ("MAINTENANCE_SYNTHETIC_CATALOG_DB", "MAINTENANCE_EXAONE_SERVER",
-                    "MAINTENANCE_EXAONE_MODEL", "MAINTENANCE_INTERPRETATION_LEDGER",
-                    "MAINTENANCE_INTERPRETATION_CALL_LIMIT"):
-            os.environ.pop(key, None)
+        clear_research_environment()
         sys.path.insert(0, str(ROOT / "backend" / "src"))
         from maintenance_platform.demo import create_demo_app
         import uvicorn
