@@ -1,4 +1,12 @@
-# 전환 5 현재 화면/검증 — 2026-11-04
+# 프런트엔드
+
+## 현재 일반 앱과 AI 보고 — 2026-11-17
+
+`/`의 ‘보고 초안 작성’과 ‘근거 자료 검색’은 서로 다른 `report-v1` 세션을 엽니다. 로컬 모델이 연결된 보고는 자연어 관찰, 한 화면의 추가 확인, 가상 후보 채택·폐기, 초안 검토로 이어집니다. 직접 입력은 모델 미설정·실패 시에도 이용할 수 있습니다. 구현 위치와 실행 조건은 [인계 안내](../docs/REPORT_WORKFLOW_TRANSITION_PLAN.md)와 [로컬 데모 안내](../docs/phase-09-deployment/LOCAL_DEMO_GUIDE.md)를 참조하세요.
+
+현재 폴더에서 `pnpm run build`로 화면을 빌드한 뒤 `pnpm exec playwright test --config=playwright.report-search.config.ts report-intake.spec.ts`로 AI 보고 시나리오 4개를 모의 모델과 실제 API에서 재현할 수 있습니다. 기본 데모 회귀에는 `pnpm exec playwright test --config=playwright.demo.config.ts`를 사용합니다.
+
+## 전환 5 화면·검증 이력 — 2026-11-04
 
 [구현 기록](../docs/report-workflow/TRANSITION_03_FRONTEND_IMPLEMENTATION.md)에 따라 기본 / 진입은 report-v1 상황보고 작성·요약·RP 12개 초안 검토·별도 종료입니다. /legacy.html은 기존 연결 화면의 명시적 회귀 진입이며 API 실패의 대체 성공 경로가 아닙니다. MockApp도 회귀용으로 보존합니다.
 

@@ -1,19 +1,20 @@
-# 보고 중심 전환 단계와 다음 세션 안내
+# 다음 세션 안내와 보고 중심 전환 이력
 
-- 작성일: 2026-11-02
-- 목적: 대화에서 정리한 7개 전환 단계의 범위·완료 조건·승인 상태를 저장소에서 참조하도록 보존한다.
-- 기준: [프로젝트 기준서](./PROJECT_CHARTER.md), [단계 계획](./PHASE_PLAN.md), [현재 상태](./CURRENT_STATUS.md), [D-064](./DECISION_LOG.md), [보고 명세](./REPORT_DRAFT_SPEC.md)
+- 작성일: 2026-11-02 · 인계 갱신: 2026-11-17
+- 기준: [프로젝트 기준서](./PROJECT_CHARTER.md), [단계 계획](./PHASE_PLAN.md), [현재 상태](./CURRENT_STATUS.md), [결정 D-080·D-081](./DECISION_LOG.md), [보고 명세](./REPORT_DRAFT_SPEC.md)
 - 작업 브랜치: `codex/report-workflow-docs`
-- 현재 상태: 전환 1∼6 이후 사용자 우선순위 조정/직접 요청으로 전환 7의 기본 보고 중심 평가 완료. 내용/읽기 개선 권고3건·업무 적합성 미판정이며 LLM 실제 평가는 후순위·미수행이다.
+- 구현 기준: `a5e287c`에서 두 버튼 시작 화면과 AI 우선 보고를 구현했다. 전환 7 기본 보고 평가와 CF-01∼03 보고 표시 개선은 완료 기록을 참조한다.
 
 ## 1. 다음 세션에서 먼저 확인할 내용
 
 1. 같은 프로젝트에서 [AGENTS.md](../AGENTS.md)를 읽고 지정된 순서대로 프로젝트 기준서 → 단계 계획 → 현재 상태 → 결정 기록을 확인한다.
 2. 이 문서와 보고 명세를 읽는다. 현재 브랜치·작업 트리·기존 사용자 변경사항을 확인하고 보존한다. 다른 브랜치나 작업 공간이면 기록된 브랜치와 파일 상태의 차이를 먼저 확인한다.
-3. [전환 1 상세 설계](./report-workflow/TRANSITION_01_DETAILED_DESIGN.md)·[기존 기능 대조표](./report-workflow/EXISTING_FEATURE_COMPARISON.md)·[화면 V2](./phase-02-ux-design/records/REPORT_WORKFLOW_WIREFRAMES_V2.md)와 [전환 2 구현/계약 기록](./report-workflow/TRANSITION_02_BACKEND_IMPLEMENTATION.md)을 확인한다. 다음 후보는 **CF-01∼03 기본 보고 표시 개선 설계**다. [전환 3 화면](./report-workflow/TRANSITION_03_FRONTEND_IMPLEMENTATION.md)·[전환 4 결과](./report-workflow/TRANSITION_04_BASIC_FLOW_VERIFICATION.md)·[전환 5 기록](./report-workflow/TRANSITION_05_SEARCH_IMPLEMENTATION.md)·[전환 6 준비 자료](./report-workflow/TRANSITION_06_EVALUATION_PREPARATION.md)·[전환 7 평가](./report-workflow/TRANSITION_07_CORE_REPORT_EVALUATION.md)를 확인한다. 사용자가 단계를 직접 요청한 경우 그 범위만 수행하고, 단순 참조·상태 문의이면 착수하지 않는다.
-4. 다음 세션의 실제 변경·검증·한계와 다음 후보를 CURRENT_STATUS에 기록한다. 단계를 마쳐도 다음 단계로 자동 이동하지 않는다.
+3. 일반 앱은 ‘보고 초안 작성’과 ‘근거 자료 검색’에서 시작한다. 로컬 모델이 연결된 보고에서는 ‘약 20분 전 차압 표시계가 흔들리는 사항 발견’을 입력해 관찰 정보 확인 → 한 화면의 추가 답변 → 가상 후보 채택·폐기 → 초안 검토를 재현할 수 있다. 누락이 없으면 정리 내용 확인 후 바로 후보 검토로 이동한다. 모델을 사용할 수 없으면 직접 입력으로 이어진다. 후보 추천에는 첫 관찰을 사용하고, 추가 답변은 초안에 반영한다.
+4. 일반 앱 구현은 [보고 화면](../frontend/src/report/ReportApp.tsx)·[근거 후보 화면](../frontend/src/report/EvidenceReview.tsx), API는 [접수 추론](../backend/src/maintenance_platform/services/report_intake.py)·[보고 서비스](../backend/src/maintenance_platform/services/report_workflow.py)를 확인한다. [Chrome 재현 검사](../frontend/e2e/report-intake.spec.ts)는 전용 모의 어댑터와 실제 API를 사용한다.
+5. 로컬 실행은 [데모 안내](./phase-09-deployment/LOCAL_DEMO_GUIDE.md)를 따른다. 기존 의존성으로 모의 흐름을 확인하려면 `frontend`에서 `pnpm run build` 다음 `pnpm exec playwright test --config=playwright.report-search.config.ts report-intake.spec.ts`를 실행한다. 구현 시 pytest 555개, Vitest 107개, 일반·모의 Chrome 29개가 통과했다.
+6. 후속 후보는 실제 로컬 EXAONE의 원문 추출·자료 제안 품질과 응답 시간 확인이다. 실제 호출은 0회이며 평가 범위와 호출 한도는 사용자의 별도 승인 대상이다. 새 변경·검증·한계는 [현재 상태](./CURRENT_STATUS.md)에 기록한다.
 
-프로젝트의 기존 0∼9단계 번호와 수행 결과를 유지한다. 이 문서의 “전환 1∼7”은 보고 중심 요구사항을 기존 제품에 반영하기 위한 작업 순서이며, 기존 8-5의 완료나 9단계 착수로 해석하지 않는다.
+아래 전환 1∼7은 2026-11-02∼04의 작업 순서와 결과다. 8-5 평가 및 9단계 배포 상태는 현재 상태 문서를 따른다.
 
 ## 2. 단계 요약
 
@@ -97,8 +98,6 @@
 - 운영·배포: 기존 9단계에서 별도 판단한다. 전환 단계 완료로 자동 착수하지 않는다.
 - 제품 경계: **자동 진단 또는 조작 지시를 제공하지 않는다.** 생성 표시 이모지 금지·원문 보존·비영구·기존 안전/범위 보류·전력 선택 정책을 유지한다.
 
-## 11. 다음 세션 요청 예시
+## 11. 현재 후속 검증 범위
 
-> 같은 프로젝트의 AGENTS.md와 필수 문서, 전환 7 기본 보고 평가·내용 검토를 읽고 CF-01∼03의 표시 개선을 설계해 줘. 미확인 항목의 요약, 핵심 상태와 구역 이동, 계측 여부 미확인/상세 기록 없음의 구별을 구체화하되 현재 허용 상태·원문/맥락 보존·안전 경계를 유지해 줘. 제품 코드 수정·LLM 호출은 하지 마.
-
-이 예시는 사용자가 다음 세션에서 실제로 요청했을 때 표시 개선 설계 범위를 지정하는 문구다. 이 문서에 저장돼 있다는 사실만으로 실행하지 않는다. 설계 요청은 구현 승인이 아니며 후속 실제 LLM 평가는 검토·간극 처리·실행 자산/도구 점검과 구체적인 범위/호출 한도 승인이 별도로 필요하다.
+사용자가 실제 모델 확인을 요청하면 D-081의 보고 접수 흐름에 대해 원문 구절의 충실성, 추가 확인의 적절성, 가상 후보 관련성, 응답 시간을 검토한다. 평가 범위·호출 한도를 확인한 뒤 기존 실행 자산과 호출 원장을 사용한다. 기존 8-5 전체 연구 평가의 범위는 해당 [실행 계획](./phase-08-llm-interpretation/PHASE_85_EXECUTION_PLAN.md)을 따른다.

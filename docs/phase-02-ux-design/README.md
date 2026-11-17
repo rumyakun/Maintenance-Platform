@@ -1,5 +1,7 @@
 # 2단계 — 화면 구조와 사용자 흐름 설계
 
+현재 일반 앱의 두 버튼 시작 화면과 D-081 AI 우선 보고 흐름은 [보고 명세](../REPORT_DRAFT_SPEC.md)와 [다음 세션 안내](../REPORT_WORKFLOW_TRANSITION_PLAN.md)를 따른다. 아래는 2단계와 전환 1의 설계 기록이다.
+
 ## 전환 1 상세 설계 작성 완료 — 2026-11-02
 
 사용자 직접 요청으로 보고 중심의 [상세 설계](../report-workflow/TRANSITION_01_DETAILED_DESIGN.md), [RP/기존 기능 대조](../report-workflow/EXISTING_FEATURE_COMPARISON.md), [화면 기록 V2](./records/REPORT_WORKFLOW_WIREFRAMES_V2.md)를 작성하고 정보 구조·흐름·문구 앞부분에 연결했다. 상태는 **설계 검토본 작성 완료·구현 미착수**다. 기존 승인 V1은 보존하며 V2의 사용자 승인 완료를 뜻하지 않는다. 전환 2·3·4와 선택적 검색 정합화인 전환 5는 별도 요청/승인 범위다. 아래 상세 배치·새 기록 미완료 표현은 앞선 요구사항 확정 시점의 이력이다.

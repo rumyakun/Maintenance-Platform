@@ -1,5 +1,9 @@
 # Backend
 
+## 2026-11-17 — AI 우선 보고 접수 및 근거 검토
+
+`POST /api/report-v1/session-operations`의 `analyze_report_intake`는 스크리닝을 통과한 관찰 원문에서 구절과 가상 자료 ID 후보를 한 번 얻습니다. 기록을 확인한 뒤 `review_report_materials`가 현재 후보 전체의 채택·폐기와 채택 시 적용 제한 확인을 받습니다. 초안은 확인된 기록과 채택한 자료의 참조로 구성합니다. 개발 검증은 모의 추론과 실제 API에서 수행했습니다. [구현 위치·검증·보류 상태](../docs/REPORT_WORKFLOW_TRANSITION_PLAN.md)
+
 ## 2026-11-04 전환 5 — 보고 소유 검색·선택과 검색 전용 후보
 
 [전환 5 기록](../docs/report-workflow/TRANSITION_05_SEARCH_IMPLEMENTATION.md)에 따라 report-v1에 일반 검색·현재 가상 자료 선택/제외·검색 원문 후보 요청/폐기/확인을 추가했습니다. 같은 본문 POST 주소·SessionStore·카탈로그/K-01·안전 규칙·추론 어댑터를 사용하며 구 v1/interpretation-v1 형식과 교차 접근 거부는 유지합니다. 새 서버와 새 보고 프런트엔드를 함께 사용하세요. 이전 엄격 report-v1 클라이언트의 새 연산 이해를 보장하지 않습니다.
