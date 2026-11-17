@@ -2,9 +2,9 @@
 
 ## 현재 일반 앱과 AI 보고 — 2026-11-17
 
-`/`의 ‘보고 초안 작성’은 상급자 보고 안내를 먼저 표시합니다. ‘보고 작성 계속’에서 보고 세션을 열고, ‘근거 자료 검색’은 별도의 검색 세션을 바로 엽니다. 로컬 모델이 연결된 보고는 자연어 관찰, 한 화면의 추가 확인, 가상 후보 채택·폐기, 초안 검토로 이어집니다. 직접 입력은 모델 미설정·실패 시에도 이용할 수 있습니다. 구현 위치와 실행 조건은 [인계 안내](../docs/REPORT_WORKFLOW_TRANSITION_PLAN.md)와 [로컬 데모 안내](../docs/phase-09-deployment/LOCAL_DEMO_GUIDE.md)를 참조하세요.
+`/`의 ‘보고 초안 작성’은 안전 안내와 이상 현상 입력으로 시작합니다. 근거 선택에 필요한 경우에만 질문 한 개를 표시합니다. 후보 채택·폐기 이후에 초안과 선택적 작성자 역할이 열립니다. ‘근거 자료 검색’은 검색어 한 칸을 사용합니다. 기존 구조화 보고 회귀 경로는 Vite의 `/legacy.html?report`입니다. 구현 위치와 실행 조건은 [인계 안내](../docs/REPORT_WORKFLOW_TRANSITION_PLAN.md)와 [로컬 데모 안내](../docs/phase-09-deployment/LOCAL_DEMO_GUIDE.md)를 참조하세요.
 
-현재 폴더에서 `pnpm run build`로 화면을 빌드한 뒤 `pnpm exec playwright test --config=playwright.report-search.config.ts report-intake.spec.ts`로 AI 보고 시나리오 4개를 모의 모델과 실제 API에서 재현할 수 있습니다. 기본 데모 회귀에는 `pnpm exec playwright test --config=playwright.demo.config.ts`를 사용합니다.
+현재 폴더에서 `pnpm run build`로 화면을 빌드한 뒤 `pnpm exec playwright test --config=playwright.report-search.config.ts guided-report.spec.ts`로 일반 앱을 모의 모델과 실제 API에서 확인할 수 있습니다. 모델이 꺼진 일반 데모는 `pnpm exec playwright test --config=playwright.demo.config.ts`로 확인합니다.
 
 ## 전환 5 화면·검증 이력 — 2026-11-04
 

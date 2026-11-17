@@ -8,7 +8,7 @@ const observation = '해수 스트레이너 차압 변화 관찰 기록 예시'
 const reporting = '스트레이너 관련 보고 항목 구성 예시'
 
 async function intake(page: Page, source: string) {
-  await page.goto('/')
+  await page.goto('/legacy.html?report')
   await startReport(page)
   await page.getByLabel('관찰한 상황', { exact: true }).fill(source)
 }

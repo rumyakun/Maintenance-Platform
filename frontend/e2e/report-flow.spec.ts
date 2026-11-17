@@ -168,7 +168,7 @@ test('수정 후 이전 검토를 재사용하지 않음', async ({ page }) => {
 test('보고 시작은 안전 안내를 거치고 독립 검색은 바로 열리며 각 세션을 종료할 수 있다', async ({ page }, info) => {
   const starts: string[] = []
   page.on('request', request => { if (request.url().endsWith('/sessions/start')) starts.push(request.url()) })
-  await page.goto('/')
+  await page.goto('/legacy.html?report')
   const reportButton = page.getByRole('button', { name: '보고 초안 작성', exact: true })
   const searchButton = page.getByRole('button', { name: '근거 자료 검색', exact: true })
   const notice = page.getByRole('dialog', { name: safetyNoticeText, exact: true })

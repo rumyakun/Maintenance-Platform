@@ -5,7 +5,7 @@ import base from './playwright.config'
 process.env.MAINTENANCE_REPORT_SEARCH_E2E = '1'
 export default defineConfig({
   ...base,
-  testMatch: ['search-assistance-flow.spec.ts', 'report-intake.spec.ts'],
+  testMatch: ['search-assistance-flow.spec.ts', 'report-intake.spec.ts', 'guided-report.spec.ts'],
   workers: 1,
   retries: 0,
   reporter: [['list']],

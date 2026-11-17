@@ -29,7 +29,7 @@ from maintenance_platform.contracts.domain import (
 from maintenance_platform.contracts.transport import ResponseEnvelope
 from maintenance_platform.contracts.report_workflow import (
     DraftReview, ReportDocument, ReportRecord, ReportResponse, ReportSummary,
-    MaterialSearch, MaterialSelection, ReportIntakeAnalysis, SearchAssistance,
+    GuidedReport, MaterialLookup, MaterialSearch, MaterialSelection, ReportIntakeAnalysis, SearchAssistance,
 )
 from maintenance_platform.rules.session import FieldResolution, SessionVersions
 
@@ -84,6 +84,8 @@ class ReportSessionData:
     intake_material_ids: tuple[str, ...] = ()
     intake_catalog_version: str | None = None
     material_review_pending: bool = False
+    guided: GuidedReport | None = None
+    lookup: MaterialLookup | None = None
 
 
 @dataclass(slots=True)

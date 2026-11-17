@@ -1,18 +1,18 @@
 # 다음 세션 안내와 보고 중심 전환 이력
 
 - 작성일: 2026-11-02 · 인계 갱신: 2026-11-17
-- 기준: [프로젝트 기준서](./PROJECT_CHARTER.md), [단계 계획](./PHASE_PLAN.md), [현재 상태](./CURRENT_STATUS.md), [결정 D-080·D-081](./DECISION_LOG.md), [보고 명세](./REPORT_DRAFT_SPEC.md)
+- 기준: [프로젝트 기준서](./PROJECT_CHARTER.md), [단계 계획](./PHASE_PLAN.md), [현재 상태](./CURRENT_STATUS.md), [결정 D-083](./DECISION_LOG.md), [보고 명세](./REPORT_DRAFT_SPEC.md)
 - 작업 브랜치: `codex/report-workflow-docs`
-- 구현 기준: `a5e287c`에서 두 버튼 시작 화면과 AI 우선 보고를 구현했다. 전환 7 기본 보고 평가와 CF-01∼03 보고 표시 개선은 완료 기록을 참조한다.
+- 구현 기준: 일반 앱은 D-083 근거 우선 흐름을 사용한다. `a5e287c`는 두 버튼 시작 화면과 앞선 구조화 AI 접수의 이력이다.
 
 ## 1. 다음 세션에서 먼저 확인할 내용
 
 1. 같은 프로젝트에서 [AGENTS.md](../AGENTS.md)를 읽고 지정된 순서대로 프로젝트 기준서 → 단계 계획 → 현재 상태 → 결정 기록을 확인한다.
 2. 이 문서와 보고 명세를 읽는다. 현재 브랜치·작업 트리·기존 사용자 변경사항을 확인하고 보존한다. 다른 브랜치나 작업 공간이면 기록된 브랜치와 파일 상태의 차이를 먼저 확인한다.
-3. 일반 앱은 ‘보고 초안 작성’과 ‘근거 자료 검색’에서 시작한다. 보고는 상급자 보고 안내를 먼저 열며 ‘보고 작성 계속’으로 입력을 시작한다(D-082). 로컬 모델이 연결된 보고에서는 ‘약 20분 전 차압 표시계가 흔들리는 사항 발견’을 입력해 관찰 정보 확인 → 한 화면의 추가 답변 → 가상 후보 채택·폐기 → 초안 검토를 재현할 수 있다. 누락이 없으면 정리 내용 확인 후 바로 후보 검토로 이동한다. 모델을 사용할 수 없으면 직접 입력으로 이어진다. 후보 추천에는 첫 관찰을 사용하고, 추가 답변은 초안에 반영한다.
-4. 일반 앱 구현은 [보고 화면](../frontend/src/report/ReportApp.tsx)·[근거 후보 화면](../frontend/src/report/EvidenceReview.tsx), API는 [접수 추론](../backend/src/maintenance_platform/services/report_intake.py)·[보고 서비스](../backend/src/maintenance_platform/services/report_workflow.py)를 확인한다. [Chrome 재현 검사](../frontend/e2e/report-intake.spec.ts)는 전용 모의 어댑터와 실제 API를 사용한다.
-5. 로컬 실행은 [데모 안내](./phase-09-deployment/LOCAL_DEMO_GUIDE.md)를 따른다. 기존 의존성으로 모의 흐름을 확인하려면 `frontend`에서 `pnpm run build` 다음 `pnpm exec playwright test --config=playwright.report-search.config.ts report-intake.spec.ts`를 실행한다. 구현 시 pytest 555개, Vitest 107개, 일반·모의 Chrome 29개가 통과했다.
-6. 후속 후보는 실제 로컬 EXAONE의 원문 추출·자료 제안 품질과 응답 시간 확인이다. 실제 호출은 0회이며 평가 범위와 호출 한도는 사용자의 별도 승인 대상이다. 새 변경·검증·한계는 [현재 상태](./CURRENT_STATUS.md)에 기록한다.
+3. 일반 앱 시작 화면에서 ‘보고 초안 작성’ → 안전 안내 → 이상 현상 입력 → 필요할 때 질문 하나 → 후보 채택·폐기 → 초안을 확인한다. 작성자 역할은 초안에서 추가한다. ‘근거 자료 검색’은 검색어 한 칸으로 시작한다. 모델을 사용할 수 없으면 이상 현상으로 카탈로그를 검색한다.
+4. 일반 앱 화면은 [GuidedReportApp](../frontend/src/report/GuidedReportApp.tsx), API는 [근거 선별 서비스](../backend/src/maintenance_platform/services/guided_report.py)와 [보고 서비스](../backend/src/maintenance_platform/services/report_workflow.py)에 있다. 예전 구조화 보고는 Vite의 `/legacy.html?report`에서 회귀 검증하며 발표용 시작 화면은 전용 실행기를 사용한다.
+5. 로컬 실행은 [데모 안내](./phase-09-deployment/LOCAL_DEMO_GUIDE.md)를 따른다. 모의 흐름은 `frontend`에서 `pnpm run build` 다음 `pnpm exec playwright test --config=playwright.report-search.config.ts guided-report.spec.ts`로 확인한다. [인수 검사](../frontend/e2e/guided-report.spec.ts)와 [현재 상태](./CURRENT_STATUS.md)에 검증 범위가 있다.
+6. 실제 로컬 EXAONE의 질문 적절성·자료 제안 품질과 응답 시간 확인이 남아 있다. 실제 호출은 0회이며 평가 범위와 호출 한도는 별도 승인 대상이다.
 
 아래 전환 1∼7은 2026-11-02∼04의 작업 순서와 결과다. 8-5 평가 및 9단계 배포 상태는 현재 상태 문서를 따른다.
 

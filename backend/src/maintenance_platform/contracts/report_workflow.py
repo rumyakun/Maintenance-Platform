@@ -26,6 +26,7 @@ ReportOperation = Literal[
     "search_materials", "select_material", "remove_material",
     "request_search_assistance", "discard_search_assistance", "apply_search_assistance",
     "analyze_report_intake", "review_report_materials",
+    "begin_guided_report", "answer_guided_report", "compose_guided_draft", "update_guided_author", "lookup_materials",
 ]
 
 
@@ -243,6 +244,26 @@ class ReportMaterial(ContractModel):
     limitations: list[NonEmptyStr] = Field(min_length=1)
 
 
+GuidedQuestion = Literal["operating_state", "observation_time", "observed_change"]
+
+
+class GuidedReport(ContractModel):
+    stage: Literal["intake", "analyzing", "question", "finding", "candidates", "draft"] = "intake"
+    observation: NonEmptyStr | None = None
+    question: GuidedQuestion | None = None
+    answer: NonEmptyStr | None = None
+    catalog_version: NonEmptyStr | None = None
+    cards: list[ReportMaterial] = Field(default_factory=list)
+    model_used: StrictBool = False
+    author_role: NonEmptyStr | None = None
+
+
+class MaterialLookup(ContractModel):
+    query: NonEmptyStr
+    catalog_version: NonEmptyStr
+    cards: list[ReportMaterial]
+
+
 class MaterialSearch(ContractModel):
     query_id: OpaqueId
     catalog_version: NonEmptyStr
@@ -387,6 +408,8 @@ class ReportSnapshot(ContractModel):
     browse: Literal[True] | None = None
     intake: ReportIntakeAnalysis | None = None
     material_review_pending: Literal[True] | None = None
+    guided: GuidedReport | None = None
+    lookup: MaterialLookup | None = None
 
 
 class ReportRequest(ContractModel):
@@ -397,7 +420,7 @@ class ReportRequest(ContractModel):
     expected_version: int | None = Field(default=None, strict=True, ge=0)
     record: ReportRecord | None = None
     handoff_requested: Literal[True] | None = None
-    mode: Literal["browse"] | None = None
+    mode: Literal["browse", "guided"] | None = None
     search: SearchConditions | None = None
     assistance_input: AssistanceInput | None = None
     assistance_id: OpaqueId | None = None
@@ -408,6 +431,8 @@ class ReportRequest(ContractModel):
     narrative: str | None = Field(default=None, strict=True, min_length=1, max_length=1000)
     intake_safety: SafetyAnswers | None = None
     material_decisions: list[MaterialDecision] | None = Field(default=None, max_length=16)
+    lookup_query: str | None = Field(default=None, strict=True, min_length=1, max_length=1000)
+    author_role: str | None = Field(default=None, strict=True, max_length=80)
 
     @model_validator(mode="after")
     def check_shape(self) -> ReportRequest:
@@ -420,7 +445,9 @@ class ReportRequest(ContractModel):
             raise ValueError("current version required")
         if (self.operation == "update_report") != (self.record is not None):
             raise ValueError("record is only accepted for update_report")
-        if self.handoff_requested is not None and self.operation not in {"update_report", "analyze_report_intake"}:
+        if self.handoff_requested is not None and self.operation not in {
+            "update_report", "analyze_report_intake", "begin_guided_report", "answer_guided_report",
+        }:
             raise ValueError("handoff is only accepted with a situation input")
         fields = {
             "search": {"search_materials", "apply_search_assistance"},
@@ -428,15 +455,18 @@ class ReportRequest(ContractModel):
             "assistance_id": {"apply_search_assistance"}, "reviews": {"apply_search_assistance"},
             "match_id": {"select_material"}, "limitation_acknowledged": {"select_material"},
             "selection_id": {"remove_material"},
-            "narrative": {"analyze_report_intake"},
-            "material_decisions": {"review_report_materials"},
+            "material_decisions": {"review_report_materials", "compose_guided_draft"},
+            "lookup_query": {"lookup_materials"}, "author_role": {"update_guided_author"},
         }
         for name, operations in fields.items():
             if (self.operation in operations) != (getattr(self, name) is not None):
                 raise ValueError("operation payload mismatch")
         if self.mode is not None and self.operation != "start_session":
             raise ValueError("mode is fixed at session start")
-        if self.narrative is not None and not self.narrative.strip():
+        required_narrative = {"analyze_report_intake", "begin_guided_report"}
+        if self.operation != "answer_guided_report" and (self.operation in required_narrative) != (self.narrative is not None):
+            raise ValueError("operation narrative mismatch")
+        if any(value is not None and not value.strip() for value in (self.narrative, self.lookup_query)):
             raise ValueError("narrative cannot be blank")
         if self.intake_safety is not None and self.operation != "analyze_report_intake":
             raise ValueError("direct intake safety answers belong to intake analysis")

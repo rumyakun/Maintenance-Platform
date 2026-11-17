@@ -46,7 +46,7 @@ test('V5-02 검색 0건·선택 없이 복귀도 기본 보고를 완료', async
 })
 
 test('V5-03 독립 열람에서 환경별 검색 방식과 일반 자료 검색을 확인', async ({ page }, info) => {
-  await page.goto('/')
+  await page.goto('/legacy.html?report')
   await page.getByRole('button', { name: '근거 자료 검색', exact: true }).click()
   const candidate = page.getByRole('button', { name: '검색 조건 후보 요청', exact: true })
   if (info.config.metadata.demo === true) {

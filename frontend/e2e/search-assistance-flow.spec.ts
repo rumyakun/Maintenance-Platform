@@ -130,7 +130,7 @@ test('V5-M07 서버 등록보다 먼저 취소해도 늦은 원 요청을 차단
 })
 
 test('V5-M08 독립 탐색의 후보 확인도 보고 선택 기능을 만들지 않음', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/legacy.html?report')
   await page.getByRole('button', { name: '근거 자료 검색', exact: true }).click()
   await source(page)
   await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()

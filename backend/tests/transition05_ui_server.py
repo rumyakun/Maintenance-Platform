@@ -19,6 +19,14 @@ clock = FakeClock()
 class SyntheticSearchAdapter:
     def generate(self, *, messages, schema, cancelled):
         data = json.loads(messages[-1]["content"])
+        if "observation" in data:
+            text = data["observation"]
+            if "모의 미설정" in text:
+                raise RuntimeFault("MODEL_NOT_CONFIGURED")
+            should_ask = data["allow_question"] and "차압" in text and "운전 중" not in text
+            available_ids = [item["id"] for item in data["catalog"]]
+            selected = available_ids if data["answer"] else available_ids[:1]
+            return json.dumps({"question": "operating_state" if should_ask else "none", "catalog_ids": selected if "차압" in text else []})
         if "narrative" in data:
             return self.intake(data)
         assert set(data) == {"target", "segments", "output_schema"}

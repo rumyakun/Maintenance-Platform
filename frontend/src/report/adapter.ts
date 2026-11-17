@@ -6,7 +6,8 @@ export type Sender = (operation: Operation, body: string) => Promise<{ status: n
 export function createSender(fetcher: typeof fetch = (...args) => fetch(...args)): Sender {
   return async (operation, body) => {
     const suffix = operation === 'start_session' ? 'sessions/start' : operation === 'end_session' ? 'sessions/end' : 'session-operations'
-    const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), operation === 'analyze_report_intake' ? 85000 : 25000)
+    const inference = ['analyze_report_intake', 'begin_guided_report', 'answer_guided_report'].includes(operation)
+    const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), inference ? 85000 : 25000)
     try {
       const result = await fetcher(`/api/report-v1/${suffix}`, { method: 'POST', body, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, credentials: 'omit', cache: 'no-store', redirect: 'error', signal: controller.signal })
       if (!result.headers.get('content-type')?.includes('application/json')) throw new InvalidResponse()
@@ -25,7 +26,7 @@ export interface ReportState {
 }
 const empty = (): ReportState => ({ phase: 'idle', response: null, issue: null, canRetry: false, epoch: 0 })
 interface Pending { request: ReportRequest; body: string; generation: number }
-type OperationPayload = Pick<ReportRequest, 'search' | 'assistance_input' | 'assistance_id' | 'reviews' | 'match_id' | 'limitation_acknowledged' | 'selection_id' | 'narrative' | 'intake_safety' | 'material_decisions'>
+type OperationPayload = Pick<ReportRequest, 'search' | 'assistance_input' | 'assistance_id' | 'reviews' | 'match_id' | 'limitation_acknowledged' | 'selection_id' | 'narrative' | 'intake_safety' | 'material_decisions' | 'lookup_query' | 'author_role'>
 export class ReportAdapter {
   private state = empty()
   private listeners = new Set<() => void>()
@@ -89,8 +90,12 @@ export class ReportAdapter {
       if (request.expected_version !== undefined && response.version !== request.expected_version + 1) throw new InvalidResponse()
       this.sessionId = response.session.session_id; this.version = response.version; this.pending = null
       if (request.operation === 'discard_search_assistance' && !response.snapshot?.assistance) this.cancelRequested = false
+      const original = request.operation === 'answer_guided_report' ? prior.response?.snapshot?.guided?.observation : undefined
       const handoff = response.handoff_allowed
-        ? request.record ? handoffLines(request.record) : [{ label: '입력한 상황 설명', text: request.narrative! }]
+        ? request.record ? handoffLines(request.record) : [
+          ...(original ? [{ label: '입력한 상황 설명', text: original }] : []),
+          { label: original ? '추가 답변' : '입력한 상황 설명', text: request.narrative! },
+        ]
         : request.operation === 'sync_session_state' && response.state_code === 'B-01' && prior.response?.version === response.version
           ? prior.handoff : undefined
       this.publish({ phase: 'ready', response, issue: null, canRetry: false, epoch: prior.epoch + 1, handoff })
@@ -99,7 +104,7 @@ export class ReportAdapter {
       this.publish({ ...empty(), phase: 'uncertain', issue: error instanceof InvalidResponse ? 'invalid' : 'transport', canRetry: true, epoch: prior.epoch + 1 })
     }
   }
-  start(mode?: 'browse') { return this.exclusive(async () => { if (this.sessionId || !['idle', 'ended', 'expired'].includes(this.state.phase)) return; this.generation++; await this.send({ ...this.request('start_session'), ...(mode ? { mode } : {}) }) }) }
+  start(mode?: ReportRequest['mode']) { return this.exclusive(async () => { if (this.sessionId || !['idle', 'ended', 'expired'].includes(this.state.phase)) return; this.generation++; await this.send({ ...this.request('start_session'), ...(mode ? { mode } : {}) }) }) }
   operate(operation: Exclude<Operation, 'start_session' | 'sync_session_state'>, record?: RecordData) {
     const allowed = this.can(operation)
     return this.exclusive(async () => { if (!allowed) return; await this.send(this.request(operation, record)) })
@@ -109,7 +114,7 @@ export class ReportAdapter {
     return this.exclusive(async () => {
       if (!allowed) return
       const request = this.request(operation)
-      if (operation === 'analyze_report_intake') request.handoff_requested = true
+      if (payload.narrative && ['analyze_report_intake', 'begin_guided_report', 'answer_guided_report'].includes(operation)) request.handoff_requested = true
       await this.send({ ...request, ...payload })
     })
   }

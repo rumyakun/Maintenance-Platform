@@ -1,5 +1,9 @@
 # Backend
 
+## 2026-11-17 — 일반 앱 근거 우선 보고
+
+`/api/report-v1/sessions/start`의 `mode: guided`는 이상 현상 → 필요시 한 질문 → 가상 자료 후보 → 초안으로 전환한다. `begin_guided_report`와 `answer_guided_report`는 새 텍스트의 안전·범위·비수집 검사를 거친다. `compose_guided_draft`가 후보 전체의 채택·폐기를 받고 초안을 구성하며 `update_guided_author`는 그때 열린다. 독립 `browse`의 `lookup_materials`는 검색어만 받는다. [구현·검증 인계](../docs/REPORT_WORKFLOW_TRANSITION_PLAN.md)
+
 ## 2026-11-17 — AI 우선 보고 접수 및 근거 검토
 
 `POST /api/report-v1/session-operations`의 `analyze_report_intake`는 스크리닝을 통과한 관찰 원문에서 구절과 가상 자료 ID 후보를 한 번 얻습니다. 기록을 확인한 뒤 `review_report_materials`가 현재 후보 전체의 채택·폐기와 채택 시 적용 제한 확인을 받습니다. 초안은 확인된 기록과 채택한 자료의 참조로 구성합니다. 개발 검증은 모의 추론과 실제 API에서 수행했습니다. [구현 위치·검증·보류 상태](../docs/REPORT_WORKFLOW_TRANSITION_PLAN.md)

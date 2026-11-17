@@ -21,6 +21,18 @@ function positive(v: unknown) { if (!Number.isSafeInteger(v) || Number(v) < 1) t
 function category(v: unknown) { if (v !== 'fault_knowledge' && v !== 'maintenance_knowledge') throw new InvalidResponse() }
 function unique(values: unknown[]) { if (new Set(values).size !== values.length) throw new InvalidResponse() }
 
+export function validateMaterials(value: unknown) {
+  const cards = list(value).map(object)
+  unique(cards.map(c => c.match_id)); unique(cards.map(c => c.knowledge_id))
+  for (const c of cards) {
+    keys(c, ['match_id', 'knowledge_id', 'knowledge_version', 'title', 'summary_text', 'material_kind', 'review_state', 'source_status', 'applicability_conditions', 'limitations'])
+    for (const k of ['match_id', 'knowledge_id', 'title', 'summary_text']) text(c[k])
+    positive(c.knowledge_version); texts(c.applicability_conditions)
+    if (!texts(c.limitations).length || c.material_kind !== 'synthetic_validation' || c.review_state !== 'synthetic_only' || c.source_status !== 'not_applicable') throw new InvalidResponse()
+  }
+  return cards
+}
+
 export function validateSearch(snapshot: Obj, summary: Obj | undefined, catalog: unknown) {
   const browse = snapshot.browse === true
   if ('browse' in snapshot && !browse) throw new InvalidResponse()
@@ -39,14 +51,7 @@ export function validateSearch(snapshot: Obj, summary: Obj | undefined, catalog:
       const safety = object(input.safety); keys(safety, ['safety_concern', 'immediate_risk_concern'])
       if (!['clear', 'observed', 'unknown'].includes(String(safety.safety_concern)) || typeof safety.immediate_risk_concern !== 'boolean') throw new InvalidResponse()
     } else if (browse) throw new InvalidResponse()
-    cards = list(search.cards).map(object)
-    unique(cards.map(c => c.match_id)); unique(cards.map(c => c.knowledge_id))
-    for (const c of cards) {
-      keys(c, ['match_id', 'knowledge_id', 'knowledge_version', 'title', 'summary_text', 'material_kind', 'review_state', 'source_status', 'applicability_conditions', 'limitations'])
-      for (const k of ['match_id', 'knowledge_id', 'title', 'summary_text']) text(c[k])
-      positive(c.knowledge_version); texts(c.applicability_conditions)
-      if (!texts(c.limitations).length || c.material_kind !== 'synthetic_validation' || c.review_state !== 'synthetic_only' || c.source_status !== 'not_applicable') throw new InvalidResponse()
-    }
+    cards = validateMaterials(search.cards)
   }
   const selections = snapshot.selections === undefined ? [] : list(snapshot.selections).map(object)
   if (browse && selections.length) throw new InvalidResponse()

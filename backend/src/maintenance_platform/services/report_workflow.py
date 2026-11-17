@@ -10,7 +10,7 @@ from datetime import timedelta
 from maintenance_platform.contracts.domain import SessionContext
 from maintenance_platform.contracts.enums import FlowCode, ScreenCode
 from maintenance_platform.contracts.report_workflow import (
-    DraftReview, MaterialSearch, ReportDocument, ReportIntakeAnalysis, ReportIssue, ReportRequest, ReportResponse,
+    DraftReview, GuidedReport, MaterialSearch, ReportDocument, ReportIntakeAnalysis, ReportIssue, ReportRequest, ReportResponse,
     ReportSnapshot, ReportSummary,
 )
 from maintenance_platform.rules.policy import (
@@ -25,6 +25,7 @@ from maintenance_platform.store.memory import (
 from .session_service import COPY_VERSION, SessionService
 from .report_search import ReportSearchService, SearchFault
 from .report_intake import infer_intake
+from .guided_report import GuidedReportService
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,6 +49,7 @@ class ReportWorkflowService:
     def __init__(self, business: SessionService, adapter=None, *, search_assistance_enabled: bool = True):
         self.business = business
         self.search = ReportSearchService(business, adapter)
+        self.guided = GuidedReportService(business, adapter)
         self.search_assistance_enabled = search_assistance_enabled
         self.intake_enabled = adapter is not None and not isinstance(adapter, UnavailableAdapter)
 
@@ -67,7 +69,8 @@ class ReportWorkflowService:
                 state_code="N-01", policy_version=POLICY_VERSION,
                 copy_version=COPY_VERSION, knowledge_catalog_version=self.business.repository.catalog_version,
             )
-            session = MemorySession(context=context, workflow_contract="report-v1", report_workflow=ReportSessionData(browse=browse))
+            session = MemorySession(context=context, workflow_contract="report-v1",
+                report_workflow=ReportSessionData(browse=browse, guided=GuidedReport() if request.mode == "guided" else None))
             return session, self._response(session, request)
 
         try:
@@ -86,6 +89,9 @@ class ReportWorkflowService:
             result = self.business.store.transact(request.session_id, now=self.business.clock(),
                 callback=lambda session: self._transaction(session, request))
             snapshot = result.response.snapshot
+            if (request.operation in {"begin_guided_report", "answer_guided_report"} and not result.response.replayed
+                    and snapshot and snapshot.guided and snapshot.guided.stage in {"analyzing", "finding"}):
+                return self._infer_guided(request, result.response.version, snapshot.guided)
             if (request.operation == "analyze_report_intake" and not result.response.replayed and
                     snapshot and snapshot.intake and snapshot.intake.status == "pending"):
                 return self._infer_intake(request, result.response.version, result.response.session.last_activity_at)
@@ -131,6 +137,12 @@ class ReportWorkflowService:
         actions = ["sync_session_state", "end_session"]
         if session.context.state_code.startswith("B-"):
             return [*actions, "restart_after_hold"]
+        if data.guided is not None:
+            operation = {"intake": "begin_guided_report", "question": "answer_guided_report",
+                         "candidates": "compose_guided_draft", "draft": "update_guided_author"}.get(data.guided.stage)
+            return [*actions, operation] if operation else actions
+        if data.browse:
+            actions.append("lookup_materials")
         if not data.browse:
             actions.append("update_report")
         if self.intake_enabled and not data.browse and data.record is None and not data.intake_attempted:
@@ -171,7 +183,8 @@ class ReportWorkflowService:
                 selections=data.selections or None, evidence_selection_refs=[s.selection_id for s in data.selections],
                 assistance=data.assistance, browse=True if data.browse else None,
                 intake=data.intake if data.record is None else None,
-                material_review_pending=True if data.material_review_pending else None)
+                material_review_pending=True if data.material_review_pending else None,
+                guided=data.guided, lookup=data.lookup)
         return ReportResponse(request_id=request.request_id, outcome=outcome,
             state_code=session.context.state_code, session=session.context, version=data.version,
             allowed_operations=self._allowed(session), snapshot=snapshot,
@@ -206,7 +219,8 @@ class ReportWorkflowService:
         if error is not None:
             return error, False
         data = session.report_workflow
-        if self.search.refresh(session):
+        search_changed = self.search.refresh(session)
+        if self.guided.refresh(session) or search_changed:
             data.version += 1
             for old in data.receipts.values():
                 old.response = None
@@ -237,9 +251,16 @@ class ReportWorkflowService:
         evaluation = self._screen(screening) if screening is not None else None
         if request.narrative is not None:
             safety = request.intake_safety
-            evaluation = evaluate_policy(PolicyRequest(text_fields=(PolicyText("narrative", request.narrative),),
+            texts = (PolicyText("narrative", request.narrative),)
+            if request.operation == "answer_guided_report":
+                texts = (PolicyText("observation", data.guided.observation), *texts)
+            evaluation = evaluate_policy(PolicyRequest(text_fields=texts,
                 safety_concern=safety.safety_concern if safety else SafetyConcern.UNKNOWN,
                 immediate_risk_concern=safety.immediate_risk_concern if safety else False))
+        elif request.lookup_query or (request.author_role and request.author_role.strip()):
+            field = "lookup_query" if request.lookup_query else "author_role"
+            evaluation = evaluate_policy(PolicyRequest(text_fields=(PolicyText(field, getattr(request, field)),),
+                                                       safety_concern=SafetyConcern.UNKNOWN))
         if evaluation is not None:
             if evaluation.external_result == PolicyExternalResult.REENTRY_REQUIRED:
                 # Do not commit the rejected record, even partly, or cache its values.
@@ -252,6 +273,9 @@ class ReportWorkflowService:
                 data.record = data.summary = data.draft = data.review = None
                 self.search.clear(data)
                 self._clear_intake(data)
+                data.lookup = None
+                if data.guided is not None:
+                    data.guided = GuidedReport()
                 session.context = session.context.model_copy(update={"state_code": evaluation.decision_code.value})
                 outcome, disposition = "blocked", "discarded"
         if outcome != "blocked":
@@ -332,6 +356,7 @@ class ReportWorkflowService:
                 raise SearchFault("STALE_DRAFT")
             data.review = DraftReview(draft_id=data.draft.draft_id, draft_version=data.draft.draft_version)
         elif request.operation == "search_materials":
+            data.lookup = None
             self.search.search(session, request.search)
         elif request.operation == "select_material":
             self.search.select(session, request)
@@ -345,6 +370,7 @@ class ReportWorkflowService:
         elif request.operation == "discard_search_assistance":
             data.assistance = None
         elif request.operation == "apply_search_assistance":
+            data.lookup = None
             self.search.apply(session, request)
         elif request.operation == "analyze_report_intake":
             data.intake = ReportIntakeAnalysis(status="pending", source=request.narrative)
@@ -360,6 +386,50 @@ class ReportWorkflowService:
             accepted = {selection.match_id for selection in data.selections}
             data.search = data.search.model_copy(update={"cards": [card for card in data.search.cards if card.match_id in accepted]})
             data.material_review_pending = False
+        elif request.operation == "lookup_materials":
+            self.search.clear(data)
+            data.lookup = self.guided.lookup(request.lookup_query)
+            session.context = session.context.model_copy(update={"knowledge_catalog_version": data.lookup.catalog_version})
+        elif request.operation == "begin_guided_report":
+            data.guided = GuidedReport(stage="analyzing", observation=request.narrative)
+        elif request.operation == "answer_guided_report":
+            data.guided = data.guided.model_copy(update={"stage": "finding", "answer": request.narrative})
+        elif request.operation == "compose_guided_draft":
+            data.guided = self.guided.compose(data.guided, request.material_decisions)
+            session.context = session.context.model_copy(update={"current_screen": ScreenCode.SC_07})
+        elif request.operation == "update_guided_author":
+            data.guided = data.guided.model_copy(update={"author_role": request.author_role.strip() or None})
+
+    def _infer_guided(self, request, version, pending):
+        def current(session):
+            data = session.report_workflow
+            return data is not None and data.version == version and data.guided == pending
+
+        def cancelled():
+            try:
+                return self.business.store.transact(request.session_id, now=self.business.clock(),
+                    callback=lambda session: (not current(session), False))
+            except (SessionExpired, SessionUnavailable):
+                return True
+
+        output = self.guided.find(pending, cancelled)
+
+        def publish(session):
+            if not current(session):
+                return self._conflict(session, request, "STALE_GUIDED_REPORT"), False
+            session.report_workflow.guided = output
+            self.guided.refresh(session)
+            committed = session.report_workflow.guided
+            question = committed.stage == "question"
+            session.context = session.context.model_copy(update={"state_code": "E-01" if question else "N-03",
+                "current_screen": ScreenCode.SC_03 if question else ScreenCode.SC_06,
+                "knowledge_catalog_version": self.business.repository.catalog_version})
+            self._touch(session)
+            response = self._response(session, request, outcome="needs_input" if question else "completed")
+            session.report_workflow.receipts[request.request_id].response = response.model_copy(deep=True)
+            return ReportResult(response), True
+
+        return self.business.store.transact(request.session_id, now=self.business.clock(), callback=publish)
 
     @staticmethod
     def _clear_intake(data):

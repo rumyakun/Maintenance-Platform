@@ -22,7 +22,7 @@ export async function answer(form: Page | Locator, label: string, resolution: st
   if (value !== undefined) await form.getByLabel(label, { exact: true }).fill(value)
 }
 export async function enterReportBasics(page: Page, description = '가상 보고 기록: 표시 변화') {
-  await page.goto('/')
+  await page.goto('/legacy.html?report')
   await startReport(page)
   if (process.env.MAINTENANCE_REPORT_SEARCH_E2E === '1') await page.getByRole('button', { name: '항목별로 직접 입력' }).click()
   await page.getByLabel('현장 위험 징후', { exact: true }).selectOption('clear')
