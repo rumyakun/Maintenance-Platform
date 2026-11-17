@@ -10,7 +10,7 @@
 1. 같은 프로젝트에서 [AGENTS.md](../AGENTS.md)를 읽고 지정된 순서대로 프로젝트 기준서 → 단계 계획 → 현재 상태 → 결정 기록을 확인한다.
 2. 이 문서와 보고 명세를 읽는다. 현재 브랜치·작업 트리·기존 사용자 변경사항을 확인하고 보존한다. 다른 브랜치나 작업 공간이면 기록된 브랜치와 파일 상태의 차이를 먼저 확인한다.
 3. 일반 앱 시작 화면에서 ‘보고 초안 작성’ → 안전 안내 → 이상 현상 입력 → 필요할 때 질문 하나 → 후보 채택·폐기 → 초안을 확인한다. 작성자 역할은 초안에서 추가한다. ‘근거 자료 검색’은 검색어 한 칸으로 시작한다. 모델을 사용할 수 없으면 이상 현상으로 카탈로그를 검색한다.
-4. 일반 앱 화면은 [GuidedReportApp](../frontend/src/report/GuidedReportApp.tsx), API는 [근거 선별 서비스](../backend/src/maintenance_platform/services/guided_report.py)와 [보고 서비스](../backend/src/maintenance_platform/services/report_workflow.py)에 있다. 예전 구조화 보고는 Vite의 `/legacy.html?report`에서 회귀 검증하며 발표용 시작 화면은 전용 실행기를 사용한다.
+4. 일반 앱과 발표용 데모는 [GuidedReportApp](../frontend/src/report/GuidedReportApp.tsx)을 공유한다. API는 [근거 선별 서비스](../backend/src/maintenance_platform/services/guided_report.py)와 [보고 서비스](../backend/src/maintenance_platform/services/report_workflow.py)에 있다. 예전 구조화 보고는 Vite의 `/legacy.html?report`에서 회귀 검증한다. 발표용 모의 추론과 공개 참고자료는 [전용 실행 안내](./phase-09-deployment/PRESENTATION_DEMO_GUIDE.md)를 따른다.
 5. 로컬 실행은 [데모 안내](./phase-09-deployment/LOCAL_DEMO_GUIDE.md)를 따른다. 모의 흐름은 `frontend`에서 `pnpm run build` 다음 `pnpm exec playwright test --config=playwright.report-search.config.ts guided-report.spec.ts`로 확인한다. [인수 검사](../frontend/e2e/guided-report.spec.ts)와 [현재 상태](./CURRENT_STATUS.md)에 검증 범위가 있다.
 6. 실제 로컬 EXAONE의 질문 적절성·자료 제안 품질과 응답 시간 확인이 남아 있다. 실제 호출은 0회이며 평가 범위와 호출 한도는 별도 승인 대상이다.
 

@@ -9,11 +9,9 @@
 다음 세션에서는 `AGENTS.md`에 지정된 필수 문서를 먼저 읽고 [다음 세션 안내](./docs/REPORT_WORKFLOW_TRANSITION_PLAN.md)와 [현재 진행 상태](./docs/CURRENT_STATUS.md)를 확인하세요.
 
 - 일반 실행은 `Start-Demo.cmd`입니다. 기존 로컬 EXAONE 구성과 승인된 호출 한도를 사용할 때는 `Start-Demo.cmd --live-llm`로 실행합니다. [로컬 데모 안내](./docs/phase-09-deployment/LOCAL_DEMO_GUIDE.md)
-- 발표용 실행은 `Start-Presentation-Demo.cmd`입니다. 차압 사례와 선택적 검색 보조를 시연합니다. [발표용 데모 안내](./docs/phase-09-deployment/PRESENTATION_DEMO_GUIDE.md)
+- 발표용 실행은 `Start-Presentation-Demo.cmd`입니다. [발표 화면](http://127.0.0.1:8082/)에서 일반 앱과 같은 간결한 보고·검색 흐름, 차압 가상 예시, MAIB와 제조사의 공개 참고자료 5건을 확인할 수 있습니다. 기본값은 모의 추론입니다. [발표용 데모 안내](./docs/phase-09-deployment/PRESENTATION_DEMO_GUIDE.md)
 
 ## 이전 구현·평가 이력
-
-2026-11-16 **발표용 데모**는 `Start-Presentation-Demo.cmd`로 실행하고 `http://127.0.0.1:8082/`에서 엽니다. 차압 표시 변화 사례 하나로 보고 작성과 LLM 검색 보조의 역할을 시연하며, MAIB와 제조사의 공개 원문 참고자료 5건을 보여 줍니다. 기본 실행은 모의 추론입니다. [발표 순서와 실제 EXAONE 실행 옵션](./docs/phase-09-deployment/PRESENTATION_DEMO_GUIDE.md)을 참조하세요.
 
 2026-11-06 **9-1 이 PC의 데모 서버 준비**: `Start-Demo.cmd`로 Docker 없이 화면과 API를 `http://127.0.0.1:8080/`에서 함께 실행합니다. 네트워크 모드와 회사 밖 접속에 필요한 VPN/전산팀 설정은 [로컬 데모 안내](./docs/phase-09-deployment/LOCAL_DEMO_GUIDE.md)를 따릅니다. 준비·로컬 검증 범위이며 회사 밖 접속 완료는 아닙니다. LLM은 데모에서 비활성화하고 가상 자료 2건을 유지합니다. 아래는 이전 단계의 완료·보류 이력입니다.
 

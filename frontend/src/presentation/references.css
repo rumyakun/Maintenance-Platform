@@ -1,3 +1,4 @@
+.presentation-mode { display: block; margin-top: 4px; color: var(--muted); }
 .presentation-references { margin-top: 24px; }
 .presentation-references > p { color: var(--muted); }
 .presentation-reference-list { margin-bottom: 16px; }
@@ -6,7 +7,7 @@
 .presentation-reference > summary { padding: 16px 0; color: var(--navy); cursor: pointer; }
 .presentation-reference > summary > span { color: var(--teal); font-size: 12px; }
 .presentation-reference > summary > strong { display: block; margin: 5px 0 0 17px; }
-.presentation-reference-details { padding: 0 17px 18px; line-height: 1.7; }
+.presentation-reference-details { padding: 0 17px 18px; line-height: 1.7; overflow-wrap: anywhere; }
 .presentation-reference-details dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 13px; }
 .presentation-reference-details dt { font-weight: 700; }
 .presentation-reference-details dd { margin: 0; }

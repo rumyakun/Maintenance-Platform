@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import type { Category, SearchConditions } from '../report/searchContracts'
 import './references.css'
 
 type PublicReference = {
@@ -10,7 +9,6 @@ type PublicReference = {
   summary: string
   limitation: string
   href: string
-  category: Category
   keywords: string[]
   linkLabel?: string
   linkHint?: string
@@ -26,7 +24,6 @@ const references: PublicReference[] = [
     summary: '소형 연안 여객선에서 추진기관 과열이 기록됐다. 사례집은 해수 스트레이너에 쌓인 이물질 때문에 엔진으로 가는 냉각수가 줄었다고 설명한다.',
     limitation: '이 사건에는 차압 수치나 정상 범위가 제시되지 않는다. 발표 사례의 차압 표시 변화만으로 같은 원인을 판단할 수 없다.',
     href: 'https://assets.publishing.service.gov.uk/media/642aa9107de82b0012313468/2023-SD1-SafetyDigest.pdf#page=6',
-    category: 'fault_knowledge',
     keywords: ['차압', '압력', '스트레이너', '막힘', '이물질', '부유물', '유량', '냉각수', '온도', '과열'],
     attribution: '© Crown copyright 2023 · Marine Accident Investigation Branch',
   },
@@ -40,7 +37,6 @@ const references: PublicReference[] = [
     href: 'https://www.gov.uk/maib-reports',
     linkLabel: 'MAIB 공식 보고서 검색 열기',
     linkHint: '사고일 2008년 6월 29일로 좁혀 Warrenpoint Harbour의 보고서 5/2009를 찾을 수 있습니다.',
-    category: 'fault_knowledge',
     keywords: ['차압', '압력', '스트레이너', '막힘', '냉각수', '유량', '경보', '펌프', '과열'],
   },
   {
@@ -51,7 +47,6 @@ const references: PublicReference[] = [
     summary: '기관실 침수 후 조사에서 해수 스트레이너 덮개를 고정하는 부재가 파손되고 덮개가 제 위치에서 벗어난 상태가 확인됐다.',
     limitation: '체결부 손상과 침수 사례에 해당한다. 막힘이나 차압 표시 변화의 근거로 적용할 수 없다.',
     href: 'https://assets.publishing.service.gov.uk/media/5e81dcd5e90e0706f38966fe/1995-SD3-MAIBSafetyDigest.pdf#page=12',
-    category: 'fault_knowledge',
     keywords: ['스트레이너', '덮개', '이탈', '침수', '누수', '체결', '파손'],
   },
   {
@@ -62,7 +57,6 @@ const references: PublicReference[] = [
     summary: '제조사는 0594 모델이 여과 바스켓 두 개와 제품에 내장된 밸브로 구성된다고 설명한다.',
     limitation: '0594 모델에 한정된 구조 설명이다. 발표 사례의 설치 모델·배관이나 다른 제품의 차압 기준을 확인해 주지 않는다.',
     href: 'https://www.perko.com/catalog/underwater_hardware/41/duplex_intake_water_strainer/',
-    category: 'maintenance_knowledge',
     keywords: ['스트레이너', '복식', '구조', '제조사', '바스켓', '0594', 'perko'],
   },
   {
@@ -73,7 +67,6 @@ const references: PublicReference[] = [
     summary: '제조사는 932 시리즈를 계통의 흡입 측에 설치하는 복식 스트레이너로 소개하며 제품 중앙에 밸브가 배치된 구성을 설명한다.',
     limitation: '932 시리즈의 제품 설명이다. 실제 설치 모델과 배관이 확인되어야 현장에서 참고할 수 있다.',
     href: 'https://www.groco.net/products/raw-water-strainers/basket-strainer/932-duplex-series',
-    category: 'maintenance_knowledge',
     keywords: ['스트레이너', '복식', '구조', '제조사', '흡입', '932', 'groco'],
   },
 ]
@@ -91,20 +84,26 @@ function ReferenceCard({ reference }: { reference: PublicReference }) {
   </details>
 }
 
-export function PublicReferences({ conditions }: { conditions?: SearchConditions }) {
+function normalize(value: string) {
+  return value.normalize('NFKC').trim().toLowerCase()
+}
+
+export function PublicReferences({ query }: { query?: string }) {
   const [showAll, setShowAll] = useState(false)
-  const terms = conditions?.terms.map(term => term.normalize('NFKC').toLowerCase()) ?? []
-  const results = conditions && !showAll
-    ? references.filter(reference => reference.category === conditions.category &&
-        terms.some(term => reference.keywords.some(keyword => term.includes(keyword))))
-    : references
-  return <section className="rf-card presentation-references" aria-label="공개 참고자료">
+  const text = normalize(query ?? '')
+  const terms = text.split(/\s+/)
+  const matches = text ? references.filter(({ title, source, keywords }) => {
+    const searchable = normalize([title, source, ...keywords].join(' '))
+    return terms.every(term => searchable.includes(term)) || keywords.some(keyword => text.includes(keyword))
+  }) : references
+  const results = showAll ? references : matches
+  return <section className="rf-compact-card presentation-references" aria-label="공개 참고자료">
     <h2>공개 참고자료 · {results.length}건</h2>
     <p>발표용으로 정리한 공개 원문 요약입니다. 기관 분야 전문가 검토 전이며, 원문 위치와 적용 제한을 함께 표시합니다.</p>
-    {conditions && <p className="rf-hint">보고 초안의 자료 연결은 가상 검증자료에서 시연할 수 있습니다.</p>}
+    <p className="rf-hint">보고 초안의 채택 대상은 가상 검증자료입니다.</p>
     {!results.length && <p>현재 검색어에 연결된 공개 참고자료가 없습니다.</p>}
     <div className="presentation-reference-list">{results.map(reference => <ReferenceCard key={reference.source} reference={reference} />)}</div>
-    {conditions && <button type="button" className="button button--secondary" onClick={() => setShowAll(!showAll)}>
+    {matches.length < references.length && <button type="button" className="button button--secondary" onClick={() => setShowAll(!showAll)}>
       {showAll ? '검색어 관련 자료만 보기' : `공개 참고자료 전체 ${references.length}건 보기`}
     </button>}
   </section>

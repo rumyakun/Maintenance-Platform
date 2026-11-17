@@ -9,6 +9,7 @@ from typing import get_args
 from maintenance_platform.contracts.report_workflow import GuidedQuestion, MaterialLookup
 from maintenance_platform.interpretation.service import UnavailableAdapter
 from maintenance_platform.interpretation.source_rules import OutputFault, strict_json
+from maintenance_platform.knowledge import SyntheticKnowledgeRecord
 
 from .report_search import ReportSearchService, SearchFault
 
@@ -30,6 +31,15 @@ PROMPT = (
 )
 
 
+def matching_catalog_ids(records: dict[str, SyntheticKnowledgeRecord], text: str) -> list[str]:
+    query = " ".join(text.casefold().split())
+    tokens = {token for token in re.findall(r"[\w]+", query) if len(token) >= 2}
+    return [key for key, item in records.items()
+            if any(term.casefold() in query for term in item.keywords)
+            or query in item.title.casefold()
+            or tokens.intersection(item.title.casefold().split())][:16]
+
+
 class GuidedReportService:
     def __init__(self, business, adapter):
         self.business = business
@@ -42,19 +52,10 @@ class GuidedReportService:
     def _cards(self, records, ids):
         return [ReportSearchService.material(records[key], self.business.id_factory("report-match")) for key in ids]
 
-    @staticmethod
-    def _matches(records, text):
-        query = " ".join(text.casefold().split())
-        tokens = {token for token in re.findall(r"[\w]+", query) if len(token) >= 2}
-        return [key for key, item in records.items()
-                if any(term.casefold() in query for term in item.keywords)
-                or query in item.title.casefold()
-                or tokens.intersection(item.title.casefold().split())][:16]
-
     def lookup(self, query):
         version = self.business.repository.catalog_version
         records = self._catalog()
-        return MaterialLookup(query=query, catalog_version=version, cards=self._cards(records, self._matches(records, query)))
+        return MaterialLookup(query=query, catalog_version=version, cards=self._cards(records, matching_catalog_ids(records, query)))
 
     def find(self, guided, cancelled):
         version = self.business.repository.catalog_version
@@ -62,13 +63,13 @@ class GuidedReportService:
         allow_question = guided.stage == "analyzing"
         context = " ".join(value for value in (guided.observation, guided.answer) if value)
         if not self.adapter or isinstance(self.adapter, UnavailableAdapter) or not catalog:
-            question, ids, model_used = None, self._matches(catalog, context), False
+            question, ids, model_used = None, matching_catalog_ids(catalog, context), False
         else:
             try:
                 question, ids = self._infer(guided, catalog, allow_question, cancelled)
                 model_used = True
             except (OutputFault, UnicodeError):
-                question, ids, model_used = None, self._matches(catalog, context), False
+                question, ids, model_used = None, matching_catalog_ids(catalog, context), False
         if question:
             return guided.model_copy(update={"stage": "question", "question": question, "model_used": model_used})
         return guided.model_copy(update={"stage": "candidates", "catalog_version": version,

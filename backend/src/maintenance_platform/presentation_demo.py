@@ -10,18 +10,26 @@ from maintenance_platform.app import create_app
 from maintenance_platform.demo import mount_demo_ui
 from maintenance_platform.interpretation.runtime import ExaoneAdapter
 from maintenance_platform.interpretation.service import RuntimeFault
+from maintenance_platform.knowledge import KnowledgeRepository
 from maintenance_platform.services import SessionService
+from maintenance_platform.services.guided_report import matching_catalog_ids
 
 PRESENTATION_DIST = Path(__file__).resolve().parents[3] / "frontend" / "presentation" / "dist"
 
 
-class SimulatedSearchAdapter:
-    """Select the first supported source segment per field for a repeatable demo."""
+class SimulatedPresentationAdapter:
+    """Simulate the guided model with the demo's synthetic catalog."""
+
+    def __init__(self, repository: KnowledgeRepository) -> None:
+        self.repository = repository
 
     def generate(self, *, messages, schema, cancelled):
         if cancelled():
             raise RuntimeFault("RUNTIME_CANCELLED")
-        if json.loads(messages[-1]["content"]).get("target") != "search_conditions":
+        payload = json.loads(messages[-1]["content"])
+        if "allow_question" in payload:
+            return self._guided(payload)
+        if payload.get("target") != "search_conditions":
             raise RuntimeFault("MODEL_NOT_CONFIGURED")
         choices = schema["properties"]["candidates"]["items"].get("oneOf", [])
         candidates = []
@@ -30,9 +38,22 @@ class SimulatedSearchAdapter:
             candidates.append({"field": fields["field"]["const"], "claim_id": fields["claim_id"]["enum"][0]})
         return json.dumps({"candidates": candidates})
 
+    def _guided(self, payload):
+        allowed_ids = {item["id"] for item in payload["catalog"]}
+        catalog = {item.knowledge_id: item for item in self.repository.list_active()
+                   if item.knowledge_id in allowed_ids}
+        context = " ".join(filter(None, (payload["observation"], payload["answer"])))
+        ids = matching_catalog_ids(catalog, context)
+        ask_operating_state = payload["allow_question"] and any(
+            "differential_pressure_fluctuating" in catalog[key].phenomenon_scope for key in ids
+        )
+        return json.dumps({"question": "operating_state" if ask_operating_state else "none", "catalog_ids": ids})
+
 
 def create_presentation_app(frontend_dist: Path = PRESENTATION_DIST, *, live_adapter: ExaoneAdapter | None = None) -> FastAPI:
-    application = create_app(service=SessionService(), interpretation_adapter=live_adapter or SimulatedSearchAdapter())
+    service = SessionService()
+    adapter = live_adapter or SimulatedPresentationAdapter(service.repository)
+    application = create_app(service=service, interpretation_adapter=adapter)
 
     @application.middleware("http")
     async def report_api_only(request: Request, call_next):

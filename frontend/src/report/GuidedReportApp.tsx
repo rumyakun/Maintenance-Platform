@@ -1,10 +1,18 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { ReportAdapter } from './adapter'
 import { guidedQuestions, type GuidedReport, type MaterialDecision, type MaterialLookup } from './contracts'
 import { ReportSafetyNotice } from './ReportSafetyNotice'
 import { UrgentHandoff } from './UrgentHandoff'
 import type { Material } from './searchContracts'
 import './report.css'
+
+type PublicReferenceView = (query?: string) => ReactNode
+
+type Presentation = {
+  simulated: boolean
+  sampleObservation: string
+  renderPublicReferences: PublicReferenceView
+}
 
 function MaterialDetails({ card }: { card: Material }) {
   return <details className="rf-compact-details">
@@ -15,14 +23,16 @@ function MaterialDetails({ card }: { card: Material }) {
   </details>
 }
 
-function EvidenceChoices({ guided, disabled, onSubmit }: {
-  guided: GuidedReport; disabled: boolean; onSubmit: (decisions: MaterialDecision[]) => void
+function EvidenceChoices({ guided, disabled, simulated, onSubmit }: {
+  guided: GuidedReport; disabled: boolean; simulated?: boolean; onSubmit: (decisions: MaterialDecision[]) => void
 }) {
   const [choices, setChoices] = useState<Record<string, MaterialDecision['decision']>>({})
   const reviewed = guided.cards.every(card => choices[card.match_id])
   return <>
     <h1 data-report-title tabIndex={-1}>근거 후보</h1>
-    <p className="rf-compact-data">{guided.model_used ? 'AI가 찾은 가상 검증자료' : '일반 검색으로 찾은 가상 검증자료'}</p>
+    <p className="rf-compact-data">{guided.model_used
+      ? `${simulated ? '모의 추론으로' : 'AI가'} 찾은 가상 검증자료`
+      : '일반 검색으로 찾은 가상 검증자료'}</p>
     {!guided.cards.length && <p className="rf-empty">관련 자료를 찾지 못했습니다. 자료 없이 초안을 만들 수 있습니다.</p>}
     {guided.cards.map(card => <article className="rf-compact-card" aria-label={card.title} key={card.match_id}>
       <h2>{card.title}</h2><p>{card.summary_text}</p>
@@ -69,7 +79,9 @@ function GuidedDraft({ guided, disabled, onAuthor }: { guided: GuidedReport; dis
   </>
 }
 
-function Lookup({ result, disabled, onSubmit }: { result?: MaterialLookup; disabled: boolean; onSubmit: (query: string) => void }) {
+function Lookup({ result, disabled, renderPublicReferences, onSubmit }: {
+  result?: MaterialLookup; disabled: boolean; renderPublicReferences?: PublicReferenceView; onSubmit: (query: string) => void
+}) {
   const [query, setQuery] = useState(result?.query ?? '')
   return <>
     <h1 data-report-title tabIndex={-1}>근거 자료 검색</h1>
@@ -80,16 +92,17 @@ function Lookup({ result, disabled, onSubmit }: { result?: MaterialLookup; disab
     </form>
     {result && <section aria-label="검색 결과">
       <p className="rf-compact-data" role="status">‘{result.query}’ 검색 결과 · 가상 검증자료 {result.cards.length}건</p>
-      {!result.cards.length && <p className="rf-empty">검색어와 일치하는 자료가 없습니다.</p>}
+      {!result.cards.length && <p className="rf-empty">검색어와 일치하는 가상 검증자료가 없습니다.</p>}
       {result.cards.map(card => <article className="rf-compact-card" key={card.match_id}>
         <h2>{card.title}</h2><p>{card.summary_text}</p><MaterialDetails card={card} />
       </article>)}
     </section>}
+    {renderPublicReferences?.(result?.query)}
   </>
 }
 
-function ObservationInput({ question, disabled, onSubmit }: {
-  question?: string; disabled: boolean; onSubmit: (value?: string) => void
+function ObservationInput({ question, sample, disabled, onSubmit }: {
+  question?: string; sample?: string; disabled: boolean; onSubmit: (value?: string) => void
 }) {
   const [value, setValue] = useState('')
   return <>
@@ -104,6 +117,7 @@ function ObservationInput({ question, disabled, onSubmit }: {
           {question ? '답변하고 근거 찾기' : '근거 찾기'}
         </button>
         {question && <button className="button button--secondary" type="button" disabled={disabled} onClick={() => onSubmit()}>모르겠어요</button>}
+        {sample && <button className="button button--secondary" type="button" disabled={disabled} onClick={() => setValue(sample)}>가상 예시 입력</button>}
       </div>
     </form>
   </>
@@ -115,7 +129,7 @@ const holdMessages: Record<string, string> = {
   'B-03': '해수 냉각 스트레이너와 직접 관련된 상황과 자료를 지원합니다.',
 }
 
-export function GuidedReportApp() {
+export function GuidedReportApp({ presentation }: { presentation?: Presentation }) {
   const [adapter] = useState(() => new ReportAdapter())
   const state = useSyncExternalStore(adapter.subscribe, adapter.getState)
   const notice = useRef<HTMLDialogElement>(null)
@@ -143,7 +157,10 @@ export function GuidedReportApp() {
   return <div className="report-shell rf-kiosk">
     <a className="skip-link" href="#report-main">본문으로 바로가기</a>
     <header className="rf-kiosk-header rf-compact-header">
-      <strong>Strainer Compass</strong>
+      <div>
+        <strong>Strainer Compass</strong>
+        {presentation && <small className="presentation-mode">발표용 데모 · {presentation.simulated ? '모의 추론' : '로컬 EXAONE'}</small>}
+      </div>
       {hasSession && <button className="button button--ghost" disabled={!adapter.can('end_session')} onClick={end}>종료하고 입력 폐기</button>}
     </header>
     <main id="report-main" ref={title} className={home ? 'rf-kiosk-main' : 'rf-compact-main'} aria-busy={busy || pending}>
@@ -167,13 +184,18 @@ export function GuidedReportApp() {
           <p className="rf-alert" role="alert">{hold}</p>
           {response?.state_code === 'B-01' && <UrgentHandoff lines={state.handoff ?? []} />}
         </> : snapshot?.browse ? <Lookup result={snapshot.lookup} disabled={!adapter.can('lookup_materials')}
+          renderPublicReferences={presentation?.renderPublicReferences}
           onSubmit={lookup_query => { void adapter.perform('lookup_materials', { lookup_query }) }} />
           : guided?.stage === 'intake' ? <ObservationInput key="intake" disabled={!adapter.can('begin_guided_report')}
+            sample={presentation?.sampleObservation}
             onSubmit={narrative => { void adapter.perform('begin_guided_report', { narrative }) }} />
           : guided?.stage === 'question' && guided.question ? <ObservationInput key="answer" disabled={!adapter.can('answer_guided_report')}
             question={guidedQuestions[guided.question]} onSubmit={narrative => { void adapter.perform('answer_guided_report', { narrative }) }} />
-          : guided?.stage === 'candidates' ? <EvidenceChoices guided={guided} disabled={!adapter.can('compose_guided_draft')}
-            onSubmit={material_decisions => { void adapter.perform('compose_guided_draft', { material_decisions }) }} />
+          : guided?.stage === 'candidates' ? <>
+            <EvidenceChoices guided={guided} simulated={presentation?.simulated} disabled={!adapter.can('compose_guided_draft')}
+              onSubmit={material_decisions => { void adapter.perform('compose_guided_draft', { material_decisions }) }} />
+            {presentation?.renderPublicReferences([guided.observation, guided.answer].filter(Boolean).join(' '))}
+          </>
           : guided?.stage === 'draft' ? <GuidedDraft guided={guided} disabled={!adapter.can('update_guided_author')}
             onAuthor={author_role => { void adapter.perform('update_guided_author', { author_role }) }} />
           : pending ? <h1 data-report-title tabIndex={-1}>근거를 찾고 있습니다</h1>
