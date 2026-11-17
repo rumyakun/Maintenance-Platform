@@ -25,6 +25,7 @@ class ReportSearchService:
     def clear(data):
         data.search = data.assistance = None
         data.selections = []
+        data.material_review_pending = False
 
     @staticmethod
     def invalidate_draft(data):

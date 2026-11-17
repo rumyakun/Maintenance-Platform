@@ -6,7 +6,7 @@ export type Sender = (operation: Operation, body: string) => Promise<{ status: n
 export function createSender(fetcher: typeof fetch = (...args) => fetch(...args)): Sender {
   return async (operation, body) => {
     const suffix = operation === 'start_session' ? 'sessions/start' : operation === 'end_session' ? 'sessions/end' : 'session-operations'
-    const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 25000)
+    const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), operation === 'analyze_report_intake' ? 85000 : 25000)
     try {
       const result = await fetcher(`/api/report-v1/${suffix}`, { method: 'POST', body, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, credentials: 'omit', cache: 'no-store', redirect: 'error', signal: controller.signal })
       if (!result.headers.get('content-type')?.includes('application/json')) throw new InvalidResponse()
@@ -25,7 +25,7 @@ export interface ReportState {
 }
 const empty = (): ReportState => ({ phase: 'idle', response: null, issue: null, canRetry: false, epoch: 0 })
 interface Pending { request: ReportRequest; body: string; generation: number }
-type OperationPayload = Pick<ReportRequest, 'search' | 'assistance_input' | 'assistance_id' | 'reviews' | 'match_id' | 'limitation_acknowledged' | 'selection_id'>
+type OperationPayload = Pick<ReportRequest, 'search' | 'assistance_input' | 'assistance_id' | 'reviews' | 'match_id' | 'limitation_acknowledged' | 'selection_id' | 'narrative' | 'intake_safety' | 'material_decisions'>
 export class ReportAdapter {
   private state = empty()
   private listeners = new Set<() => void>()
@@ -84,12 +84,13 @@ export class ReportAdapter {
         this.pending = null
         this.publish({ ...prior, phase: this.sessionId && request.operation !== 'end_session' ? 'ready' : 'recover', response: request.operation === 'end_session' ? null : prior.response, issue: 'format', canRetry: false }); return
       }
-      if (!response.session || response.version === undefined || (response.handoff_allowed && !request.record)) throw new InvalidResponse()
+      if (!response.session || response.version === undefined || (response.handoff_allowed && !request.record && !request.narrative)) throw new InvalidResponse()
       if (this.version !== null && response.version < this.version) throw new InvalidResponse()
       if (request.expected_version !== undefined && response.version !== request.expected_version + 1) throw new InvalidResponse()
       this.sessionId = response.session.session_id; this.version = response.version; this.pending = null
       if (request.operation === 'discard_search_assistance' && !response.snapshot?.assistance) this.cancelRequested = false
-      const handoff = response.handoff_allowed && request.record ? handoffLines(request.record)
+      const handoff = response.handoff_allowed
+        ? request.record ? handoffLines(request.record) : [{ label: '입력한 상황 설명', text: request.narrative! }]
         : request.operation === 'sync_session_state' && response.state_code === 'B-01' && prior.response?.version === response.version
           ? prior.handoff : undefined
       this.publish({ phase: 'ready', response, issue: null, canRetry: false, epoch: prior.epoch + 1, handoff })
@@ -105,7 +106,12 @@ export class ReportAdapter {
   }
   perform(operation: Exclude<Operation, 'start_session' | 'sync_session_state'>, payload: OperationPayload = {}) {
     const allowed = this.can(operation)
-    return this.exclusive(async () => { if (allowed) await this.send({ ...this.request(operation), ...payload }) })
+    return this.exclusive(async () => {
+      if (!allowed) return
+      const request = this.request(operation)
+      if (operation === 'analyze_report_intake') request.handoff_requested = true
+      await this.send({ ...request, ...payload })
+    })
   }
   assistanceInFlight = () => this.locked && this.pending?.request.operation === 'request_search_assistance'
   async cancelAssistance() {

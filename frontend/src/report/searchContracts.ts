@@ -3,7 +3,7 @@ import { InvalidResponse } from '../api/contracts'
 export type Category = 'fault_knowledge' | 'maintenance_knowledge'
 export interface SearchConditions { question: string; category: Category; terms: string[]; safety: { safety_concern: 'clear' | 'observed' | 'unknown'; immediate_risk_concern: boolean } }
 export interface Material { match_id: string; knowledge_id: string; knowledge_version: number; title: string; summary_text: string; material_kind: 'synthetic_validation'; review_state: 'synthetic_only'; source_status: 'not_applicable'; applicability_conditions: string[]; limitations: string[] }
-export interface MaterialSearch { query_id: string; catalog_version: string; conditions: SearchConditions; summary_id?: string; summary_version?: number; cards: Material[] }
+export interface MaterialSearch { query_id: string; catalog_version: string; conditions?: SearchConditions; summary_id?: string; summary_version?: number; cards: Material[] }
 export interface Selection { selection_id: string; match_id: string; knowledge_version: number; summary_id: string; summary_version: number; limitation_acknowledged: true }
 export interface Candidate { candidate_id: string; field: 'category' | 'search_term'; value: string; start: number; end: number; quote: string }
 export interface Assistance { assistance_id: string; status: 'pending' | 'review_ready' | 'unavailable'; question?: string; candidates: Candidate[]; error_code?: string }
@@ -32,11 +32,13 @@ export function validateSearch(snapshot: Obj, summary: Obj | undefined, catalog:
     text(search.query_id); text(search.catalog_version)
     if (search.catalog_version !== catalog) throw new InvalidResponse()
     if (browse ? search.summary_id !== undefined || search.summary_version !== undefined : !summary?.confirmed || search.summary_id !== summary.summary_id || search.summary_version !== summary.summary_version) throw new InvalidResponse()
-    const input = object(search.conditions); keys(input, ['question', 'category', 'terms', 'safety'])
-    text(input.question); if (Array.from(input.question).length > 1000) throw new InvalidResponse(); category(input.category)
-    const terms = texts(input.terms); unique(terms); if (!terms.length || terms.length > 6) throw new InvalidResponse()
-    const safety = object(input.safety); keys(safety, ['safety_concern', 'immediate_risk_concern'])
-    if (!['clear', 'observed', 'unknown'].includes(String(safety.safety_concern)) || typeof safety.immediate_risk_concern !== 'boolean') throw new InvalidResponse()
+    if (search.conditions !== undefined) {
+      const input = object(search.conditions); keys(input, ['question', 'category', 'terms', 'safety'])
+      text(input.question); if (Array.from(input.question).length > 1000) throw new InvalidResponse(); category(input.category)
+      const terms = texts(input.terms); unique(terms); if (!terms.length || terms.length > 6) throw new InvalidResponse()
+      const safety = object(input.safety); keys(safety, ['safety_concern', 'immediate_risk_concern'])
+      if (!['clear', 'observed', 'unknown'].includes(String(safety.safety_concern)) || typeof safety.immediate_risk_concern !== 'boolean') throw new InvalidResponse()
+    } else if (browse) throw new InvalidResponse()
     cards = list(search.cards).map(object)
     unique(cards.map(c => c.match_id)); unique(cards.map(c => c.knowledge_id))
     for (const c of cards) {

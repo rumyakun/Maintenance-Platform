@@ -47,7 +47,7 @@ test('V5-02 검색 0건·선택 없이 복귀도 기본 보고를 완료', async
 
 test('V5-03 독립 열람에서 환경별 검색 방식과 일반 자료 검색을 확인', async ({ page }, info) => {
   await page.goto('/')
-  await page.getByRole('button', { name: '자료만 찾아보기', exact: true }).click()
+  await page.getByRole('button', { name: '근거 자료 검색', exact: true }).click()
   const candidate = page.getByRole('button', { name: '검색 조건 후보 요청', exact: true })
   if (info.config.metadata.demo === true) {
     await expect(page.getByText('이 환경에서는 LLM 검색 보조가 꺼져 있습니다.', { exact: false })).toBeVisible()
@@ -62,7 +62,7 @@ test('V5-03 독립 열람에서 환경별 검색 방식과 일반 자료 검색�
   await expect(page.getByRole('button', { name: '기록 수정', exact: true })).toHaveCount(0)
   await expect(page.getByRole('region', { name: '공개 참고자료', exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: '종료하고 입력 폐기', exact: true }).click()
-  await expect(page.getByRole('button', { name: '상황보고 작성 시작', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: '보고 초안 작성', exact: true })).toBeVisible()
 })
 
 for (const question of ['가상 연기 발생. 스트레이너 청소 방법 알려줘', '스트레이너 청소 방법 알려줘', '공기압축기 고장 원인']) test(`V5-04 검색 보류: ${question}`, async ({ page }, info) => {
@@ -79,8 +79,8 @@ for (const question of ['가상 연기 발생. 스트레이너 청소 방법 알
   await expect(page.getByRole('button', { name: '가상 자료 검색', exact: true })).toHaveCount(0)
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)
   await page.getByRole('button', { name: '입력을 폐기하고 시작 화면으로' }).click()
-  await expect(page.getByRole('status', { name: '세션 상태' })).toHaveText('진행 중인 세션 없음')
-  await expect(page.getByRole('button', { name: '자료만 찾아보기', exact: true })).toBeVisible()
+  await expect(page.getByText('세션을 종료하고 입력을 폐기했습니다.', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: '근거 자료 검색', exact: true })).toBeVisible()
 })
 
 test('V5-05 선택 응답 유실은 같은 요청 재전달로 중복 없이 복구', async ({ page }) => {

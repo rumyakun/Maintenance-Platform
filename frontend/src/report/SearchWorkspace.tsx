@@ -127,8 +127,8 @@ function MaterialResult({ adapter, card, selection, browse, disabled }: { adapte
 export function SearchWorkspace({ adapter, snapshot, busy, onBack, presentation }: { adapter: ReportAdapter; snapshot: Snapshot; busy: boolean; onBack: () => void; presentation?: PresentationSearch }) {
   const assistance = snapshot.assistance, waiting = adapter.assistanceInFlight() || assistance?.status === 'pending'
   return <>
-    <div className="rf-page-heading"><div><p className="rf-eyebrow">선택적 자료 탐색</p><h1 data-report-title tabIndex={-1}>{snapshot.browse ? '자료만 찾아보기' : '현재 보고에 참고할 자료를 찾습니다'}</h1>
-      <p>{snapshot.browse ? '보고와 별개로 가상 자료만 열람합니다. 자료 선택·보고 구성은 제공하지 않습니다.' : '현재 확인한 요약에 연결합니다. 자료 없이도 보고를 완료할 수 있습니다.'}</p></div></div>
+    <div className="rf-page-heading"><div><p className="rf-eyebrow">{presentation ? '선택적 자료 탐색' : '가상 검증자료 · 실제 자료 제공 보류'}</p><h1 data-report-title tabIndex={-1}>{snapshot.browse ? '근거 자료 검색' : '현재 보고에 참고할 자료를 찾습니다'}</h1>
+      <p>{snapshot.browse ? '자료를 열어 출처 정보와 적용 제한을 확인하세요.' : '현재 확인한 요약에 연결합니다. 자료 없이도 보고를 완료할 수 있습니다.'}</p></div></div>
     {waiting ? <section className="rf-card"><h2>검색 조건 후보를 요청하고 있습니다</h2><p>추가 요청은 자동으로 보내지 않습니다. 취소하면 후보를 폐기한 뒤 일반 검색으로 돌아갑니다.</p>
       <button className="button button--secondary" onClick={() => { void adapter.cancelAssistance() }}>후보 요청 취소</button></section>
       : assistance?.status === 'review_ready' ? <CandidateReview key={assistance.assistance_id} adapter={adapter} assistance={assistance} disabled={busy} simulated={presentation?.simulated} />
@@ -137,8 +137,9 @@ export function SearchWorkspace({ adapter, snapshot, busy, onBack, presentation 
           <SearchForm key={assistance?.assistance_id ?? snapshot.search?.query_id ?? 'empty'} adapter={adapter} initial={assistance ? undefined : snapshot.search?.conditions}
             recordSafety={snapshot.browse ? undefined : snapshot.record?.safety} disabled={busy} presentation={presentation} />
           {snapshot.search && <>
-            {presentation && <Fragment key={snapshot.search.query_id}>{presentation.renderPublicReferences(snapshot.search.conditions)}</Fragment>}
-            <section aria-label="현재 검색 결과"><h2>{presentation ? '가상 검증자료 검색 결과' : '현재 검색 결과'} · {snapshot.search.cards.length}건</h2><p>{categoryLabels[snapshot.search.conditions.category]} · 검색어: {snapshot.search.conditions.terms.join(', ')}</p>
+            {presentation && snapshot.search.conditions && <Fragment key={snapshot.search.query_id}>{presentation.renderPublicReferences(snapshot.search.conditions)}</Fragment>}
+            <section aria-label="현재 검색 결과"><h2>{presentation ? '가상 검증자료 검색 결과' : '현재 검색 결과'} · {snapshot.search.cards.length}건</h2>
+            {snapshot.search.conditions && <p>{categoryLabels[snapshot.search.conditions.category]} · 검색어: {snapshot.search.conditions.terms.join(', ')}</p>}
             {!snapshot.search.cards.length && <p className="rf-empty">현재 가상 카탈로그에 일치하는 자료가 없습니다. 현상의 부재나 안전 확인을 뜻하지 않습니다.</p>}
             {snapshot.search.cards.map(card => <MaterialResult key={card.match_id} adapter={adapter} card={card} selection={snapshot.selections?.find(s => s.match_id === card.match_id)} browse={Boolean(snapshot.browse)} disabled={busy} />)}</section>
           </>}

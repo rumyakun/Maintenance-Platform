@@ -99,13 +99,27 @@ def test_manual_search_selection_rp12_review_invalidation_and_no_inference(api):
 
 def test_independent_browse_cannot_create_report_or_selection(api):
     client, _, _, _ = api
-    state = client.post("/api/report-v1/sessions/start", json={"contract_version": "report-v1", "operation": "start_session", "request_id": "browse", "mode": "browse"}).json()
+    response = client.post("/api/report-v1/sessions/start", json={
+        "contract_version": "report-v1", "operation": "start_session", "request_id": "browse", "mode": "browse",
+    })
+    assert response.status_code == 200
+    state = response.json()
+    assert (state["session"]["current_flow"], state["session"]["current_screen"]) == ("knowledge", "SC-05")
     assert state["snapshot"]["browse"] is True
+    assert "search_materials" in state["allowed_operations"]
     state = search(client, state)
     assert "summary_id" not in state["snapshot"]["search"]
     for op in ("update_report", "build_report_draft", "select_material"):
         extra = {"record": record()} if op == "update_report" else {"match_id": state["snapshot"]["search"]["cards"][0]["match_id"], "limitation_acknowledged": True} if op == "select_material" else {}
         assert post(client, state, op, f"denied-{op}", **extra).status_code == 409
+
+    held = search(client, state, question="공기압축기 고장 원인")
+    assert held["outcome"] == "blocked" and "snapshot" not in held
+    assert held["session"]["current_flow"] == "knowledge"
+    resumed = post(client, held, "restart_after_hold", "restart-browse").json()
+    assert (resumed["session"]["current_flow"], resumed["session"]["current_screen"]) == ("knowledge", "SC-05")
+    assert resumed["snapshot"]["browse"] is True
+    assert "update_report" not in resumed["allowed_operations"]
 
 
 def test_assistance_only_question_source_and_exact_explicit_review(api):

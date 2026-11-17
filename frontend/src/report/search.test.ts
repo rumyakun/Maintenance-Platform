@@ -3,10 +3,11 @@ import { ReportAdapter } from './adapter'
 import { parseResponse, type RecordData, type ReportResponse } from './contracts'
 
 function wire(id = 'id', version = 0, snapshot: object = { browse: true }) {
+  const browse = 'browse' in snapshot && snapshot.browse === true
   return { contract_version: 'report-v1', request_id: id, outcome: 'completed', state_code: 'N-01', version,
     allowed_operations: ['search_materials', 'request_search_assistance', 'discard_search_assistance', 'sync_session_state', 'end_session'],
     input_disposition: 'accepted', replayed: false, field_issues: [],
-    session: { session_id: 'session', state_code: 'N-01', current_screen: 'SC-02', current_flow: 'situation', policy_version: 'p', copy_version: 'c', knowledge_catalog_version: 'catalog', created_at: '2026-11-04T00:00:00Z', last_activity_at: '2026-11-04T00:00:00Z', idle_expires_at: '2026-11-04T01:00:00Z', absolute_expires_at: '2026-11-05T00:00:00Z' },
+    session: { session_id: 'session', state_code: 'N-01', current_screen: browse ? 'SC-05' : 'SC-02', current_flow: browse ? 'knowledge' : 'situation', policy_version: 'p', copy_version: 'c', knowledge_catalog_version: 'catalog', created_at: '2026-11-04T00:00:00Z', last_activity_at: '2026-11-04T00:00:00Z', idle_expires_at: '2026-11-04T01:00:00Z', absolute_expires_at: '2026-11-05T00:00:00Z' },
     snapshot: { record_version: 0, issues: [], evidence_selection_refs: [], ...snapshot } }
 }
 function search() {

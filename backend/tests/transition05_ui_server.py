@@ -19,6 +19,8 @@ clock = FakeClock()
 class SyntheticSearchAdapter:
     def generate(self, *, messages, schema, cancelled):
         data = json.loads(messages[-1]["content"])
+        if "narrative" in data:
+            return self.intake(data)
         assert set(data) == {"target", "segments", "output_schema"}
         assert data["target"] == "search_conditions"
         text = "".join(s["text"] for s in data["segments"])
@@ -40,6 +42,19 @@ class SyntheticSearchAdapter:
         return json.dumps({"candidates": [{"field": pair["properties"]["field"]["const"],
             "claim_id": pair["properties"]["claim_id"]["enum"][0]}
             for pair in schema["properties"]["candidates"]["items"].get("oneOf", [])]})
+
+    @staticmethod
+    def intake(data):
+        text = data["narrative"]
+        if "모의 미설정" in text:
+            raise RuntimeFault("MODEL_NOT_CONFIGURED")
+        possible = {"observer_role": "당직 기관사", "observation_time": "약 20분 전",
+            "phenomenon": "차압 표시계가 흔들리는 사항 발견", "onset_time": "순찰 중 처음 발견",
+            "trend": "표시가 반복해서 흔들림", "operating_state": "운전 중", "operating_context": "펌프 운전 중",
+            "recent_change": "교대 후 작업 없음", "alarm_status": "경보 미확인" if "경보 미확인" in text else "경보 없음",
+            "reporting_status": "아직 보고하지 않음", "action_status": "수행한 조치 없음"}
+        return json.dumps({"excerpts": [{"field": field, "quote": quote} for field, quote in possible.items() if quote in text],
+            "catalog_ids": [item["id"] for item in data["catalog"]] if "차압" in text else []})
 
 
 app = create_app(SessionService(clock=clock), interpretation_adapter=SyntheticSearchAdapter())

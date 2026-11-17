@@ -77,6 +77,7 @@ def main() -> int:
     parser.add_argument("--port", type=port_number, default=8080)
     parser.add_argument("--skip-build", action="store_true", help="Reuse the existing UI build")
     parser.add_argument("--check", action="store_true", help="Check the build/dependencies/port without starting")
+    parser.add_argument("--live-llm", action="store_true", help="Use the configured local EXAONE runtime and existing call ledger")
     args = parser.parse_args()
     try:
         if sys.version_info[:2] != (3, 12):
@@ -85,14 +86,21 @@ def main() -> int:
         check_port(args.host, args.port)
         if not args.skip_build and not args.check:
             build_frontend()
-        # Only this demo process is changed; the parent shell's research
-        # configuration and the on-disk call ledger remain untouched.
-        clear_research_environment()
+        if args.live_llm:
+            os.environ.pop("MAINTENANCE_SYNTHETIC_CATALOG_DB", None)
+        else:
+            clear_research_environment()
         sys.path.insert(0, str(ROOT / "backend" / "src"))
         from maintenance_platform.demo import create_demo_app
+        from maintenance_platform.interpretation.runtime import ExaoneAdapter, adapter_from_environment
         import uvicorn
 
-        application = create_demo_app()
+        adapter = adapter_from_environment() if args.live_llm else None
+        if args.live_llm and (not isinstance(adapter, ExaoneAdapter) or not adapter.budget.limit):
+            raise RuntimeError("Configure the existing EXAONE runtime and approved call limit, or omit --live-llm.")
+        if isinstance(adapter, ExaoneAdapter):
+            adapter.verify_assets()
+        application = create_demo_app(live_adapter=adapter)
         print(f"Ready: Python {sys.version.split()[0]}, FastAPI {versions['fastapi']}, Uvicorn {versions['uvicorn']}", flush=True)
         if args.check:
             print(f"Checks passed. Bind address: {args.host}:{args.port}. Server was not started.", flush=True)
@@ -102,13 +110,14 @@ def main() -> int:
         if args.host != "127.0.0.1":
             print("Network mode: use this PC's LAN IP, not 0.0.0.0, in the browser.", flush=True)
             print("Internet access still requires an approved VPN or IT-managed HTTPS gateway.", flush=True)
-        print("Synthetic demo only. LLM disabled. Sessions are lost on restart.", flush=True)
+        mode = "Local EXAONE enabled for report intake." if adapter else "LLM disabled."
+        print(f"Synthetic catalog only. {mode} Sessions are lost on restart.", flush=True)
         print("Keep this window open. Press Ctrl+C to stop and discard sessions.", flush=True)
         uvicorn.run(application, host=args.host, port=args.port, workers=1,
                     reload=False, access_log=False, proxy_headers=False,
                     timeout_graceful_shutdown=5)
         return 0
-    except (OSError, RuntimeError, importlib.metadata.PackageNotFoundError,
+    except (OSError, RuntimeError, ValueError, importlib.metadata.PackageNotFoundError,
             subprocess.CalledProcessError) as exc:
         print(f"Demo could not start: {exc}", file=sys.stderr)
         return 1

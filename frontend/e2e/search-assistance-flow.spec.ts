@@ -103,8 +103,8 @@ test('V5-M06 추론 중 모의 만료의 실제 410은 입력·후보·초안을
   await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
   await expect(page.getByText('세션이 만료되었거나 종료되었습니다. 새로 시작해 주세요.', { exact: true })).toBeVisible()
   await expect(page.getByRole('region', { name: '검색 조건 후보 확인', exact: true })).toHaveCount(0)
-  await page.getByRole('button', { name: '상황보고 작성 시작', exact: true }).click()
-  await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveValue('')
+  await page.getByRole('button', { name: '보고 초안 작성', exact: true }).click()
+  await expect(page.getByLabel('관찰한 상황', { exact: true })).toHaveValue('')
 })
 
 test('V5-M07 서버 등록보다 먼저 취소해도 늦은 원 요청을 차단', async ({ page }) => {
@@ -131,7 +131,7 @@ test('V5-M07 서버 등록보다 먼저 취소해도 늦은 원 요청을 차단
 
 test('V5-M08 독립 탐색의 후보 확인도 보고 선택 기능을 만들지 않음', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: '자료만 찾아보기', exact: true }).click()
+  await page.getByRole('button', { name: '근거 자료 검색', exact: true }).click()
   await source(page)
   await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
   await page.getByLabel('검색 후보 1 검토', { exact: true }).selectOption('accept')

@@ -7,6 +7,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from maintenance_platform.app import create_app
+from maintenance_platform.interpretation.runtime import ExaoneAdapter
 from maintenance_platform.interpretation.service import UnavailableAdapter
 from maintenance_platform.services import SessionService
 
@@ -14,17 +15,16 @@ from maintenance_platform.services import SessionService
 DEFAULT_DIST = Path(__file__).resolve().parents[3] / "frontend" / "dist"
 
 
-def create_demo_app(frontend_dist: Path = DEFAULT_DIST) -> FastAPI:
-    # Always use synthetic in-memory knowledge and disable model calls, even if
-    # a research shell has database/model environment variables configured.
+def create_demo_app(frontend_dist: Path = DEFAULT_DIST, *, live_adapter: ExaoneAdapter | None = None) -> FastAPI:
+    # Model use is an explicit launcher option. The catalog stays in memory.
     application = create_app(
-        service=SessionService(), interpretation_adapter=UnavailableAdapter(),
+        service=SessionService(), interpretation_adapter=live_adapter or UnavailableAdapter(),
         report_search_assistance_enabled=False,
     )
 
     @application.get("/healthz", include_in_schema=False)
     def health() -> dict[str, str]:
-        return {"status": "ok", "mode": "demo", "sessions": "memory", "llm": "disabled"}
+        return {"status": "ok", "mode": "demo", "sessions": "memory", "llm": "live" if live_adapter else "disabled"}
 
     mount_demo_ui(application, frontend_dist, "index.html", "Start-Demo.cmd")
     return application

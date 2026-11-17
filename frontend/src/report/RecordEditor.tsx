@@ -112,7 +112,7 @@ function QuestionGroup({ title, badge, caption, visible, initiallyOpen, children
   </details>
 }
 
-export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit, onCancel, onDirty }: {
+export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit, onCancel, onDirty, assisted, analysisUnavailable }: {
   record?: RecordData
   initialDraft?: () => RecordDraft
   issues: Issue[]
@@ -120,8 +120,11 @@ export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit,
   onSubmit: (record: RecordData) => void
   onCancel?: () => void
   onDirty: () => void
+  assisted?: boolean
+  analysisUnavailable?: boolean
 }) {
-  const [draft, setDraftState] = useState<RecordDraft>(() => !record && initialDraft ? initialDraft() : editRecord(record))
+  const [firstDraft] = useState<RecordDraft>(() => !record && initialDraft ? initialDraft() : editRecord(record))
+  const [draft, setDraftState] = useState(firstDraft)
   const setDraft: Dispatch<SetStateAction<RecordDraft>> = value => {
     onDirty()
     setDraftState(value)
@@ -155,16 +158,24 @@ export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit,
   })
   const missingEvents = requiredEvents.filter(key => draft[key].resolution === 'missing')
   const missingOperatingState = draft.equipment_context.operating_state.resolution === 'missing'
+  const missingObservationTime = Boolean(assisted && draft.observation_time.resolution === 'missing')
   const missingLabels = [
+    ...(missingObservationTime ? [fieldLabels.observation_time] : []),
     ...(missingOperatingState ? [fieldLabels.operating_state] : []),
     ...missingFacts.map(entry => fieldLabels[entry.field_key]),
     ...missingEvents.map(key => fieldLabels[key]),
   ]
+  const needsContext = missingLabels.length > 0 || !draft.observer_role.trim() || !draft.safety.safety_concern ||
+    draft.safety.immediate_risk_concern === '' || draft.entries.some(entry => known(entry.content) &&
+      (!entry.quality_state || entry.quality_state === 'received' &&
+        (!entry.received || entry.received.role.resolution === 'missing' || entry.received.time.resolution === 'missing')))
+  const [askedForContext] = useState(() => Boolean(assisted && needsContext))
 
   function markRemainingUnknown() {
     const ids = new Set(missingFacts.map(entry => entry.entry_id))
     setDraft(previous => ({
       ...previous,
+      observation_time: missingObservationTime ? unknown : previous.observation_time,
       equipment_context: missingOperatingState
         ? { ...previous.equipment_context, operating_state: unknown } : previous.equipment_context,
       ...Object.fromEntries(missingEvents.map(key => [key, unknown])),
@@ -285,9 +296,13 @@ export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit,
     }
   }}>
     <div className="rf-page-heading"><div><p className="rf-eyebrow">상황 기록</p>
-      <h1 data-report-title tabIndex={-1}>{issues.length ? '보고에 필요한 정보를 확인해 주세요' : '어떤 상황이 있었나요?'}</h1>
-      <p>먼저 안전과 관찰 내용을 적어 주세요. 필수 질문에 답을 모르면 미확인을 선택할 수 있습니다.</p>
+      <h1 data-report-title tabIndex={-1}>{assisted ? askedForContext || issues.length ? '추가로 필요한 정보를 한 번에 확인해 주세요' : 'AI가 정리한 내용을 확인해 주세요'
+        : issues.length ? '보고에 필요한 정보를 확인해 주세요' : '어떤 상황이 있었나요?'}</h1>
+      <p>{assisted ? askedForContext || issues.length ? '원문에서 가져온 내용을 확인하고, 빈 항목은 아는 범위에서 한 번에 답해 주세요. 모르면 미확인으로 남길 수 있습니다.'
+        : '원문과 정리된 내용이 일치하는지 확인해 주세요.'
+        : '먼저 안전과 관찰 내용을 적어 주세요. 필수 질문에 답을 모르면 미확인을 선택할 수 있습니다.'}</p>
     </div></div>
+    {analysisUnavailable && <p className="rf-alert" role="status">AI 검토를 이용하지 못했습니다. 입력한 상황을 바탕으로 계속 작성할 수 있습니다.</p>}
     {displayedIssues.length > 0 && <section className="rf-alert" role="alert" aria-label="확인할 항목">
       <h2>확인할 항목 {displayedIssues.length}개</h2>
       {currentIssues.length > 0 && <p>항목 이름을 누르면 입력칸으로 이동합니다. 수정한 뒤 답변을 반영하면 다시 확인할 수 있습니다.</p>}
@@ -328,14 +343,28 @@ export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit,
           placeholder="예: 당직 중 스트레이너 차압계 표시가 올라가는 것을 봤습니다."
           value={draft.original_description} onChange={e => {
             const text = e.target.value
-            setDraft(previous => ({
-              ...previous,
-              original_description: text,
-              entries: splitting ? previous.entries : previous.entries.map(entry =>
-                entry.field_key === 'description'
-                  ? { ...entry, content: { resolution: 'answered', value: text }, quality_state: undefined, received: undefined }
-                  : entry),
-            }))
+            setDraft(previous => {
+              const replaceSource = assisted && !record && previous.original_description === firstDraft.original_description && text !== previous.original_description
+              // Prefill belongs to the original; keep independently entered answers.
+              const keepAnswer = <T,>(current: T, original: T, fallback: T) => replaceSource && current === original ? fallback : current
+              return {
+                ...previous,
+                original_description: text,
+                observer_role: keepAnswer(previous.observer_role, firstDraft.observer_role, ''),
+                observation_time: keepAnswer(previous.observation_time, firstDraft.observation_time, missing()),
+                equipment_context: { ...previous.equipment_context,
+                  operating_state: keepAnswer(previous.equipment_context.operating_state, firstDraft.equipment_context.operating_state, missing()) },
+                alarm_status: keepAnswer(previous.alarm_status, firstDraft.alarm_status, missing()),
+                reporting_status: keepAnswer(previous.reporting_status, firstDraft.reporting_status, missing()),
+                action_status: keepAnswer(previous.action_status, firstDraft.action_status, missing()),
+                entries: previous.entries.map(entry => {
+                  if (entry.field_key === 'description') return splitting ? entry
+                    : { ...entry, content: { resolution: 'answered', value: text }, quality_state: undefined, received: undefined }
+                  const initial = firstDraft.entries.find(item => item.entry_id === entry.entry_id)
+                  return replaceSource && initial?.content === entry.content ? updateContent(entry, missing()) : entry
+                }),
+              }
+            })
           }} />}</Field>}
         <div className={!filterIssues && !splitting && descriptions[0]?.quality_state !== 'received' ? 'rf-grid rf-observation-meta' : 'rf-observation-meta'}>
           {showDescription && <div>{entriesFor(entry => entry.field_key === 'description')}</div>}
@@ -351,7 +380,7 @@ export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit,
       <QuestionGroup title="보고에 필요한 추가 질문" badge="필수"
         caption={missingLabels.length ? '답변하지 않은 항목 ' + missingLabels.length + '개' : '운전 상태, 변화, 경보, 보고와 조치 여부'}
         visible={['record.equipment_context.operating_state', ...requiredEvents.map(key => 'record.' + key)].some(shown) || hasEntry(requiredContext)}
-        initiallyOpen={filterIssues}>
+        initiallyOpen={filterIssues || Boolean(assisted)}>
         <p className="rf-hint">아는 내용부터 답해 주세요. 미확인은 아직 모르는 상태이며, 없음은 없다는 사실을 알고 있을 때 선택합니다.</p>
         {missingLabels.length > 0 && <div className="rf-unknown-panel">
           <strong>아직 답하지 않은 항목</strong>
@@ -385,7 +414,7 @@ export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit,
           <textarea id={id} rows={2} value={draft.memo ?? ''} onChange={e => patch('memo', e.target.value)} />}</Field>}
       </QuestionGroup>
       <div className="rf-form-actions">
-        <button className="button button--primary" id="report-check-record" type="submit">{issues.length ? '답변 반영' : '기록하고 누락 항목 확인'}</button>
+        <button className="button button--primary" id="report-check-record" type="submit">{assisted ? '확인하고 근거 후보 보기' : issues.length ? '답변 반영' : '기록하고 누락 항목 확인'}</button>
         {onCancel && <button className="button button--ghost" type="button" onClick={onCancel}>수정 취소</button>}
       </div>
     </fieldset>

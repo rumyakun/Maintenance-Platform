@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Literal
 
 from pydantic import Field, StrictBool, StrictFloat, StrictInt, model_validator
@@ -24,6 +25,7 @@ ReportOperation = Literal[
     "restart_after_hold", "end_session",
     "search_materials", "select_material", "remove_material",
     "request_search_assistance", "discard_search_assistance", "apply_search_assistance",
+    "analyze_report_intake", "review_report_materials",
 ]
 
 
@@ -244,10 +246,36 @@ class ReportMaterial(ContractModel):
 class MaterialSearch(ContractModel):
     query_id: OpaqueId
     catalog_version: NonEmptyStr
-    conditions: SearchConditions
+    conditions: SearchConditions | None = None
     summary_id: OpaqueId | None = None
     summary_version: PositiveVersion | None = None
     cards: list[ReportMaterial] = Field(default_factory=list)
+
+
+class IntakeExcerpt(ContractModel):
+    field: Literal["observer_role", "observation_time", "phenomenon", "onset_time", "trend",
+                   "operating_context", "recent_change", "operating_state", "alarm_status",
+                   "reporting_status", "action_status"]
+    quote: NonEmptyStr
+
+
+class ReportIntakeAnalysis(ContractModel):
+    status: Literal["pending", "review_ready", "unavailable"]
+    source: str | None = None
+    excerpts: list[IntakeExcerpt] = Field(default_factory=list)
+    reference_time: datetime | None = None
+
+
+class MaterialDecision(ContractModel):
+    match_id: OpaqueId
+    decision: Literal["accept", "omit"]
+    limitation_acknowledged: Literal[True] | None = None
+
+    @model_validator(mode="after")
+    def check_acknowledgement(self):
+        if (self.decision == "accept") != (self.limitation_acknowledged is True):
+            raise ValueError("acceptance requires acknowledging the material limitations")
+        return self
 
 
 class MaterialSelection(ContractModel):
@@ -357,6 +385,8 @@ class ReportSnapshot(ContractModel):
     selections: list[MaterialSelection] | None = None
     assistance: SearchAssistance | None = None
     browse: Literal[True] | None = None
+    intake: ReportIntakeAnalysis | None = None
+    material_review_pending: Literal[True] | None = None
 
 
 class ReportRequest(ContractModel):
@@ -375,6 +405,9 @@ class ReportRequest(ContractModel):
     match_id: OpaqueId | None = None
     limitation_acknowledged: StrictBool | None = None
     selection_id: OpaqueId | None = None
+    narrative: str | None = Field(default=None, strict=True, min_length=1, max_length=1000)
+    intake_safety: SafetyAnswers | None = None
+    material_decisions: list[MaterialDecision] | None = Field(default=None, max_length=16)
 
     @model_validator(mode="after")
     def check_shape(self) -> ReportRequest:
@@ -387,20 +420,26 @@ class ReportRequest(ContractModel):
             raise ValueError("current version required")
         if (self.operation == "update_report") != (self.record is not None):
             raise ValueError("record is only accepted for update_report")
-        if self.handoff_requested is not None and self.operation != "update_report":
-            raise ValueError("handoff is only accepted for update_report")
+        if self.handoff_requested is not None and self.operation not in {"update_report", "analyze_report_intake"}:
+            raise ValueError("handoff is only accepted with a situation input")
         fields = {
             "search": {"search_materials", "apply_search_assistance"},
             "assistance_input": {"request_search_assistance"},
             "assistance_id": {"apply_search_assistance"}, "reviews": {"apply_search_assistance"},
             "match_id": {"select_material"}, "limitation_acknowledged": {"select_material"},
             "selection_id": {"remove_material"},
+            "narrative": {"analyze_report_intake"},
+            "material_decisions": {"review_report_materials"},
         }
         for name, operations in fields.items():
             if (self.operation in operations) != (getattr(self, name) is not None):
                 raise ValueError("operation payload mismatch")
         if self.mode is not None and self.operation != "start_session":
             raise ValueError("mode is fixed at session start")
+        if self.narrative is not None and not self.narrative.strip():
+            raise ValueError("narrative cannot be blank")
+        if self.intake_safety is not None and self.operation != "analyze_report_intake":
+            raise ValueError("direct intake safety answers belong to intake analysis")
         return self
 
 

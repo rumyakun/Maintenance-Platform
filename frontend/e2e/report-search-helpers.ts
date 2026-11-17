@@ -18,7 +18,8 @@ export async function answer(form: Page | Locator, label: string, resolution: st
 }
 export async function enterReportBasics(page: Page, description = '가상 보고 기록: 표시 변화') {
   await page.goto('/')
-  await page.getByRole('button', { name: '상황보고 작성 시작', exact: true }).click()
+  await page.getByRole('button', { name: '보고 초안 작성', exact: true }).click()
+  if (process.env.MAINTENANCE_REPORT_SEARCH_E2E === '1') await page.getByRole('button', { name: '항목별로 직접 입력' }).click()
   await page.getByLabel('현장 위험 징후', { exact: true }).selectOption('clear')
   await page.getByLabel('즉각 위험 우려', { exact: true }).selectOption('no')
   await page.getByLabel('작성 역할', { exact: true }).fill('당직 기관사')

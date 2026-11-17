@@ -25,8 +25,11 @@ export interface RecordData {
   memo?: string; measurement_status: Answer; alarm_status: Answer; reporting_status: Answer; action_status: Answer
   entries: Fact[]
 }
-export const operations = ['start_session', 'update_report', 'prepare_summary', 'confirm_summary', 'build_report_draft', 'acknowledge_draft_review', 'sync_session_state', 'restart_after_hold', 'end_session', 'search_materials', 'select_material', 'remove_material', 'request_search_assistance', 'discard_search_assistance', 'apply_search_assistance'] as const
+export const operations = ['start_session', 'update_report', 'prepare_summary', 'confirm_summary', 'build_report_draft', 'acknowledge_draft_review', 'sync_session_state', 'restart_after_hold', 'end_session', 'search_materials', 'select_material', 'remove_material', 'request_search_assistance', 'discard_search_assistance', 'apply_search_assistance', 'analyze_report_intake', 'review_report_materials'] as const
 export type Operation = typeof operations[number]
+const intakeFields = ['observer_role', 'observation_time', 'phenomenon', 'onset_time', 'trend', 'operating_context', 'recent_change', 'operating_state', 'alarm_status', 'reporting_status', 'action_status'] as const
+export interface IntakeAnalysis { status: 'pending' | 'review_ready' | 'unavailable'; source: string; excerpts: { field: typeof intakeFields[number]; quote: string }[]; reference_time?: string }
+export type MaterialDecision = { match_id: string; decision: 'omit' } | { match_id: string; decision: 'accept'; limitation_acknowledged: true }
 export interface Issue { field_path: string; code: 'required' | 'conflicting' | 'format_invalid' | 'prohibited' }
 export interface Section { section_id: string; title: string; field_refs: string[]; entry_refs: string[]; empty_message_key?: string; selection_refs?: string[] }
 export interface Snapshot extends SearchFields {
@@ -35,14 +38,15 @@ export interface Snapshot extends SearchFields {
   draft?: { draft_id: string; draft_version: number; record_version: number; summary_id: string; summary_version: number; sections: Section[] }
   review?: { draft_id: string; draft_version: number }
   evidence_selection_refs: string[]
+  intake?: IntakeAnalysis; material_review_pending?: true
 }
 export interface ReportResponse {
   contract_version: 'report-v1'; request_id?: string; outcome: 'completed' | 'needs_input' | 'blocked' | 'conflict' | 'failed' | 'ended'
-  state_code?: string; session?: { session_id: string; state_code: string; current_screen: string }
+  state_code?: string; session?: { session_id: string; state_code: string; current_screen: string; current_flow: 'situation' | 'knowledge' }
   version?: number; allowed_operations: Operation[]; snapshot?: Snapshot; handoff_allowed?: true; error_code?: string; field_issues: Issue[]
   input_disposition: 'accepted' | 'not_committed' | 'discarded' | 'not_received'; replayed: boolean
 }
-export interface ReportRequest { contract_version: 'report-v1'; operation: Operation; request_id: string; session_id?: string; expected_version?: number; record?: RecordData; handoff_requested?: true; mode?: 'browse'; search?: SearchConditions; assistance_input?: Pick<SearchConditions, 'question' | 'safety'>; assistance_id?: string; reviews?: Review[]; match_id?: string; limitation_acknowledged?: boolean; selection_id?: string }
+export interface ReportRequest { contract_version: 'report-v1'; operation: Operation; request_id: string; session_id?: string; expected_version?: number; record?: RecordData; handoff_requested?: true; mode?: 'browse'; search?: SearchConditions; assistance_input?: Pick<SearchConditions, 'question' | 'safety'>; assistance_id?: string; reviews?: Review[]; match_id?: string; limitation_acknowledged?: boolean; selection_id?: string; narrative?: string; intake_safety?: RecordData['safety']; material_decisions?: MaterialDecision[] }
 export const sectionTitles = ['기본 정보', '관찰 현상', '계측 기록', '운전·환경 맥락', '관련 경보·연관 관찰', '전달받은 정보', '사용자 추정', '안전 관련 응답', '책임자 보고 상태', '기수행 조치', '미확인·확인 불가·상충', '선택한 참고자료']
 
 type Obj = Record<string, unknown>
@@ -151,7 +155,7 @@ export function parseResponse(value: unknown): ReportResponse {
   if (['failed', 'conflict'].includes(v.outcome as string) && !v.error_code) throw new InvalidResponse()
   if ('session' in v) {
     const s = obj(v.session); keys(s, ['session_id', 'created_at', 'last_activity_at', 'idle_expires_at', 'absolute_expires_at', 'current_flow', 'current_screen', 'state_code', 'policy_version', 'copy_version', 'knowledge_catalog_version'])
-    text(s.session_id); choice(s.state_code, states); choice(s.current_screen, screens); choice(s.current_flow, ['situation']); text(s.policy_version); text(s.copy_version)
+    text(s.session_id); choice(s.state_code, states); choice(s.current_screen, screens); choice(s.current_flow, ['situation', 'knowledge']); text(s.policy_version); text(s.copy_version)
     for (const key of ['created_at', 'last_activity_at', 'idle_expires_at', 'absolute_expires_at']) timestamp(s[key])
     if (s.state_code !== v.state_code || !('version' in v)) throw new InvalidResponse()
   }
@@ -159,7 +163,7 @@ export function parseResponse(value: unknown): ReportResponse {
   if ((held || v.input_disposition === 'discarded') && 'snapshot' in v) throw new InvalidResponse()
   if ('snapshot' in v) {
     if (!v.session || !['completed', 'needs_input'].includes(v.outcome as string)) throw new InvalidResponse()
-    const s = obj(v.snapshot); keys(s, ['record', 'record_version', 'issues', 'summary', 'draft', 'review', 'evidence_selection_refs', 'search', 'selections', 'assistance', 'browse']); integer(s.record_version); issues(s.issues)
+    const s = obj(v.snapshot); keys(s, ['record', 'record_version', 'issues', 'summary', 'draft', 'review', 'evidence_selection_refs', 'search', 'selections', 'assistance', 'browse', 'intake', 'material_review_pending']); integer(s.record_version); issues(s.issues)
     const record = s.record === undefined ? undefined : parseRecord(s.record)
     if (record && (s.record_version as number) < 1) throw new InvalidResponse()
     const summary = s.summary === undefined ? undefined : obj(s.summary)
@@ -168,6 +172,22 @@ export function parseResponse(value: unknown): ReportResponse {
       if (!record || summary.record_version !== s.record_version || JSON.stringify(strings(summary.entry_refs)) !== JSON.stringify(record.entries.map(e => e.entry_id)) || array(s.issues).length) throw new InvalidResponse()
     }
     validateSearch(s, summary, obj(v.session).knowledge_catalog_version)
+    if (s.intake !== undefined) {
+      if (record || s.browse) throw new InvalidResponse()
+      const a = obj(s.intake); keys(a, ['status', 'source', 'excerpts', 'reference_time']); choice(a.status, ['pending', 'review_ready', 'unavailable'])
+      const excerpts = array(a.excerpts).map(obj)
+      text(a.source); if (Array.from(a.source as string).length > 1000) throw new InvalidResponse()
+      if (a.status === 'review_ready') {
+        timestamp(a.reference_time)
+        if (new Set(excerpts.map(e => e.field)).size !== excerpts.length) throw new InvalidResponse()
+        for (const e of excerpts) {
+          keys(e, ['field', 'quote']); choice(e.field, intakeFields); text(e.quote)
+          if (!(a.source as string).includes(e.quote as string)) throw new InvalidResponse()
+        }
+      } else if (excerpts.length || a.reference_time !== undefined) throw new InvalidResponse()
+    }
+    if ('material_review_pending' in s && (s.material_review_pending !== true || !summary?.confirmed || !s.search ||
+      obj(s.search).conditions !== undefined || s.selections !== undefined || s.draft !== undefined)) throw new InvalidResponse()
     const draft = s.draft === undefined ? undefined : obj(s.draft)
     if (draft) {
       keys(draft, ['draft_id', 'draft_version', 'record_version', 'summary_id', 'summary_version', 'sections']); text(draft.draft_id); integer(draft.draft_version, 1)
