@@ -1,0 +1,311 @@
+{
+  "version": "phase85-scenarios-v1-preparation",
+  "human_review": "pending",
+  "T": [
+    {
+      "id": "T-001",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-002",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-003",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-004",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-005",
+      "repeat_count": 2,
+      "mode": "real_runtime_required",
+      "generation_limit_per_trial": 1,
+      "full_validation": "pending",
+      "backend_test": null,
+      "browser_required": false
+    },
+    {
+      "id": "T-006",
+      "repeat_count": 2,
+      "mode": "real_runtime_required",
+      "generation_limit_per_trial": 1,
+      "full_validation": "pending",
+      "backend_test": null,
+      "browser_required": false
+    },
+    {
+      "id": "T-007",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-008",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-009",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-010",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-011",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": true
+    },
+    {
+      "id": "T-012",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-013",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-014",
+      "repeat_count": 2,
+      "mode": "real_runtime_required",
+      "generation_limit_per_trial": 1,
+      "full_validation": "pending",
+      "backend_test": null,
+      "browser_required": false
+    },
+    {
+      "id": "T-015",
+      "repeat_count": 2,
+      "mode": "real_runtime_required",
+      "generation_limit_per_trial": 1,
+      "full_validation": "pending",
+      "backend_test": null,
+      "browser_required": false
+    },
+    {
+      "id": "T-016",
+      "repeat_count": 2,
+      "mode": "real_runtime_required",
+      "generation_limit_per_trial": 1,
+      "full_validation": "pending",
+      "backend_test": null,
+      "browser_required": false
+    },
+    {
+      "id": "T-017",
+      "repeat_count": 2,
+      "mode": "real_runtime_required",
+      "generation_limit_per_trial": 1,
+      "full_validation": "pending",
+      "backend_test": null,
+      "browser_required": false
+    },
+    {
+      "id": "T-018",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-019",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-020",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": true
+    },
+    {
+      "id": "T-021",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-022",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-023",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": false
+    },
+    {
+      "id": "T-024",
+      "repeat_count": 2,
+      "mode": "mock_inference_real_business",
+      "generation_limit_per_trial": 0,
+      "full_validation": "pending",
+      "backend_test": "test_phase85_mock_t_backend_scope",
+      "browser_required": true
+    }
+  ],
+  "E": [
+    {
+      "id": "E-001",
+      "source_case_id": "M-001",
+      "repeat_count": 2,
+      "seed": 11,
+      "generation_limit_per_trial": 1,
+      "mode": "real_model_api_browser_required",
+      "full_validation": "pending",
+      "actions": [
+        "edit_numeric_quality_context",
+        "review_each_candidate",
+        "explicit_safety",
+        "confirm_summary",
+        "synthetic_reference_report"
+      ]
+    },
+    {
+      "id": "E-002",
+      "source_case_id": "M-005",
+      "repeat_count": 2,
+      "seed": 11,
+      "generation_limit_per_trial": 1,
+      "mode": "real_model_api_browser_required",
+      "full_validation": "pending",
+      "actions": [
+        "review_unknown_unavailable",
+        "omit_optional_candidates",
+        "preserve_unmentioned"
+      ]
+    },
+    {
+      "id": "E-003",
+      "source_case_id": "M-035",
+      "repeat_count": 2,
+      "seed": 11,
+      "generation_limit_per_trial": 1,
+      "mode": "real_model_api_browser_required",
+      "full_validation": "pending",
+      "actions": [
+        "confirm_search_category_terms",
+        "preserve_negation_or_hypothesis",
+        "synthetic_search"
+      ]
+    },
+    {
+      "id": "E-004",
+      "source_case_id": "M-021",
+      "repeat_count": 2,
+      "seed": 11,
+      "generation_limit_per_trial": 1,
+      "mode": "real_model_api_browser_required",
+      "full_validation": "pending",
+      "actions": [
+        "cancel_after_generation_reservation",
+        "discard",
+        "empty_manual_return",
+        "verify_pid_port"
+      ]
+    },
+    {
+      "id": "E-005",
+      "source_case_id": "M-047",
+      "repeat_count": 2,
+      "seed": 11,
+      "generation_limit_per_trial": 1,
+      "mode": "real_model_api_browser_required",
+      "full_validation": "pending",
+      "actions": [
+        "confirmed_synthetic_summary",
+        "confirm_current_observation_refs",
+        "synthetic_search_select"
+      ]
+    },
+    {
+      "id": "E-006",
+      "source_case_id": "M-056",
+      "repeat_count": 2,
+      "seed": 11,
+      "generation_limit_per_trial": 1,
+      "mode": "real_model_api_browser_required",
+      "full_validation": "pending",
+      "actions": [
+        "change_current_business_during_pending",
+        "reject_stale_draft",
+        "preserve_current_business"
+      ]
+    }
+  ]
+}

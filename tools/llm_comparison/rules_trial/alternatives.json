@@ -1,0 +1,31 @@
+{
+  "models": [
+    {
+      "id": "gemma",
+      "repository": "google/gemma-4-E2B-it-qat-q4_0-gguf",
+      "revision": "675cff42a74c774d6cb76f76d8eacb49b48c9b93",
+      "filename": "gemma-4-E2B_q4_0-it.gguf",
+      "bytes": 3349516256,
+      "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+      "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+      "path": "C:\\Users\\Public\\Documents\\ESTsoft\\CreatorTemp\\maintenance-llm-alternatives-20261007\\gemma-4-E2B_q4_0-it.gguf",
+      "quantization": "Q4_0",
+      "license": "Apache-2.0",
+      "card_url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf"
+    },
+    {
+      "id": "exaone",
+      "repository": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct-GGUF",
+      "revision": "142acae803a41c206e8d0fa978c6102c748911bb",
+      "filename": "EXAONE-3.5-2.4B-Instruct-Q4_K_M.gguf",
+      "bytes": 1644918272,
+      "sha256": "1660a3794acc33437137faab5cb3fb2b2c4191d0a4ec991d4c31a7197cb2cdbf",
+      "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct-GGUF/resolve/142acae803a41c206e8d0fa978c6102c748911bb/EXAONE-3.5-2.4B-Instruct-Q4_K_M.gguf",
+      "path": "C:\\Users\\Public\\Documents\\ESTsoft\\CreatorTemp\\maintenance-llm-alternatives-20261007\\EXAONE-3.5-2.4B-Instruct-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "license": "EXAONE-1.1-NC; research evaluation only",
+      "card_url": "https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct-GGUF"
+    }
+  ],
+  "download_limit_bytes": 6442450944
+}

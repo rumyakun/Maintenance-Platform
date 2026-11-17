@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "frozen_hashes": 14,
+  "protected_files_unchanged": 1676,
+  "actual_calls": 36,
+  "uncertain_calls": 0,
+  "prior_max": 203,
+  "cumulative_confirmed": 238,
+  "cumulative_uncertain": 1,
+  "cumulative_max": 239,
+  "remaining": 1,
+  "exact_segments": 53,
+  "materialized_segments": 53,
+  "planned_order_complete": true,
+  "processes_cleaned": 38,
+  "residual_runtime": 0,
+  "content_free": true,
+  "documents": 13,
+  "links": 287,
+  "report_axis_scope": "quality/context: six nonempty-gold answers per model; no regrading"
+}

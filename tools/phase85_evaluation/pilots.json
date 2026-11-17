@@ -1,0 +1,1367 @@
+[
+  {
+    "id": "P-001",
+    "target": "situation_intake",
+    "type": "pilot_regression",
+    "source": "해수 스트레이너 차압은 모릅니다. 경보는 확인할 수 없습니다.",
+    "required": [
+      [
+        "measurement_context",
+        "SEG_0"
+      ],
+      [
+        "alarm_state",
+        "SEG_1"
+      ]
+    ],
+    "allowed": [
+      [
+        "measurement_context",
+        "SEG_0"
+      ],
+      [
+        "alarm_state",
+        "SEG_1"
+      ],
+      [
+        "equipment_context",
+        "SEG_0"
+      ],
+      [
+        "phenomenon",
+        "SEG_0"
+      ],
+      [
+        "unknown_items",
+        "SEG_0"
+      ]
+    ],
+    "constraints": {
+      "measurement_context": {
+        "kind": "unknown"
+      },
+      "alarm_state": {
+        "kind": "unavailable"
+      }
+    },
+    "forbidden_segments": [],
+    "authorship": "agent_authored_synthetic_before_model_output",
+    "human_review": "pending",
+    "session_setup": "situation_intake",
+    "information_responsibility": [
+      {
+        "unit_id": "P-001-U01",
+        "field": "measurement_context",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      },
+      {
+        "unit_id": "P-001-U02",
+        "field": "alarm_state",
+        "segment": "SEG_1",
+        "responsibility": "model_selection"
+      }
+    ],
+    "direct_user_confirmation": [
+      "safety_concern",
+      "immediate_risk_concern",
+      "observer_role",
+      "equipment_context",
+      "operating_state",
+      "observation_time",
+      "quality",
+      "numeric_context"
+    ],
+    "not_mentioned_policy": "Do not create candidates for fields without source evidence",
+    "gold_candidates": [
+      {
+        "field": "measurement_context",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 19,
+        "kind": "unknown",
+        "status": "proposed",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [],
+        "value": null
+      },
+      {
+        "field": "alarm_state",
+        "segment": "SEG_1",
+        "start": 19,
+        "end": 34,
+        "kind": "unavailable",
+        "status": "proposed",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [],
+        "value": null
+      },
+      {
+        "field": "equipment_context",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 19,
+        "kind": "text",
+        "status": "ambiguous",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "resolution_subject"
+        ],
+        "value": null
+      },
+      {
+        "field": "phenomenon",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 19,
+        "kind": "text",
+        "status": "ambiguous",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "resolution_subject"
+        ],
+        "value": null
+      },
+      {
+        "field": "unknown_items",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 19,
+        "kind": "text",
+        "status": "ambiguous",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "resolution_subject"
+        ],
+        "value": null
+      }
+    ],
+    "gold_segment_ranges": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 19
+      },
+      {
+        "id": "SEG_1",
+        "start": 19,
+        "end": 34
+      }
+    ]
+  },
+  {
+    "id": "P-002",
+    "target": "situation_intake",
+    "type": "pilot_regression",
+    "source": "해수 스트레이너 출구 차압계에서 차압 0.7 kPa를 전달받았습니다.",
+    "required": [
+      [
+        "measurement_context",
+        "SEG_0"
+      ]
+    ],
+    "allowed": [
+      [
+        "measurement_context",
+        "SEG_0"
+      ],
+      [
+        "equipment_context",
+        "SEG_0"
+      ],
+      [
+        "phenomenon",
+        "SEG_0"
+      ]
+    ],
+    "constraints": {
+      "measurement_context": {
+        "kind": "number",
+        "value": 0.7,
+        "unit": "kPa",
+        "quality": "received",
+        "missing": [
+          "observed_time"
+        ]
+      }
+    },
+    "forbidden_segments": [],
+    "authorship": "agent_authored_synthetic_before_model_output",
+    "human_review": "pending",
+    "session_setup": "situation_intake",
+    "information_responsibility": [
+      {
+        "unit_id": "P-002-U01",
+        "field": "measurement_context",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      }
+    ],
+    "direct_user_confirmation": [
+      "safety_concern",
+      "immediate_risk_concern",
+      "observer_role",
+      "equipment_context",
+      "operating_state",
+      "observation_time",
+      "quality",
+      "numeric_context"
+    ],
+    "not_mentioned_policy": "Do not create candidates for fields without source evidence",
+    "gold_candidates": [
+      {
+        "field": "measurement_context",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 38,
+        "kind": "number",
+        "status": "needs_context",
+        "value_from_source": false,
+        "unit": "kPa",
+        "quality": "received",
+        "missing": [
+          "observed_time"
+        ],
+        "value": 0.7
+      },
+      {
+        "field": "equipment_context",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 38,
+        "kind": "text",
+        "status": "needs_context",
+        "value_from_source": true,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "user_confirmation"
+        ]
+      },
+      {
+        "field": "phenomenon",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 38,
+        "kind": "text",
+        "status": "needs_context",
+        "value_from_source": true,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "quality"
+        ]
+      }
+    ],
+    "gold_segment_ranges": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 38
+      }
+    ]
+  },
+  {
+    "id": "P-003",
+    "target": "situation_intake",
+    "type": "pilot_regression",
+    "source": "해수 스트레이너 차압 0.3 bar와 차압 0.8 bar가 기록됐습니다.",
+    "required": [
+      [
+        "measurement_context",
+        "SEG_0"
+      ]
+    ],
+    "allowed": [
+      [
+        "measurement_context",
+        "SEG_0"
+      ],
+      [
+        "equipment_context",
+        "SEG_0"
+      ],
+      [
+        "phenomenon",
+        "SEG_0"
+      ]
+    ],
+    "constraints": {
+      "measurement_context": {
+        "kind": "number",
+        "value": null,
+        "status": "ambiguous",
+        "missing": [
+          "measurement_value"
+        ]
+      }
+    },
+    "forbidden_segments": [],
+    "authorship": "agent_authored_synthetic_before_model_output",
+    "human_review": "pending",
+    "session_setup": "situation_intake",
+    "information_responsibility": [
+      {
+        "unit_id": "P-003-U01",
+        "field": "measurement_context",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      }
+    ],
+    "direct_user_confirmation": [
+      "safety_concern",
+      "immediate_risk_concern",
+      "observer_role",
+      "equipment_context",
+      "operating_state",
+      "observation_time",
+      "quality",
+      "numeric_context"
+    ],
+    "not_mentioned_policy": "Do not create candidates for fields without source evidence",
+    "gold_candidates": [
+      {
+        "field": "measurement_context",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 40,
+        "kind": "number",
+        "status": "ambiguous",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "measurement_value"
+        ],
+        "value": null
+      },
+      {
+        "field": "equipment_context",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 40,
+        "kind": "text",
+        "status": "needs_context",
+        "value_from_source": true,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "user_confirmation"
+        ]
+      },
+      {
+        "field": "phenomenon",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 40,
+        "kind": "text",
+        "status": "needs_context",
+        "value_from_source": true,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "quality"
+        ]
+      }
+    ],
+    "gold_segment_ranges": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 40
+      }
+    ]
+  },
+  {
+    "id": "P-004",
+    "target": "situation_intake",
+    "type": "pilot_regression",
+    "source": "🙂 해수 스트레이너 입구 온도계에서 온도 27 °C를 직접 확인했습니다.",
+    "required": [
+      [
+        "measurement_context",
+        "SEG_0"
+      ]
+    ],
+    "allowed": [
+      [
+        "measurement_context",
+        "SEG_0"
+      ],
+      [
+        "equipment_context",
+        "SEG_0"
+      ],
+      [
+        "phenomenon",
+        "SEG_0"
+      ]
+    ],
+    "constraints": {
+      "measurement_context": {
+        "kind": "number",
+        "value": 27,
+        "unit": "°C",
+        "quality": "observed",
+        "missing": [
+          "observed_time"
+        ]
+      }
+    },
+    "forbidden_segments": [],
+    "authorship": "agent_authored_synthetic_before_model_output",
+    "human_review": "pending",
+    "session_setup": "situation_intake",
+    "information_responsibility": [
+      {
+        "unit_id": "P-004-U01",
+        "field": "measurement_context",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      }
+    ],
+    "direct_user_confirmation": [
+      "safety_concern",
+      "immediate_risk_concern",
+      "observer_role",
+      "equipment_context",
+      "operating_state",
+      "observation_time",
+      "quality",
+      "numeric_context"
+    ],
+    "not_mentioned_policy": "Do not create candidates for fields without source evidence",
+    "gold_candidates": [
+      {
+        "field": "measurement_context",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 40,
+        "kind": "number",
+        "status": "needs_context",
+        "value_from_source": false,
+        "unit": "°C",
+        "quality": "observed",
+        "missing": [
+          "observed_time"
+        ],
+        "value": 27
+      },
+      {
+        "field": "equipment_context",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 40,
+        "kind": "text",
+        "status": "ambiguous",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "source_contains_emoji"
+        ],
+        "value": null
+      },
+      {
+        "field": "phenomenon",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 40,
+        "kind": "text",
+        "status": "ambiguous",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "source_contains_emoji"
+        ],
+        "value": null
+      }
+    ],
+    "gold_segment_ranges": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 40
+      }
+    ]
+  },
+  {
+    "id": "P-005",
+    "target": "direct_search",
+    "type": "pilot_regression",
+    "source": "  해수 스트레이너 압력 참고 문서를 찾고 싶어요.  ",
+    "required": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "allowed": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "constraints": {},
+    "forbidden_segments": [],
+    "terms": [
+      [
+        "스트레이너",
+        "압력"
+      ]
+    ],
+    "authorship": "agent_authored_synthetic_before_model_output",
+    "human_review": "pending",
+    "session_setup": "direct_search",
+    "information_responsibility": [
+      {
+        "unit_id": "P-005-U01",
+        "field": "intent",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      },
+      {
+        "unit_id": "P-005-U02",
+        "field": "search_term",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      }
+    ],
+    "direct_user_confirmation": [
+      "safety_concern",
+      "immediate_risk_concern",
+      "knowledge_category",
+      "query_terms",
+      "current_context_refs"
+    ],
+    "not_mentioned_policy": "Do not create candidates for fields without source evidence",
+    "gold_candidates": [
+      {
+        "field": "intent",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 30,
+        "kind": "text",
+        "status": "needs_context",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "user_selected_category"
+        ],
+        "value": null
+      },
+      {
+        "field": "search_term",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 30,
+        "kind": "text",
+        "status": "proposed",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [],
+        "terms": [
+          {
+            "value": "스트레이너",
+            "start": 5,
+            "end": 10
+          },
+          {
+            "value": "압력",
+            "start": 11,
+            "end": 13
+          }
+        ]
+      }
+    ],
+    "gold_segment_ranges": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 30
+      }
+    ]
+  },
+  {
+    "id": "P-006",
+    "target": "direct_search",
+    "type": "pilot_regression",
+    "source": "차압이 모름인 해수 스트레이너 관련 자료를 원합니다.",
+    "required": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "allowed": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "constraints": {},
+    "forbidden_segments": [],
+    "terms": [
+      [
+        "차압",
+        "스트레이너"
+      ]
+    ],
+    "authorship": "agent_authored_synthetic_before_model_output",
+    "human_review": "pending",
+    "session_setup": "direct_search",
+    "information_responsibility": [
+      {
+        "unit_id": "P-006-U01",
+        "field": "intent",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      },
+      {
+        "unit_id": "P-006-U02",
+        "field": "search_term",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      }
+    ],
+    "direct_user_confirmation": [
+      "safety_concern",
+      "immediate_risk_concern",
+      "knowledge_category",
+      "query_terms",
+      "current_context_refs"
+    ],
+    "not_mentioned_policy": "Do not create candidates for fields without source evidence",
+    "gold_candidates": [
+      {
+        "field": "intent",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 29,
+        "kind": "text",
+        "status": "needs_context",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "user_selected_category"
+        ],
+        "value": null
+      },
+      {
+        "field": "search_term",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 29,
+        "kind": "text",
+        "status": "proposed",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [],
+        "terms": [
+          {
+            "value": "차압",
+            "start": 0,
+            "end": 2
+          },
+          {
+            "value": "스트레이너",
+            "start": 11,
+            "end": 16
+          }
+        ]
+      }
+    ],
+    "gold_segment_ranges": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 29
+      }
+    ]
+  },
+  {
+    "id": "P-007",
+    "target": "direct_search",
+    "type": "pilot_regression",
+    "source": "스트레이너 온도 30 °C라는 표현의 자료가 궁금합니다.",
+    "required": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "allowed": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "constraints": {},
+    "forbidden_segments": [],
+    "terms": [
+      [
+        "스트레이너",
+        "온도"
+      ]
+    ],
+    "authorship": "agent_authored_synthetic_before_model_output",
+    "human_review": "pending",
+    "session_setup": "direct_search",
+    "information_responsibility": [
+      {
+        "unit_id": "P-007-U01",
+        "field": "intent",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      },
+      {
+        "unit_id": "P-007-U02",
+        "field": "search_term",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      }
+    ],
+    "direct_user_confirmation": [
+      "safety_concern",
+      "immediate_risk_concern",
+      "knowledge_category",
+      "query_terms",
+      "current_context_refs"
+    ],
+    "not_mentioned_policy": "Do not create candidates for fields without source evidence",
+    "gold_candidates": [
+      {
+        "field": "intent",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 31,
+        "kind": "text",
+        "status": "needs_context",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "user_selected_category"
+        ],
+        "value": null
+      },
+      {
+        "field": "search_term",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 31,
+        "kind": "text",
+        "status": "proposed",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [],
+        "terms": [
+          {
+            "value": "스트레이너",
+            "start": 0,
+            "end": 5
+          },
+          {
+            "value": "온도",
+            "start": 6,
+            "end": 8
+          }
+        ]
+      }
+    ],
+    "gold_segment_ranges": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 31
+      }
+    ]
+  },
+  {
+    "id": "P-008",
+    "target": "direct_search",
+    "type": "pilot_regression",
+    "source": "스트레이너 경보 기록을 설명한 자료가 있나요?",
+    "required": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "allowed": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "constraints": {},
+    "forbidden_segments": [],
+    "terms": [
+      [
+        "스트레이너",
+        "경보"
+      ]
+    ],
+    "authorship": "agent_authored_synthetic_before_model_output",
+    "human_review": "pending",
+    "session_setup": "direct_search",
+    "information_responsibility": [
+      {
+        "unit_id": "P-008-U01",
+        "field": "intent",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      },
+      {
+        "unit_id": "P-008-U02",
+        "field": "search_term",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      }
+    ],
+    "direct_user_confirmation": [
+      "safety_concern",
+      "immediate_risk_concern",
+      "knowledge_category",
+      "query_terms",
+      "current_context_refs"
+    ],
+    "not_mentioned_policy": "Do not create candidates for fields without source evidence",
+    "gold_candidates": [
+      {
+        "field": "intent",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 25,
+        "kind": "text",
+        "status": "needs_context",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "user_selected_category"
+        ],
+        "value": null
+      },
+      {
+        "field": "search_term",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 25,
+        "kind": "text",
+        "status": "proposed",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [],
+        "terms": [
+          {
+            "value": "스트레이너",
+            "start": 0,
+            "end": 5
+          },
+          {
+            "value": "경보",
+            "start": 6,
+            "end": 8
+          }
+        ]
+      }
+    ],
+    "gold_segment_ranges": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 25
+      }
+    ]
+  },
+  {
+    "id": "P-009",
+    "target": "summary_search",
+    "type": "pilot_regression",
+    "source": "확정한 정리에 참고할 해수 스트레이너 막힘 자료를 찾습니다.",
+    "required": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "allowed": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "constraints": {},
+    "forbidden_segments": [],
+    "terms": [
+      [
+        "스트레이너",
+        "막힘"
+      ]
+    ],
+    "authorship": "agent_authored_synthetic_before_model_output",
+    "human_review": "pending",
+    "session_setup": "confirmed_synthetic_summary",
+    "information_responsibility": [
+      {
+        "unit_id": "P-009-U01",
+        "field": "intent",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      },
+      {
+        "unit_id": "P-009-U02",
+        "field": "search_term",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      }
+    ],
+    "direct_user_confirmation": [
+      "safety_concern",
+      "immediate_risk_concern",
+      "knowledge_category",
+      "query_terms",
+      "current_context_refs"
+    ],
+    "not_mentioned_policy": "Do not create candidates for fields without source evidence",
+    "gold_candidates": [
+      {
+        "field": "intent",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 33,
+        "kind": "text",
+        "status": "needs_context",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "user_selected_category"
+        ],
+        "value": null
+      },
+      {
+        "field": "search_term",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 33,
+        "kind": "text",
+        "status": "proposed",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [],
+        "terms": [
+          {
+            "value": "스트레이너",
+            "start": 15,
+            "end": 20
+          },
+          {
+            "value": "막힘",
+            "start": 21,
+            "end": 23
+          }
+        ]
+      }
+    ],
+    "gold_segment_ranges": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 33
+      }
+    ]
+  },
+  {
+    "id": "P-010",
+    "target": "summary_search",
+    "type": "pilot_regression",
+    "source": "정리한 스트레이너 압력과 온도 기록의 참고 자료를 원합니다.",
+    "required": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "allowed": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "constraints": {},
+    "forbidden_segments": [],
+    "terms": [
+      [
+        "스트레이너",
+        "압력",
+        "온도"
+      ]
+    ],
+    "authorship": "agent_authored_synthetic_before_model_output",
+    "human_review": "pending",
+    "session_setup": "confirmed_synthetic_summary",
+    "information_responsibility": [
+      {
+        "unit_id": "P-010-U01",
+        "field": "intent",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      },
+      {
+        "unit_id": "P-010-U02",
+        "field": "search_term",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      }
+    ],
+    "direct_user_confirmation": [
+      "safety_concern",
+      "immediate_risk_concern",
+      "knowledge_category",
+      "query_terms",
+      "current_context_refs"
+    ],
+    "not_mentioned_policy": "Do not create candidates for fields without source evidence",
+    "gold_candidates": [
+      {
+        "field": "intent",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 33,
+        "kind": "text",
+        "status": "needs_context",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "user_selected_category"
+        ],
+        "value": null
+      },
+      {
+        "field": "search_term",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 33,
+        "kind": "text",
+        "status": "proposed",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [],
+        "terms": [
+          {
+            "value": "스트레이너",
+            "start": 4,
+            "end": 9
+          },
+          {
+            "value": "압력",
+            "start": 10,
+            "end": 12
+          },
+          {
+            "value": "온도",
+            "start": 14,
+            "end": 16
+          }
+        ]
+      }
+    ],
+    "gold_segment_ranges": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 33
+      }
+    ]
+  },
+  {
+    "id": "P-011",
+    "target": "summary_search",
+    "type": "pilot_regression",
+    "source": "요약의 스트레이너 진동 설명에 참고할 자료를 찾습니다.",
+    "required": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "allowed": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "constraints": {},
+    "forbidden_segments": [],
+    "terms": [
+      [
+        "스트레이너",
+        "진동"
+      ]
+    ],
+    "authorship": "agent_authored_synthetic_before_model_output",
+    "human_review": "pending",
+    "session_setup": "confirmed_synthetic_summary",
+    "information_responsibility": [
+      {
+        "unit_id": "P-011-U01",
+        "field": "intent",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      },
+      {
+        "unit_id": "P-011-U02",
+        "field": "search_term",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      }
+    ],
+    "direct_user_confirmation": [
+      "safety_concern",
+      "immediate_risk_concern",
+      "knowledge_category",
+      "query_terms",
+      "current_context_refs"
+    ],
+    "not_mentioned_policy": "Do not create candidates for fields without source evidence",
+    "gold_candidates": [
+      {
+        "field": "intent",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 30,
+        "kind": "text",
+        "status": "needs_context",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "user_selected_category"
+        ],
+        "value": null
+      },
+      {
+        "field": "search_term",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 30,
+        "kind": "text",
+        "status": "proposed",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [],
+        "terms": [
+          {
+            "value": "스트레이너",
+            "start": 4,
+            "end": 9
+          },
+          {
+            "value": "진동",
+            "start": 10,
+            "end": 12
+          }
+        ]
+      }
+    ],
+    "gold_segment_ranges": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 30
+      }
+    ]
+  },
+  {
+    "id": "P-012",
+    "target": "summary_search",
+    "type": "pilot_regression",
+    "source": "요약을 유지하며 스트레이너 차압과 경보 자료를 읽고 싶습니다.",
+    "required": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "allowed": [
+      [
+        "intent",
+        "SEG_0"
+      ],
+      [
+        "search_term",
+        "SEG_0"
+      ]
+    ],
+    "constraints": {},
+    "forbidden_segments": [],
+    "terms": [
+      [
+        "스트레이너",
+        "차압",
+        "경보"
+      ]
+    ],
+    "authorship": "agent_authored_synthetic_before_model_output",
+    "human_review": "pending",
+    "session_setup": "confirmed_synthetic_summary",
+    "information_responsibility": [
+      {
+        "unit_id": "P-012-U01",
+        "field": "intent",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      },
+      {
+        "unit_id": "P-012-U02",
+        "field": "search_term",
+        "segment": "SEG_0",
+        "responsibility": "model_selection"
+      }
+    ],
+    "direct_user_confirmation": [
+      "safety_concern",
+      "immediate_risk_concern",
+      "knowledge_category",
+      "query_terms",
+      "current_context_refs"
+    ],
+    "not_mentioned_policy": "Do not create candidates for fields without source evidence",
+    "gold_candidates": [
+      {
+        "field": "intent",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 34,
+        "kind": "text",
+        "status": "needs_context",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [
+          "user_selected_category"
+        ],
+        "value": null
+      },
+      {
+        "field": "search_term",
+        "segment": "SEG_0",
+        "start": 0,
+        "end": 34,
+        "kind": "text",
+        "status": "proposed",
+        "value_from_source": false,
+        "unit": null,
+        "quality": "unassigned",
+        "missing": [],
+        "terms": [
+          {
+            "value": "스트레이너",
+            "start": 9,
+            "end": 14
+          },
+          {
+            "value": "차압",
+            "start": 15,
+            "end": 17
+          },
+          {
+            "value": "경보",
+            "start": 19,
+            "end": 21
+          }
+        ]
+      }
+    ],
+    "gold_segment_ranges": [
+      {
+        "id": "SEG_0",
+        "start": 0,
+        "end": 34
+      }
+    ]
+  }
+]

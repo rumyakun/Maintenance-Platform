@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
-from pydantic import StrictBool, model_validator
+from pydantic import Field, StrictBool, model_validator
 
 from .base import ContractModel, NonEmptyStr, OpaqueId, PositiveVersion, VersionRef
-from .domain import PolicyDecision, SessionContext
+from .domain import (
+    PolicyDecision, SessionContext, SituationIntake, ObservationItem,
+    FollowupExchange, SituationSummary, KnowledgeQuery, EvidenceMatch,
+    EvidenceSelection, ReportDraft,
+)
 from .enums import (
     AllowedAction,
     ErrorCategory,
@@ -62,6 +66,31 @@ class CurrentVersions(ContractModel):
     draft_version: PositiveVersion | None = None
     policy_version: VersionRef | None = None
     catalog_version: VersionRef | None = None
+
+
+class EvidenceCard(EvidenceMatch):
+    """Read projection of a current match and its same-version synthetic record."""
+
+    title: NonEmptyStr
+    summary_text: NonEmptyStr
+    material_kind: Literal['synthetic_validation']
+    review_state: Literal['synthetic_only']
+    limitations: list[NonEmptyStr] = Field(min_length=1)
+    source_access_applicable: Literal[False]
+
+
+class SessionSnapshot(ContractModel):
+    """Only current active-session objects, without request cache/history."""
+
+    intake: SituationIntake | None
+    observations: list[ObservationItem]
+    current_observation_ids: dict[str, OpaqueId]
+    followups: list[FollowupExchange]
+    summary: SituationSummary | None
+    knowledge_query: KnowledgeQuery | None
+    matches: list[EvidenceCard]
+    selections: list[EvidenceSelection]
+    report_draft: ReportDraft | None
 
 
 class ErrorDetail(ContractModel):

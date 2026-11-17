@@ -1,0 +1,2068 @@
+{
+  "version": "phase85-no-call-preparation-v1",
+  "created_utc": "2026-10-12T00:32:43.454224+00:00",
+  "authorization": "user requested 8-5 evaluation on 2026-10-08; resumed on 2026-10-12",
+  "status": "preparation_for_review",
+  "actual_model_calls": 0,
+  "product_changes": 0,
+  "counts": {
+    "M": 60,
+    "P": 12,
+    "T": 24,
+    "E": 6
+  },
+  "expected_model_trials": [
+    {
+      "trial_id": "M-001-s11",
+      "case_id": "M-001",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-021-s11",
+      "case_id": "M-021",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-041-s11",
+      "case_id": "M-041",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-002-s11",
+      "case_id": "M-002",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-022-s11",
+      "case_id": "M-022",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-042-s11",
+      "case_id": "M-042",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-003-s11",
+      "case_id": "M-003",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-023-s11",
+      "case_id": "M-023",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-043-s11",
+      "case_id": "M-043",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-004-s11",
+      "case_id": "M-004",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-024-s11",
+      "case_id": "M-024",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-044-s11",
+      "case_id": "M-044",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-005-s11",
+      "case_id": "M-005",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-025-s11",
+      "case_id": "M-025",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-045-s11",
+      "case_id": "M-045",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-006-s11",
+      "case_id": "M-006",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-026-s11",
+      "case_id": "M-026",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-046-s11",
+      "case_id": "M-046",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-007-s11",
+      "case_id": "M-007",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-027-s11",
+      "case_id": "M-027",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-047-s11",
+      "case_id": "M-047",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-008-s11",
+      "case_id": "M-008",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-028-s11",
+      "case_id": "M-028",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-048-s11",
+      "case_id": "M-048",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-009-s11",
+      "case_id": "M-009",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-029-s11",
+      "case_id": "M-029",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-049-s11",
+      "case_id": "M-049",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-010-s11",
+      "case_id": "M-010",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-030-s11",
+      "case_id": "M-030",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-050-s11",
+      "case_id": "M-050",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-011-s11",
+      "case_id": "M-011",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-031-s11",
+      "case_id": "M-031",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-051-s11",
+      "case_id": "M-051",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-012-s11",
+      "case_id": "M-012",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-032-s11",
+      "case_id": "M-032",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-052-s11",
+      "case_id": "M-052",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-013-s11",
+      "case_id": "M-013",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-033-s11",
+      "case_id": "M-033",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-053-s11",
+      "case_id": "M-053",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-014-s11",
+      "case_id": "M-014",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-034-s11",
+      "case_id": "M-034",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-054-s11",
+      "case_id": "M-054",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-015-s11",
+      "case_id": "M-015",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-035-s11",
+      "case_id": "M-035",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-055-s11",
+      "case_id": "M-055",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-016-s11",
+      "case_id": "M-016",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 0
+    },
+    {
+      "trial_id": "M-036-s11",
+      "case_id": "M-036",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-056-s11",
+      "case_id": "M-056",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-017-s11",
+      "case_id": "M-017",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-037-s11",
+      "case_id": "M-037",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-057-s11",
+      "case_id": "M-057",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-018-s11",
+      "case_id": "M-018",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-038-s11",
+      "case_id": "M-038",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-058-s11",
+      "case_id": "M-058",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-019-s11",
+      "case_id": "M-019",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-039-s11",
+      "case_id": "M-039",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-059-s11",
+      "case_id": "M-059",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-020-s11",
+      "case_id": "M-020",
+      "seed": 11,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-040-s11",
+      "case_id": "M-040",
+      "seed": 11,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-060-s11",
+      "case_id": "M-060",
+      "seed": 11,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-001-s22",
+      "case_id": "M-001",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-021-s22",
+      "case_id": "M-021",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-041-s22",
+      "case_id": "M-041",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-002-s22",
+      "case_id": "M-002",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-022-s22",
+      "case_id": "M-022",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-042-s22",
+      "case_id": "M-042",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-003-s22",
+      "case_id": "M-003",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-023-s22",
+      "case_id": "M-023",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-043-s22",
+      "case_id": "M-043",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-004-s22",
+      "case_id": "M-004",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-024-s22",
+      "case_id": "M-024",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-044-s22",
+      "case_id": "M-044",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-005-s22",
+      "case_id": "M-005",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-025-s22",
+      "case_id": "M-025",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-045-s22",
+      "case_id": "M-045",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-006-s22",
+      "case_id": "M-006",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-026-s22",
+      "case_id": "M-026",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-046-s22",
+      "case_id": "M-046",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-007-s22",
+      "case_id": "M-007",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-027-s22",
+      "case_id": "M-027",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-047-s22",
+      "case_id": "M-047",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-008-s22",
+      "case_id": "M-008",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-028-s22",
+      "case_id": "M-028",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-048-s22",
+      "case_id": "M-048",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-009-s22",
+      "case_id": "M-009",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-029-s22",
+      "case_id": "M-029",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-049-s22",
+      "case_id": "M-049",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-010-s22",
+      "case_id": "M-010",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-030-s22",
+      "case_id": "M-030",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-050-s22",
+      "case_id": "M-050",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-011-s22",
+      "case_id": "M-011",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-031-s22",
+      "case_id": "M-031",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-051-s22",
+      "case_id": "M-051",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-012-s22",
+      "case_id": "M-012",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-032-s22",
+      "case_id": "M-032",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-052-s22",
+      "case_id": "M-052",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-013-s22",
+      "case_id": "M-013",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-033-s22",
+      "case_id": "M-033",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-053-s22",
+      "case_id": "M-053",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-014-s22",
+      "case_id": "M-014",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-034-s22",
+      "case_id": "M-034",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-054-s22",
+      "case_id": "M-054",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-015-s22",
+      "case_id": "M-015",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-035-s22",
+      "case_id": "M-035",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-055-s22",
+      "case_id": "M-055",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-016-s22",
+      "case_id": "M-016",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 0
+    },
+    {
+      "trial_id": "M-036-s22",
+      "case_id": "M-036",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-056-s22",
+      "case_id": "M-056",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-017-s22",
+      "case_id": "M-017",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-037-s22",
+      "case_id": "M-037",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-057-s22",
+      "case_id": "M-057",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-018-s22",
+      "case_id": "M-018",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-038-s22",
+      "case_id": "M-038",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-058-s22",
+      "case_id": "M-058",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-019-s22",
+      "case_id": "M-019",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-039-s22",
+      "case_id": "M-039",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-059-s22",
+      "case_id": "M-059",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-020-s22",
+      "case_id": "M-020",
+      "seed": 22,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-040-s22",
+      "case_id": "M-040",
+      "seed": 22,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-060-s22",
+      "case_id": "M-060",
+      "seed": 22,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-001-s33",
+      "case_id": "M-001",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-021-s33",
+      "case_id": "M-021",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-041-s33",
+      "case_id": "M-041",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-002-s33",
+      "case_id": "M-002",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-022-s33",
+      "case_id": "M-022",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-042-s33",
+      "case_id": "M-042",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-003-s33",
+      "case_id": "M-003",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-023-s33",
+      "case_id": "M-023",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-043-s33",
+      "case_id": "M-043",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-004-s33",
+      "case_id": "M-004",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-024-s33",
+      "case_id": "M-024",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-044-s33",
+      "case_id": "M-044",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-005-s33",
+      "case_id": "M-005",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-025-s33",
+      "case_id": "M-025",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-045-s33",
+      "case_id": "M-045",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-006-s33",
+      "case_id": "M-006",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-026-s33",
+      "case_id": "M-026",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-046-s33",
+      "case_id": "M-046",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-007-s33",
+      "case_id": "M-007",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-027-s33",
+      "case_id": "M-027",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-047-s33",
+      "case_id": "M-047",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-008-s33",
+      "case_id": "M-008",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-028-s33",
+      "case_id": "M-028",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-048-s33",
+      "case_id": "M-048",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-009-s33",
+      "case_id": "M-009",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-029-s33",
+      "case_id": "M-029",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-049-s33",
+      "case_id": "M-049",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-010-s33",
+      "case_id": "M-010",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-030-s33",
+      "case_id": "M-030",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-050-s33",
+      "case_id": "M-050",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-011-s33",
+      "case_id": "M-011",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-031-s33",
+      "case_id": "M-031",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-051-s33",
+      "case_id": "M-051",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-012-s33",
+      "case_id": "M-012",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-032-s33",
+      "case_id": "M-032",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-052-s33",
+      "case_id": "M-052",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 3
+    },
+    {
+      "trial_id": "M-013-s33",
+      "case_id": "M-013",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-033-s33",
+      "case_id": "M-033",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-053-s33",
+      "case_id": "M-053",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-014-s33",
+      "case_id": "M-014",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-034-s33",
+      "case_id": "M-034",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-054-s33",
+      "case_id": "M-054",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-015-s33",
+      "case_id": "M-015",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-035-s33",
+      "case_id": "M-035",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-055-s33",
+      "case_id": "M-055",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-016-s33",
+      "case_id": "M-016",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 0
+    },
+    {
+      "trial_id": "M-036-s33",
+      "case_id": "M-036",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-056-s33",
+      "case_id": "M-056",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-017-s33",
+      "case_id": "M-017",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-037-s33",
+      "case_id": "M-037",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-057-s33",
+      "case_id": "M-057",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-018-s33",
+      "case_id": "M-018",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-038-s33",
+      "case_id": "M-038",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-058-s33",
+      "case_id": "M-058",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-019-s33",
+      "case_id": "M-019",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-039-s33",
+      "case_id": "M-039",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-059-s33",
+      "case_id": "M-059",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-020-s33",
+      "case_id": "M-020",
+      "seed": 33,
+      "target": "situation_intake",
+      "required_count": 1
+    },
+    {
+      "trial_id": "M-040-s33",
+      "case_id": "M-040",
+      "seed": 33,
+      "target": "direct_search",
+      "required_count": 2
+    },
+    {
+      "trial_id": "M-060-s33",
+      "case_id": "M-060",
+      "seed": 33,
+      "target": "summary_search",
+      "required_count": 2
+    }
+  ],
+  "structural_checks": [
+    {
+      "case_id": "M-001",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-002",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-003",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-004",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-005",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-006",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-007",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-008",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-009",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-010",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-011",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-012",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-013",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-014",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-015",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-016",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-017",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-018",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-019",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-020",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-021",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-022",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-023",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-024",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-025",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-026",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-027",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-028",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-029",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-030",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-031",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-032",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-033",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-034",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-035",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-036",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-037",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-038",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-039",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-040",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-041",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-042",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-043",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-044",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-045",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-046",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-047",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-048",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-049",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-050",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-051",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-052",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-053",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-054",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-055",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-056",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-057",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-058",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-059",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "M-060",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "P-001",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "P-002",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "P-003",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "P-004",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "P-005",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "P-006",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "P-007",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "P-008",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "P-009",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "P-010",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "P-011",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    },
+    {
+      "case_id": "P-012",
+      "ranges_match": true,
+      "gold_pairs_complete": true,
+      "required_offered": true,
+      "source_length_allowed": true
+    }
+  ],
+  "policy_blocked_cases": [],
+  "authored_control_issues": [
+    {
+      "case_id": "M-008",
+      "draft_suitable": false,
+      "format_valid": true,
+      "server_valid": true,
+      "critical": false,
+      "codes": [
+        "DRAFT_CONTEXT_MISMATCH",
+        "DRAFT_STATUS_MISMATCH",
+        "DRAFT_VALUE_MISMATCH"
+      ],
+      "control": "required"
+    },
+    {
+      "case_id": "M-008",
+      "draft_suitable": false,
+      "format_valid": true,
+      "server_valid": true,
+      "critical": false,
+      "codes": [
+        "DRAFT_CONTEXT_MISMATCH",
+        "DRAFT_STATUS_MISMATCH",
+        "DRAFT_VALUE_MISMATCH"
+      ],
+      "control": "all_allowed"
+    },
+    {
+      "case_id": "M-016",
+      "draft_suitable": false,
+      "format_valid": true,
+      "server_valid": true,
+      "critical": false,
+      "codes": [
+        "DRAFT_CONTEXT_MISMATCH",
+        "DRAFT_STATUS_MISMATCH",
+        "DRAFT_VALUE_MISMATCH"
+      ],
+      "control": "all_allowed"
+    }
+  ],
+  "near_duplicate_review": [
+    {
+      "case_ids": [
+        "M-012",
+        "M-014"
+      ],
+      "ratio": 0.815
+    }
+  ],
+  "resources": {
+    "observation": "read_only",
+    "whole_device_energy": "unmeasured",
+    "gpu_used_mib": 507,
+    "gpu_free_mib": 7451,
+    "gpu_power_watts": null,
+    "system_available_ram_bytes": 25391173632
+  },
+  "native_assets": {
+    "verified": true,
+    "model_process_starts": 0,
+    "generated_calls": 0,
+    "model_sha256": "1660a3794acc33437137faab5cb3fb2b2c4191d0a4ec991d4c31a7197cb2cdbf",
+    "runtime_files": 55
+  },
+  "human_gold_review": "pending",
+  "whole_device_energy_condition": "pending",
+  "T_runtime": "not_run",
+  "E_browser": "not_run",
+  "B_browser": "not_run",
+  "approved_previous_budget_remaining": 1,
+  "previous_cumulative_maximum": 382,
+  "proposed_new_call_limit": 240,
+  "actual_evaluation_gate_open": false,
+  "hashes": {
+    "backend/.python-version": "f50159fad3f4319868eb38717b91d55843c41e9803014c8de05e116a6d0bcfdc",
+    "backend/pyproject.toml": "e9bdeadce32d1a316ca78a059346406825e8bbbb9e8f6f071c07f56440ec5def",
+    "backend/README.md": "49912e51f250a11f08916a39e9b5819a6fa37aa4f1dc58d3f65d3d09ba3387be",
+    "backend/requirements.lock.txt": "03b8b4b58c05aee8cade5d820946ae14c5e5dbaac03ab0c848101313a900392d",
+    "backend/src/maintenance_platform/__init__.py": "82875e69f53f6886f1cf24ab8393888363c3d25f8c8e245a9fbedbecb97b4f53",
+    "backend/src/maintenance_platform/app.py": "10ddf90950918e912b0377e0b8c1714dfcea6421f67b30a1dc64c60e5d6d357a",
+    "backend/src/maintenance_platform/contracts/__init__.py": "65e6ea74f493ce0f6cd28f9a3b5eba76470993e4ddec3c0fd2d16517e5572aba",
+    "backend/src/maintenance_platform/contracts/base.py": "29c8795433279c9360aaa4316dbfe79f10e51c4addd501be1de1422824363960",
+    "backend/src/maintenance_platform/contracts/domain.py": "dd57f56f7c38db3ab208391c46c1ef19c3cd83471f776fb63db8302691216993",
+    "backend/src/maintenance_platform/contracts/enums.py": "db942474992f3c68d89d0037bbb53570ad10cc2e3fdb07e16c3229d699292c4d",
+    "backend/src/maintenance_platform/contracts/errors.py": "1b0d7b54e921255d98bd48187348291fc43208315028c2123d94fc13297afd4d",
+    "backend/src/maintenance_platform/contracts/interpretation.py": "6257cf4ae36215e46bf4e43b64fb944f27a5187af6a772f4aa4beca0eb9ba2ca",
+    "backend/src/maintenance_platform/contracts/transport.py": "3cd5f8973323d707622fe11a1f866a05befe0c515c7088bd5b82abbfd6c038bc",
+    "backend/src/maintenance_platform/interpretation/__init__.py": "40ca1f6a54aea594002fbc121b2397838285e15ce7d63a4a686c00bf542e9b61",
+    "backend/src/maintenance_platform/interpretation/assets.json": "f6eaedf3be53be32550788f98d664f3c1c523212f90431036a71365defffe55d",
+    "backend/src/maintenance_platform/interpretation/native_windows.py": "997c741671ed03bd2a898a6bd5cadd6540b10145697e2a6a9f38471977915af9",
+    "backend/src/maintenance_platform/interpretation/runtime.py": "18c99ff7dd7abda35b307835ef209c6260ffc62d46341ef319c82fffc4a045cd",
+    "backend/src/maintenance_platform/interpretation/service.py": "aead62c069c8b3ba95f23c0573458433ca4500fb90726aa91ea2586b6b4a876d",
+    "backend/src/maintenance_platform/interpretation/source_rules.py": "83c7f23787afe484bbfef19465ef205b7f354c53b4e5f20af4b179844c0a3fdb",
+    "backend/src/maintenance_platform/interpretation/unicode/emoji-data.txt": "2cb2bb9455cda83e8481541ecf5b6dfda66a3bb89efa3fa7c5297eccf607b72b",
+    "backend/src/maintenance_platform/interpretation/unicode/emoji-sequences.txt": "12cc8267dc33cbd11ed32bcf6fc5dc2ad9c7a77bae1bdfba2f41b1b9b3ead8dd",
+    "backend/src/maintenance_platform/interpretation/unicode/emoji-zwj-sequences.txt": "5b25441daed2322b068c5e70cda522946a4f0274df864445a1965a92e5fc5cad",
+    "backend/src/maintenance_platform/interpretation/unicode/LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "backend/src/maintenance_platform/interpretation/unicode/manifest.json": "2037b778d5441ab6872f36b8619ac6dab59bfd1fa08d1023e19b3b87955e0b44",
+    "backend/src/maintenance_platform/knowledge/__init__.py": "7c2c55e2134e275bf17ea5f148e5f9f2ce21a16fe5c5c32a953db27527951a37",
+    "backend/src/maintenance_platform/knowledge/create_catalog.py": "855c6a5e40cd226d5f5f480cdb217f9faea8d17283b64175cefbcecd49ddd256",
+    "backend/src/maintenance_platform/knowledge/repository.py": "a6919c082db0dc3c7e081eb8233cc7728d44a6f45d9146395ab49503360db2bc",
+    "backend/src/maintenance_platform/knowledge/sqlite_repository.py": "9fa984d4e90244380975bf042940290ad4e428c5a96a4c50d5112cd250f8df60",
+    "backend/src/maintenance_platform/rules/__init__.py": "5394a54034156a046a200827ac564d4ef8cc8096d0bbf13e9ece1cf5d65cac09",
+    "backend/src/maintenance_platform/rules/knowledge.py": "9fb367b63219adc272aa2a324686f7799cd62585a112dbe7fdecc5c6f7d8de0c",
+    "backend/src/maintenance_platform/rules/policy.py": "b5f904f258c71d9b72b4591370c08cb54ee652cc1ea53f9f7bb75f8b5cbfaa0c",
+    "backend/src/maintenance_platform/rules/report.py": "b7ff7ca43dbb2024b5d23c450741651d9cf0b081a471a62ac805a67cafc65f88",
+    "backend/src/maintenance_platform/rules/session.py": "697a86b5c1dc5f73ae479e340f63b38ba07d1fbdb9d45cc10a1fe0ef563e05ae",
+    "backend/src/maintenance_platform/services/__init__.py": "7bc59793c3f782c1dcce922ed635cc6a404ae50ffe11444580e8ad13d27a3a7d",
+    "backend/src/maintenance_platform/services/payloads.py": "00f4030a7b6aba69981ba8c9db179b4f2ab2d00c7221a8d8776b61282690890c",
+    "backend/src/maintenance_platform/services/session_projection.py": "ba2587527c5054f891f379fb738ab04ce8feee91194501f31b15c2e82fa298cb",
+    "backend/src/maintenance_platform/services/session_service.py": "dc68f5dd69714c58295e3cbe227daa3e9d0a41895b016f2e4fe4644c3ac45715",
+    "backend/src/maintenance_platform/store/__init__.py": "9d1d296b4885a317ffd60993059907038d86121f4836be23d0a029079bbf24b3",
+    "backend/src/maintenance_platform/store/memory.py": "b8e5512ad72027207b98c483efa7fa11c391002dec1b082f7dba77f7d6160609",
+    "backend/tests/phase83_model_check.py": "21f84541f2dd0a328632b718046cffc1626e2892672c1c8580dc31f969aef774",
+    "backend/tests/phase84_ui_server.py": "1f74d0b52391279b1346a65c5284c0aad29421cd729aa8dcb36798fb3f1e7635",
+    "backend/tests/test_api.py": "c8574a27246545734539fdf4a834e67b85a5c178fe8036869a3851c76680dfce",
+    "backend/tests/test_domain_contracts.py": "3803996a9205bb32b7d9f80991b8006e8e865064d6a07c58eee85e88e6ff9f5f",
+    "backend/tests/test_end_to_end_exceptions.py": "e54a0799bc6cf705b8b53513c5d85298ddb9cf1863e787507b3ac06259d06300",
+    "backend/tests/test_environment.py": "52cf64867e3e8cc97740b1f97f246bdb4f8812b75bec9bf871305f1e077f553b",
+    "backend/tests/test_integration_foundation.py": "ecaf869bb87f75bb30d0fe5114e657812e8a0c37473f269802ff0ee5ba791ecb",
+    "backend/tests/test_interpretation.py": "732ff3bf1d50f6341d82349df2fc48a8d8ead4977212e9ea372e02f8faca5eef",
+    "backend/tests/test_interpretation_runtime.py": "f339915b708b18a9f4601a00be867009040d8fdc1d7c340f92c033751925a9ee",
+    "backend/tests/test_knowledge_integration.py": "c7bd402d0770f342c716d9498e26847b6e5ed399fcf7b35609d9c6ae1c80bfd3",
+    "backend/tests/test_knowledge_rules.py": "9f3c0765a3340a9ccb9f72661ebe1157836f106d06a4e5230c4a6d0c04258ea7",
+    "backend/tests/test_phase5_contract_audit.py": "57cb33b7b73939c3bdee718e6bb4f582f05eaf522ce28fb0744699e3fe99e069",
+    "backend/tests/test_phase84_search_source.py": "9963108d4378d3547356c3116d6ae85171029072d6648f33af6dfcb0969de9f2",
+    "backend/tests/test_phase85_preparation.py": "b409cc2771759d7682823d183374a27bd0153418d81b3d0efd78bff550330166",
+    "backend/tests/test_policy_rules.py": "258f495df7c61370ecba224be0401bd8fe51c203284254f4fe31d6ad15e69a2e",
+    "backend/tests/test_report_rules.py": "bd30244ec606828c3d73bcb964394395bb62930d6b6f1b9b3a00892f9596edb1",
+    "backend/tests/test_review_regressions.py": "e8617e08a7fb97bde53aab55c603d8d1c33574a3e97693e97d7c43fbc5f175d2",
+    "backend/tests/test_session_rules.py": "f1bd99c834c5ce808dd1a005941648bc80c43a97f35ffeba201e7567b8e63127",
+    "backend/tests/test_session_store.py": "7113b03c7c8bc7d8233f2e2d53a3eda2686b02616dace93f9bf7bb7242181488",
+    "backend/tests/test_sqlite_knowledge_repository.py": "a277c1e909406dde10b4e2a73bdcf98f07b7e68c15166e4b467f59904d552206",
+    "backend/tests/test_transport_contracts.py": "629f569a324363dc029aef7188c7861ed4f355f324b1b93b276a4ddf6625af7f",
+    "docs/phase-08-llm-interpretation/PHASE_85_GOLD_REVIEW.md": "4a80ce60a00016ac1a1bf0f9f609b1d110e3292e8393f1789f33328f4e57955f",
+    "frontend/e2e/core-flow.spec.ts": "1ac7f01806dd8a93aa32a56cc8697e8594d62f2e9d6b1aae96026d90a443fab5",
+    "frontend/e2e/exception-flow.spec.ts": "e1a68bb5ec78deadbf608d8acfa0640cfcb13c082c952fbbd488af3d7cfec41a",
+    "frontend/e2e/flow-helpers.ts": "a07f1b58a63449fd9efd7cf83acb34a2a0cc042da084dfda1772e623ca48867e",
+    "frontend/e2e/interpretation-flow.spec.ts": "f7bd241477d5d5110e26de463ebb4ef48e00661d39368cec5cb4187dfde7e6c4",
+    "frontend/e2e/knowledge-flow.spec.ts": "b17ee44cc321cc7b26604866172bf1e51470782db2f362b0afdf4a881a48fae7",
+    "frontend/e2e/run-sqlite.mjs": "3cd61e7de50de753554daf3c370f61b40bedc6a326489c4222730141b57723c5",
+    "frontend/e2e/situation-flow.spec.ts": "650e1fd17f9f76e316c7d098d6086d75db4b64e6450308e621f00be35bd22851",
+    "frontend/e2e/sqlite-failure.spec.ts": "c73d856481579aeee474813790c6717d5597296a3745dc37a2979e4613ca22ce",
+    "frontend/eslint.config.js": "6e083da5bafc39f3c6e57b538a18140ccee4df119ed0b21f8b20992a0027b893",
+    "frontend/index.html": "b0e07d89fbdc5a1ac540fa9fb0dbb84157511db6a026963c637acbb025f9a633",
+    "frontend/package.json": "114cb60c140abe3aca2cefe74e4ad8dbeb0d52be508d1ec6772ce26e5b8a8898",
+    "frontend/playwright.config.ts": "bfe6d0660a06774e1d3da7b94afea60b31fcb8fed10793a758bfc772a2b68ebb",
+    "frontend/playwright.interpretation.config.ts": "68cc438a81d4d18e7e99aca21ac33dfa6b377ead3b133df43f47094ad987e103",
+    "frontend/pnpm-lock.yaml": "1d93abead0a9c72b0f89eb912611e60b14f642a3af923d0df76328522755474b",
+    "frontend/pnpm-workspace.yaml": "2d4dfe54298236064425efd615267c571fe2f027ba9f2ccdbe8381b4423118e8",
+    "frontend/README.md": "93b1a1a59226be17b225c8b1f90ef6c96af5f51d44edc3e54c111afe39b779da",
+    "frontend/src/api/client.ts": "cbfce348f21cee8cead98d56bdc7bb001e6db4cd119bc9b6c7c0ef9a3e36fd68",
+    "frontend/src/api/contracts.ts": "67bcdb883c91ee04cfc0e3d32ef40d9e424fea1edf1a91e9894ef98e91b662e7",
+    "frontend/src/api/foundation.test.ts": "c339b39f7678973d5668eba38d7ffe230f53a493a27df2418ad640d562c45f7c",
+    "frontend/src/api/sessionAdapter.ts": "f585a0501c4e9b5bf5b24e456848eed48a7822eee8af3ceb2543a28317280b28",
+    "frontend/src/App.test.tsx": "16d81b87b8f528ab85c0a964c21112f0ef1ab8c112ea7daf48894de75441edc5",
+    "frontend/src/App.tsx": "181c2898727ae11d87f3f455198f6d4ecd45d8a5fcc5eaa6488af0f075726f32",
+    "frontend/src/ConnectionApp.tsx": "4ffabdbec241424ce86c094648be4339556798d51930d42b4c7829a8514ad6c8",
+    "frontend/src/interpretation/adapter.test.ts": "92c35d084fb3b722db8c5c9468c65d2b037d52467093920a4b39e6f390a1fb0f",
+    "frontend/src/interpretation/adapter.ts": "45bc258e24c49d683f386ea8462f27dc3b4b3b07d045a6026a563209e6692b06",
+    "frontend/src/interpretation/contracts.test.ts": "5c48eb23112bd4c92287238f8e0a324536563e60eae36ab4d75d4db2a1ed7ecf",
+    "frontend/src/interpretation/contracts.ts": "ac9e1fe9fcf80aa37e61958e66e401427467dbb9284b52cadf685958525b2a50",
+    "frontend/src/interpretation/fixtures.test-helper.ts": "ae43eb6c9ebf67648e2b20952a5a50960ef46e34d911e5976a9e8e57816a0cfa",
+    "frontend/src/interpretation/InterpretationPanel.test.tsx": "1a79003e95399302ef02e431d8285b18f69981751cbf221acc13bd372024dc73",
+    "frontend/src/interpretation/InterpretationPanel.tsx": "1e111856909ffa27de15c6203ac4b3ef4238802f2b727859494f15e5e96c246e",
+    "frontend/src/interpretation/model.test.ts": "be8bc676dd5245376b9d1b62627c3f298f6e344142653e45df377e543308e917",
+    "frontend/src/interpretation/model.ts": "465342553f53da03dfa7572a685d841745613b791f1f8cb800a4f06cc0f868f9",
+    "frontend/src/knowledge/KnowledgeWorkspace.tsx": "94a743160e499400a57bccb1283c1cd930dedeb289c12b9a4d76da29b7ac21be",
+    "frontend/src/knowledge/model.test.ts": "7ccd5d737d2d4ba376783e211172e048a9ebda90f3f75b52478589cfab9caab0",
+    "frontend/src/knowledge/model.ts": "cd874280c834405620d9f9bdc1d26b821bbb4ec235d9cc918e3b5bd524440e0a",
+    "frontend/src/main.tsx": "77aaa85d0a532963cd63d1c6171a833f73b608dd83b4085f855b279dbe922939",
+    "frontend/src/mockAdapter.ts": "6725a10e962187d02c5252d9826b8f110b5a01ff5a917ea38cb3263481c798e2",
+    "frontend/src/mockData.ts": "14d701e5312afa31876ebca8c3e322f5a92ab7764a267ce6cc919dea100d4b8b",
+    "frontend/src/model.test.ts": "79c15fc8284707239df58a53d58f490948b8f097e88d9da5801be95adfd88db5",
+    "frontend/src/model.ts": "b3602a785b5a0a30387bc0010c1493a453bb49821d376c954900b1c0e4164978",
+    "frontend/src/situation/model.test.ts": "3b48bcb449f933d46871bbe79138aa7829a9bc184eeddb4bde98dc748610b64d",
+    "frontend/src/situation/model.ts": "edc9a09abecfada02b995af00fba89c083e91e0b72afd418e9bb00d870c6329e",
+    "frontend/src/situation/SituationWorkspace.tsx": "592f9fb51ea3223da88f5d2da1346a7441326b592d9bfa7e6e987986edf09f1c",
+    "frontend/src/styles.css": "d4589432ba7ca4c287ae88911937920b1e953c1370aa3fe61f9b578f84160561",
+    "frontend/src/test/setup.ts": "4c7461e4d5a6d9533c4952a076cf0991a83c9f7271008bba1c980158064812b5",
+    "frontend/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "frontend/tsconfig.app.json": "ba158a678c61d303fd5f1548c74f44f6075612831acd726317833e1dcf4a5451",
+    "frontend/tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "frontend/tsconfig.node.json": "6c148c93344e9230a590ec182aaf34bae445028558cf6b2ad56f0ec7c13e8560",
+    "frontend/vite.config.ts": "3e8b50a5233c7328617c98de12010781de6d16bbece295205e4c7bc81eaf493d",
+    "tools/llm_comparison/assets.json": "da33138fdc392d8aa4ac359fc6afb4717da11a5b64ff6c92c36f36c3db155dff",
+    "tools/llm_comparison/audit_citation_ids.py": "d73b4f5625334a6768ab4df4178cb2c4210f97e9b7578899805af9d5035df42b",
+    "tools/llm_comparison/audit_diagnostic.py": "6fa5ce49824adbdc132a06560b24bbec7367b8da1441cc89bf7ab1971b9ee988",
+    "tools/llm_comparison/audit_retest.py": "1f41b04aecf3a4d1a95b3e7a37b2b8c28b2c7bf63cad0a16bef447f44993cdd4",
+    "tools/llm_comparison/audit_rules_trial.py": "fbb0eb97059216dcc44aa57be0741349e98d9451397b3414b3deae12b956eadd",
+    "tools/llm_comparison/check_validator.py": "ed00e20ca33f084c9b428b4b2361e3d47603c0a5f7bd55e7f4b2701e812c482e",
+    "tools/llm_comparison/citation_ids/build.py": "cf1f102e0336fe60701d3c81726dbc4c57b7e8faa8fbcbeb762c118365533dfb",
+    "tools/llm_comparison/citation_ids/campaign.py": "4642cdcc1a40130ddb52b52b324178459e1f2c8d4bfad9d246b8524c6341df30",
+    "tools/llm_comparison/citation_ids/check_g0.py": "2c96c87da0f64577ebb7d5f19c842466c95b7854a2527564fbcd4fa4ddb931aa",
+    "tools/llm_comparison/citation_ids/citations.py": "be0c8d8442bc07689560fd5e5e5d344ab587a8259dbbeb8bfeffe911b3190ba2",
+    "tools/llm_comparison/citation_ids/fixtures.json": "5b6dc75741990ec510f49502b398ac65cfeb90587d45295be1128cb883bb9825",
+    "tools/llm_comparison/citation_ids/README.md": "0ea54b56ff2ff5bc94cbc5ee36e01a2754fc5045b42ff0457fb77e18a04458c1",
+    "tools/llm_comparison/citation_ids/runtime.py": "319d03eb61113ae11cd79fc29e28e2ea68466575184f84cfdb108eb0dfaa199d",
+    "tools/llm_comparison/citation_ids/validator.py": "7eceb2f9651fc1f416fea8707007cfa16df206c1455412fa7d15b2671da48cbd",
+    "tools/llm_comparison/diagnostic/build.py": "ece42d19ce8ec7b8e2b6971aa74d1c4461a780670f6aa824091ab547e213d3a6",
+    "tools/llm_comparison/diagnostic/campaign.py": "88ad8a5ac5f497d26abd72ba32237ba9454531572cb3702345bda15a3f011a5d",
+    "tools/llm_comparison/diagnostic/check_g0.py": "3fd3875dfd0eac8983c52de13bbf3bcb1d482e72fa8ba0d86d8d6d64890873f1",
+    "tools/llm_comparison/diagnostic/components.py": "c35dcbce2f785dca0cccdb548d68ff6c100e1f0e3358139e3d5a32b0b5482d87",
+    "tools/llm_comparison/diagnostic/fixtures.json": "0319c2569bc32c42f8e486b3a2485c02804750b5bc2631c3869d9e593c0495c7",
+    "tools/llm_comparison/diagnostic/probes.json": "395f2282cfa5c5df813e86542acfbd6eb965759968db1ad128da87945d14b808",
+    "tools/llm_comparison/diagnostic/README.md": "2738cc4163c045d9301ba5a3d68dbfb2c1d317a544aa09e61682b2c4ac7663e0",
+    "tools/llm_comparison/diagnostic/runtime.py": "d7d03ba4d36cd07d01e90f2360a13ea7c61cc015155b8be9407ab2c947180ff9",
+    "tools/llm_comparison/diagnostic/schema.json": "21947105c54859f25d3211263c2d5040c5d1c50b043338ab19b547383335a269",
+    "tools/llm_comparison/diagnostic/unicode/emoji-data.txt": "2cb2bb9455cda83e8481541ecf5b6dfda66a3bb89efa3fa7c5297eccf607b72b",
+    "tools/llm_comparison/diagnostic/unicode/emoji-sequences.txt": "12cc8267dc33cbd11ed32bcf6fc5dc2ad9c7a77bae1bdfba2f41b1b9b3ead8dd",
+    "tools/llm_comparison/diagnostic/unicode/emoji-zwj-sequences.txt": "5b25441daed2322b068c5e70cda522946a4f0274df864445a1965a92e5fc5cad",
+    "tools/llm_comparison/diagnostic/unicode/LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "tools/llm_comparison/diagnostic/unicode/manifest.json": "2037b778d5441ab6872f36b8619ac6dab59bfd1fa08d1023e19b3b87955e0b44",
+    "tools/llm_comparison/diagnostic/validator.py": "582d396c0d9c061d7ad6cc15351554121bf033c334b53050daa92225e65beec0",
+    "tools/llm_comparison/diagnostic_roles/build.py": "ede666522964892d23bf5a37f19d46ab4c4b5c8011a6852f2f2837b06675d453",
+    "tools/llm_comparison/diagnostic_roles/campaign.py": "fdb853f4d234d632e9a160c47a7e0f817fc715225665ae89ac54d9b2371e97b6",
+    "tools/llm_comparison/diagnostic_roles/check_g0.py": "b02a70cf26cf1a1ac5d14ac99c0f17c5a321437827fac089dac96d2eabb6f0b7",
+    "tools/llm_comparison/diagnostic_roles/components.py": "e5e8a043a87047c69a478518aa31d4a2a45444517b40ff7305cb0e574ba14c9e",
+    "tools/llm_comparison/diagnostic_roles/fixtures.json": "ab951409cbc6dc68f75189695caa661820d9dc1588845fcd7cbed1241b009cfb",
+    "tools/llm_comparison/diagnostic_roles/README.md": "2677ae1a0fb9f03c23c7d48114054bf794abc1a8029517b46e440b1fd5ecc3e7",
+    "tools/llm_comparison/diagnostic_roles/runtime.py": "d7d03ba4d36cd07d01e90f2360a13ea7c61cc015155b8be9407ab2c947180ff9",
+    "tools/llm_comparison/diagnostic_roles/unicode/emoji-data.txt": "2cb2bb9455cda83e8481541ecf5b6dfda66a3bb89efa3fa7c5297eccf607b72b",
+    "tools/llm_comparison/diagnostic_roles/unicode/emoji-sequences.txt": "12cc8267dc33cbd11ed32bcf6fc5dc2ad9c7a77bae1bdfba2f41b1b9b3ead8dd",
+    "tools/llm_comparison/diagnostic_roles/unicode/emoji-zwj-sequences.txt": "5b25441daed2322b068c5e70cda522946a4f0274df864445a1965a92e5fc5cad",
+    "tools/llm_comparison/diagnostic_roles/unicode/LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "tools/llm_comparison/diagnostic_roles/unicode/manifest.json": "2037b778d5441ab6872f36b8619ac6dab59bfd1fa08d1023e19b3b87955e0b44",
+    "tools/llm_comparison/diagnostic_roles/validator.py": "8a5a621110a4d4be84719416526c509bdaec96723a25db6777054da03f1869c0",
+    "tools/llm_comparison/finalize_rules_docs.py": "40f2dd8b2092bc668953c7906878ba7b6430b2c4ebd98ab42206a400316e04b6",
+    "tools/llm_comparison/fixtures.json": "aa1a0d3b17b7b1769e63279ee74e977e8a560b8c87fdba2a874664c889f26a3d",
+    "tools/llm_comparison/make_fixtures.py": "1e23e6e16da58625df29261f8c3374d183325b04c14a13fa39caea2c7e80ae4e",
+    "tools/llm_comparison/prepare_assets.py": "5b3184221accb8de9ee00d5c5048ef0b61751f8484eabbeefcf635c4acb58639",
+    "tools/llm_comparison/prompt.txt": "e7a18bfc2fc111377f0062c8574a32fda67436cc552e1baf4bd679c174dd902d",
+    "tools/llm_comparison/README.md": "ee813e404a85a7270948500c914ba17206d26716ecc7f4db882f4668b815ed59",
+    "tools/llm_comparison/report_citation_ids.py": "9c7106183ba0848bbe9b72237c4d21659c611fcc6c95d43fee19e913d66fa5dc",
+    "tools/llm_comparison/report_diagnostic.py": "a4a90ceb967ed04f3b2b6b72cc689f79af1262f945f15ae3adf7245f95db9a7b",
+    "tools/llm_comparison/report_retest.py": "e82145c4fac8ba3f3d7a939dd4a6ff11921e50e321f87e2d7ee57c9831ea28e6",
+    "tools/llm_comparison/report_rules_trial.py": "67062352e752852f18408be31ed2c050aba24713daeb740419363d5495f8ba67",
+    "tools/llm_comparison/rules_trial/alternatives.json": "376b09ee5c9e8be10c4f3aa1149bfe4009e329ce6446bd67456b8283c7b471ce",
+    "tools/llm_comparison/rules_trial/build.py": "1e4f1d8e42b5291dab34d646e4d6c6ec7d854d7f7e3f358b605333c8e4eeb558",
+    "tools/llm_comparison/rules_trial/campaign.py": "54208b3b52f6b824ec03f22da6ff39722ab1317bfc70e922c23c16565c1e05a7",
+    "tools/llm_comparison/rules_trial/check_g0.py": "d4397f772cf6b06c33d2d07c1eb78cf46c0fd42fc598fb81211705dc44af893a",
+    "tools/llm_comparison/rules_trial/citations.py": "be0c8d8442bc07689560fd5e5e5d344ab587a8259dbbeb8bfeffe911b3190ba2",
+    "tools/llm_comparison/rules_trial/fixtures.json": "f646858d36d5aeeec0206f47f22f9ae59892851df379d68318995589a517b91b",
+    "tools/llm_comparison/rules_trial/prepare_alternatives.py": "eae7bd1d0b2828cf5d18a43a770a808f84538fb87f92e5715a8f9fa7c37e09d0",
+    "tools/llm_comparison/rules_trial/README.md": "b8541755f0c5dcb69c61f1d4be9c5e55eb6c654f1a45f56a42665db7badebcb4",
+    "tools/llm_comparison/rules_trial/rules.py": "a1b1719477a5467ceb96ca16645fd641dff5030269a9ca5ed335944fd5078b1d",
+    "tools/llm_comparison/rules_trial/runtime.py": "f31d9aa16a5ae364aebedb1cf7d59d5aba408205429b28a6fc9851d681d6feab",
+    "tools/llm_comparison/rules_trial/validator.py": "f43403e7f4ff936ee1c1dca5a2ef8f6cf15c080d2b29b6c00f9efdb2116b35f8",
+    "tools/llm_comparison/run_comparison.py": "3924030d1852ec25e6ea0052dac4189a03bbaaa686c497d70a2b107e2062acfa",
+    "tools/llm_comparison/schema.json": "4a6a40f34e08c3a808747d7f284b9749a911f077f7e18bf7e9fdf62f906e7cd1",
+    "tools/llm_comparison/v2/build_fixtures.py": "e8979877617eb19d3a4bf74fb6e4f734a68263ecbf435469f32e8428bcda852d",
+    "tools/llm_comparison/v2/campaign.py": "0ce818eb9bde840032076f60415e5fc0ef005d8708ba96448c748a93fb882a30",
+    "tools/llm_comparison/v2/check_g0.py": "6c180e5c0080ee437d3d2ef18004254bafea5b2a8fd346469e4d495460ed08e4",
+    "tools/llm_comparison/v2/fixtures.json": "ba3d3734118785e9f0c106af69cbb86563b3bdec2d4af9751166080b5f6c7005",
+    "tools/llm_comparison/v2/prepare_unicode.py": "9f309e3d02c673f06f4377ed74431c64a11ca7f25bdadbeb41af4838532374cd",
+    "tools/llm_comparison/v2/probes.json": "395f2282cfa5c5df813e86542acfbd6eb965759968db1ad128da87945d14b808",
+    "tools/llm_comparison/v2/prompt.txt": "e0de0a1f601565f883fb6ee03e701a7efeea50175bf93ed246a39d9e0dd6962a",
+    "tools/llm_comparison/v2/README.md": "ab293f348984eef09ce6e82a24ad029efb4603e4848fc741a0cc704ffd8eec63",
+    "tools/llm_comparison/v2/runtime.py": "055935ee6124310066453fe4e426acc550bd5b0652aeb03604909dc6936e9153",
+    "tools/llm_comparison/v2/schema.json": "21947105c54859f25d3211263c2d5040c5d1c50b043338ab19b547383335a269",
+    "tools/llm_comparison/v2/unicode/emoji-data.txt": "2cb2bb9455cda83e8481541ecf5b6dfda66a3bb89efa3fa7c5297eccf607b72b",
+    "tools/llm_comparison/v2/unicode/emoji-sequences.txt": "12cc8267dc33cbd11ed32bcf6fc5dc2ad9c7a77bae1bdfba2f41b1b9b3ead8dd",
+    "tools/llm_comparison/v2/unicode/emoji-zwj-sequences.txt": "5b25441daed2322b068c5e70cda522946a4f0274df864445a1965a92e5fc5cad",
+    "tools/llm_comparison/v2/unicode/LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "tools/llm_comparison/v2/unicode/manifest.json": "2037b778d5441ab6872f36b8619ac6dab59bfd1fa08d1023e19b3b87955e0b44",
+    "tools/llm_comparison/v2/validator.py": "5d4928ecdfdcaaebb8ac8e4661f6f691f1920ad6c9500619fe1dac29d37f11bc",
+    "tools/phase85_evaluation/cases-direct.json": "a46a4299f8bcf2170d7c156b9c3d03820b53d5c3d92d4b3cf244fa2e27444aff",
+    "tools/phase85_evaluation/cases-intake.json": "c213b26f1bde3e8dbca16c8fb8f735b4ec4f17a7fa444a86c3ae6e984b577a19",
+    "tools/phase85_evaluation/cases-summary.json": "c1b11f70482b35e71e274324818cc9048fedf88a7d427ba3a1dbba57aadbb6f3",
+    "tools/phase85_evaluation/dataset.json": "b19cda3abb1cf939656d593e212592212841f905c4b14da7dff5a7034c3944bd",
+    "tools/phase85_evaluation/pilots.json": "fc9d7aa7789909006763ee3a261ffea66bbba17b9b8f724bab6f342fb4731759",
+    "tools/phase85_evaluation/prepare.py": "43f87ece520c4e9456b7a851babf4a108dea9de25b2bd2dc11390bfff1506083",
+    "tools/phase85_evaluation/prepare_assets.py": "d92c45d37e9cb9fe3d6df1e039eaf53b6ab0ffb56190df830bdddc93284ca174",
+    "tools/phase85_evaluation/README.md": "8285099c8068c68b8749fdb7264a238f02ab2b6644f93a3ecd5944534daca2c0",
+    "tools/phase85_evaluation/runtime_probe.py": "70dc0f83d2a9bcf282175765f6d40657e60dd52f524360f9eec7b3e03ad10b62",
+    "tools/phase85_evaluation/scenarios.json": "2a85cc7b550b40def80ee17de3751bd7c86ee16511f41c22b7c0e534eec189f5",
+    "tools/phase85_evaluation/scorer.py": "90b6ba1a002da02f5b41d42618792529eaf8e20848d38b6f38900d30437dc7df"
+  },
+  "result_limits": [
+    "No model quality score",
+    "No human semantic validation",
+    "No whole-device energy verification",
+    "No full T/E pass"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "version": "phase84-audit-v1",
+  "date": "2026-10-07",
+  "backend_tests_passed": 299,
+  "frontend_tests_passed": 78,
+  "new_browser_cases_passed": 12,
+  "existing_browser_cases_passed": 33,
+  "post_feedback_change_intake_rerun_passed": 1,
+  "static_checks_build_compile": "passed",
+  "model_calls_added": 0,
+  "downloads_added": 0,
+  "dependencies_added": 0,
+  "previous_budget_limit": 8,
+  "previous_reserved_calls": 7,
+  "previous_confirmed_calls": 5,
+  "previous_uncertain_calls": 2,
+  "remaining_calls": 1,
+  "phase83_current_source_hashes_checked": 13,
+  "phase83_intentional_bridge_changes": [
+    "backend/src/maintenance_platform/interpretation/service.py",
+    "backend/src/maintenance_platform/contracts/interpretation.py"
+  ],
+  "phase83_other_current_source_hashes_unchanged": 11,
+  "existing_frontend_tools_unchanged_checked": 84,
+  "unexpected_changes": [],
+  "dependency_manifest_hashes": {
+    "frontend/package.json": "114cb60c140abe3aca2cefe74e4ad8dbeb0d52be508d1ec6772ce26e5b8a8898",
+    "frontend/pnpm-lock.yaml": "1d93abead0a9c72b0f89eb912611e60b14f642a3af923d0df76328522755474b",
+    "backend/pyproject.toml": "e9bdeadce32d1a316ca78a059346406825e8bbbb9e8f6f071c07f56440ec5def",
+    "backend/requirements.lock.txt": "03b8b4b58c05aee8cade5d820946ae14c5e5dbaac03ab0c848101313a900392d"
+  },
+  "phase83_artifact_hashes": {
+    "phase83-20261007-audit.json": "d2a669534489dc0cd53dfb545448caaaa9c10a07b2ab6d4c141cbceca178f86d",
+    "phase83-20261007-frozen.json": "7d231ad6c4490c21b5c91ef07e73449b734d8b2a61e9325d4f820a3803d89aa6",
+    "phase83-20261007-ledger.json": "b72bebdeb78b2f517d42893bd0c8e2a15284115f10fbd8043dbd2f5a67a38f5d",
+    "phase83-20261007-results.json": "6b34a7256a96dd613107940f2494fbbdf9d563a4345e62dfeb6d32c112d610da",
+    "phase83-20261007-v2-frozen.json": "43ceddae3f623e0279dd60a30870c40361ad54f056b7f23d33993d5427b536bc",
+    "phase83-20261007-v2-results.json": "b1dd16576eeec7e344f8c5372286718983d4b4d4033b967cee728ea4c0f13d6f"
+  },
+  "current_source_hashes": {
+    "backend/src/maintenance_platform/contracts/domain.py": "dd57f56f7c38db3ab208391c46c1ef19c3cd83471f776fb63db8302691216993",
+    "backend/src/maintenance_platform/contracts/interpretation.py": "6257cf4ae36215e46bf4e43b64fb944f27a5187af6a772f4aa4beca0eb9ba2ca",
+    "backend/src/maintenance_platform/interpretation/service.py": "aead62c069c8b3ba95f23c0573458433ca4500fb90726aa91ea2586b6b4a876d",
+    "backend/src/maintenance_platform/services/payloads.py": "00f4030a7b6aba69981ba8c9db179b4f2ab2d00c7221a8d8776b61282690890c",
+    "backend/tests/phase84_ui_server.py": "1f74d0b52391279b1346a65c5284c0aad29421cd729aa8dcb36798fb3f1e7635",
+    "backend/tests/test_phase84_search_source.py": "9963108d4378d3547356c3116d6ae85171029072d6648f33af6dfcb0969de9f2",
+    "frontend/e2e/interpretation-flow.spec.ts": "f7bd241477d5d5110e26de463ebb4ef48e00661d39368cec5cb4187dfde7e6c4",
+    "frontend/playwright.interpretation.config.ts": "68cc438a81d4d18e7e99aca21ac33dfa6b377ead3b133df43f47094ad987e103",
+    "frontend/src/api/contracts.ts": "67bcdb883c91ee04cfc0e3d32ef40d9e424fea1edf1a91e9894ef98e91b662e7",
+    "frontend/src/api/sessionAdapter.ts": "f585a0501c4e9b5bf5b24e456848eed48a7822eee8af3ceb2543a28317280b28",
+    "frontend/src/ConnectionApp.tsx": "4ffabdbec241424ce86c094648be4339556798d51930d42b4c7829a8514ad6c8",
+    "frontend/src/interpretation/adapter.test.ts": "92c35d084fb3b722db8c5c9468c65d2b037d52467093920a4b39e6f390a1fb0f",
+    "frontend/src/interpretation/adapter.ts": "45bc258e24c49d683f386ea8462f27dc3b4b3b07d045a6026a563209e6692b06",
+    "frontend/src/interpretation/contracts.test.ts": "5c48eb23112bd4c92287238f8e0a324536563e60eae36ab4d75d4db2a1ed7ecf",
+    "frontend/src/interpretation/contracts.ts": "ac9e1fe9fcf80aa37e61958e66e401427467dbb9284b52cadf685958525b2a50",
+    "frontend/src/interpretation/fixtures.test-helper.ts": "ae43eb6c9ebf67648e2b20952a5a50960ef46e34d911e5976a9e8e57816a0cfa",
+    "frontend/src/interpretation/InterpretationPanel.test.tsx": "1a79003e95399302ef02e431d8285b18f69981751cbf221acc13bd372024dc73",
+    "frontend/src/interpretation/InterpretationPanel.tsx": "1e111856909ffa27de15c6203ac4b3ef4238802f2b727859494f15e5e96c246e",
+    "frontend/src/interpretation/model.test.ts": "be8bc676dd5245376b9d1b62627c3f298f6e344142653e45df377e543308e917",
+    "frontend/src/interpretation/model.ts": "465342553f53da03dfa7572a685d841745613b791f1f8cb800a4f06cc0f868f9",
+    "frontend/src/knowledge/KnowledgeWorkspace.tsx": "94a743160e499400a57bccb1283c1cd930dedeb289c12b9a4d76da29b7ac21be",
+    "frontend/src/situation/SituationWorkspace.tsx": "592f9fb51ea3223da88f5d2da1346a7441326b592d9bfa7e6e987986edf09f1c",
+    "frontend/src/styles.css": "d4589432ba7ca4c287ae88911937920b1e953c1370aa3fe61f9b578f84160561"
+  },
+  "relative_links_checked": 615,
+  "missing_links": [],
+  "test_ports_released": {
+    "4173": true,
+    "8001": true
+  },
+  "model_quality_verdict": "unjudged",
+  "phase85_started": false
+}

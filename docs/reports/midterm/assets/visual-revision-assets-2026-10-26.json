@@ -1,0 +1,22 @@
+{
+  "created": "2026-10-26",
+  "method": "built-in image_gen",
+  "purpose": "중간보고 PowerPoint 5·6·8번의 개념 시각자료",
+  "assets": [
+    {
+      "slide": 8,
+      "file": "slide-08-llm-review-relationship-2026-10-26.png",
+      "prompt": "Use case: infographic-diagram. Asset for the central body of a Korean PowerPoint slide, wide landscape 2.5:1. Pure white background. A precise, restrained editorial engineering relationship diagram, navy #0B2932 and teal #0B8178, subtle silver, soft 3D icons with simple crisp connectors, plenty of white space, no UI cards or decorative frames. THREE large actors in a horizontal row: on LEFT an abstract processor chip titled exactly 'LLM' with caption '후보 선택'; in CENTER a compact server titled exactly '서버' with caption '원문 검증'; on RIGHT a generic human engineer silhouette titled exactly '사용자' with caption '확인·수정·제외'. Large legible Korean sans serif type. A clear arrow from LEFT LLM to CENTER server, labeled '선택 후보'. A clear arrow from CENTER server to RIGHT user, labeled '해석 초안'. A separate elbow return arrow travels underneath from RIGHT user back to CENTER server, labeled exactly '확인한 입력', with arrowhead pointing into the server. The return arrow must not touch or obscure any text. This depicts draft review, so show no direct connection between the LLM and user, no direct model-to-business-output connection, no autonomous diagnosis, no extra actors, no extra words, no title or footer. Keep all diagram labels within a central safe area and large enough for projection. Korean labels must match verbatim."
+    },
+    {
+      "slide": 5,
+      "file": "slide-05-workflow-2026-10-26.png",
+      "prompt": "Use case: productivity-visual. One wide landscape image strip, aspect 3:1, for a professional Korean technical PowerPoint. Pure white background, restrained navy #0B2932 and teal #0B8178, subtle pale silver. Show EXACTLY FIVE visually distinct editorial illustrations in a single horizontal row, evenly spaced with centers at 10%, 30%, 50%, 70%, 90% of the image width. Each illustration is a simple clean softly shaded isometric object, large and readable, with ample space between them: 1 a speech bubble for situation input, 2 a dialogue pair with a simple question mark for follow-up questions, 3 a concise document with a checkmark for reviewed summary, 4 a magnifying glass over a stack of source documents for evidence search, 5 a final report document with an attached reference sheet. Four slim teal right-pointing arrows connect the five stages in order. Keep all objects in the middle half of image height. No letters, words, numbers, labels, logos, watermarks, cards, frames or background scene. There must be five objects only, no sixth step. Composition will receive editable slide labels underneath."
+    },
+    {
+      "slide": 6,
+      "file": "slide-06-system-architecture-2026-10-26.png",
+      "prompt": "Use case: infographic-diagram. Create one precise, legible architecture diagram for the body of a Korean technical PowerPoint, wide landscape 2.5:1, pure white background. Editorial engineering style, navy #0B2932, teal #0B8178, pale silver, softly shaded isometric illustrations and crisp orthogonal connectors, no UI cards or decorative borders. TOP ROW: on LEFT a desktop screen titled exactly '사용자 화면' and below it 'React · TypeScript'; in CENTER one server tower titled exactly 'API 서버' and below it 'FastAPI · Pydantic'; on RIGHT a processor titled exactly '로컬 LLM' and below it 'llama.cpp · EXAONE'. Both LEFT screen and RIGHT processor connect bidirectionally ONLY to the central server with clear double-headed horizontal connectors. LOWER ROW under the central server: on the left a RAM/memory module titled exactly '세션 메모리'; on the right a small stack of files titled exactly '가상 카탈로그' and below it '메모리 / SQLite'. A connector goes from the central API server down to each of the two lower data objects. Do not connect the lower data objects to each other or to the LLM. No cloud, internet, PostgreSQL, Redis, sensor, lock or additional service. Use large readable Korean sans serif labels matching verbatim. No overall title or footnote, no extra words. Keep logical connections unambiguous and all labels well separated from arrows."
+    }
+  ]
+}

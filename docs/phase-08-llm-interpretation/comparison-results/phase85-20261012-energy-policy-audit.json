@@ -1,0 +1,77 @@
+{
+  "version": "phase85-energy-policy-audit-v1",
+  "date_kst": "2026-10-12",
+  "decision": "D-061",
+  "authorization": "User directly requested the recommended document and necessary-part updates",
+  "scope": "Energy telemetry is optional reference data; remove the 2 kWh execution/pass/stop requirement",
+  "baseline_files": 315,
+  "preserved_existing_files": 302,
+  "changed_existing_files": [
+    "docs/phase-08-llm-interpretation/PHASE_85_PREPARATION_RESULTS.md",
+    "tools/phase85_evaluation/README.md",
+    "tools/phase85_evaluation/prepare.py",
+    "docs/CURRENT_STATUS.md",
+    "docs/DECISION_LOG.md",
+    "docs/PHASE_PLAN.md",
+    "docs/PROJECT_CHARTER.md",
+    "docs/README.md",
+    "docs/phase-08-llm-interpretation/EVALUATION_PLAN.md",
+    "docs/phase-08-llm-interpretation/MODEL_RUNTIME_AND_DATA_PLAN.md",
+    "docs/phase-08-llm-interpretation/PHASE_85_EXECUTION_PLAN.md",
+    "docs/phase-08-llm-interpretation/README.md",
+    "docs/phase-08-llm-interpretation/TEST_REPORT_TEMPLATE.md"
+  ],
+  "new_files": [
+    "docs/phase-08-llm-interpretation/comparison-results/phase85-20261012-preparation-v3-manifest.json",
+    "docs/phase-08-llm-interpretation/comparison-results/phase85-20261012-energy-policy-audit.json"
+  ],
+  "verification": {
+    "preparation_tests_passed": 77,
+    "internal_links_checked": 302,
+    "missing_internal_links": 0,
+    "git_whitespace_check_passed": true,
+    "decision_D061_count": 1,
+    "existing_warnings": 2,
+    "energy_policy": {
+      "decision": "D-061",
+      "measurement": "optional_reference",
+      "energy_limit_kwh": null,
+      "required_for_execution": false,
+      "affects_quality_pass": false,
+      "affects_stop": false,
+      "unmeasured_status": "unmeasured"
+    },
+    "remaining_execution_blockers": [
+      "human_gold_review",
+      "remaining_execution_harness",
+      "B_browser_checks"
+    ],
+    "manifest_hashed_files": 203,
+    "hash_mismatches": [],
+    "python_source_parsed": true,
+    "actual_model_calls": 0,
+    "required_metric_rows_preserved": 13,
+    "product_source_preserved": true,
+    "gold_and_prior_ledgers_snapshots_preserved": true,
+    "owned_test_temp_cleanup": true,
+    "code_and_configuration_changes_in_product": 0
+  },
+  "energy_policy": {
+    "decision": "D-061",
+    "measurement": "optional_reference",
+    "energy_limit_kwh": null,
+    "required_for_execution": false,
+    "affects_quality_pass": false,
+    "affects_stop": false,
+    "unmeasured_status": "unmeasured"
+  },
+  "prepared_manifest": "phase85-20261012-preparation-v3-manifest.json",
+  "previous_budget": {
+    "used_maximum": 7,
+    "limit": 8,
+    "remaining": 1,
+    "cumulative_maximum": 382,
+    "cumulative_management_limit": 383
+  },
+  "stage_status": "Actual evaluation not run; human gold review and remaining harness/browser work are still pending"
+}

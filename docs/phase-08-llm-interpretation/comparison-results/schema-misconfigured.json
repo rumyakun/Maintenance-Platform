@@ -1,0 +1,2376 @@
+{
+  "version": "synthetic-pilot-v1",
+  "started_utc": "2026-10-06T05:59:06Z",
+  "hashes": {
+    "fixtures.json": "aa1a0d3b17b7b1769e63279ee74e977e8a560b8c87fdba2a874664c889f26a3d",
+    "prompt.txt": "e7a18bfc2fc111377f0062c8574a32fda67436cc552e1baf4bd679c174dd902d",
+    "schema.json": "4a6a40f34e08c3a808747d7f284b9749a911f077f7e18bf7e9fdf62f906e7cd1",
+    "assets.json": "da33138fdc392d8aa4ac359fc6afb4717da11a5b64ff6c92c36f36c3db155dff",
+    "run_comparison.py": "850c15e966dcefd2fa8f7cca6b3ea06d41ace46be4f8f66091ce381977d5d6e8"
+  },
+  "runtime_sha256": "7e236243c9b670c6a49410c03186fd575c57a0efe3fd8a21d8727503d571d5b6",
+  "models": [
+    {
+      "kind": "model",
+      "id": "qwen3",
+      "repository": "lmstudio-community/Qwen3-4B-Instruct-2507-GGUF",
+      "revision": "4edb920b6f14e3b9284d4502a6485103d72cde05",
+      "filename": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "url": "https://huggingface.co/lmstudio-community/Qwen3-4B-Instruct-2507-GGUF/resolve/4edb920b6f14e3b9284d4502a6485103d72cde05/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "bytes": 2497280448,
+      "sha256": "8cdb57cbb880d313736a9bc4e3d3d2485f145b5e19cf33783746e753e82641fc",
+      "path": "C:\\Users\\Public\\Documents\\ESTsoft\\CreatorTemp\\maintenance-llm-comparison-20261006\\Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+    },
+    {
+      "kind": "model",
+      "id": "qwen35",
+      "repository": "lmstudio-community/Qwen3.5-4B-GGUF",
+      "revision": "f9f88ac3e234be915e23811a6d28ea287bdb927e",
+      "filename": "Qwen3.5-4B-Q4_K_M.gguf",
+      "url": "https://huggingface.co/lmstudio-community/Qwen3.5-4B-GGUF/resolve/f9f88ac3e234be915e23811a6d28ea287bdb927e/Qwen3.5-4B-Q4_K_M.gguf",
+      "bytes": 2707513696,
+      "sha256": "25082a7dd3776cc3c741c6347d3bd04523f05796607b3fbc32fa3a25dfa1418c",
+      "path": "C:\\Users\\Public\\Documents\\ESTsoft\\CreatorTemp\\maintenance-llm-comparison-20261006\\Qwen3.5-4B-Q4_K_M.gguf"
+    }
+  ],
+  "planned_calls": 72,
+  "runs": [
+    {
+      "model": "qwen3",
+      "case": "P-001",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 30592,
+      "startup_seconds": 1.687,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 921,
+      "generation_seconds": 2.469,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 162,
+        "prompt_tokens": 921,
+        "total_tokens": 1083,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3687,
+      "runtime_peak_ws_bytes": 2926665728,
+      "runtime_peak_private_bytes": 3835707392,
+      "system_min_available_bytes": 20018987008,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 8,
+      "gpu_delta_peak_mib": 3146,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 4.312
+    },
+    {
+      "model": "qwen3",
+      "case": "P-001",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 32532,
+      "startup_seconds": 1.438,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 921,
+      "generation_seconds": 2.454,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 162,
+        "prompt_tokens": 921,
+        "total_tokens": 1083,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926960640,
+      "runtime_peak_private_bytes": 3834818560,
+      "system_min_available_bytes": 20004769792,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 8,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.14,
+      "total_seconds": 4.047
+    },
+    {
+      "model": "qwen3",
+      "case": "P-001",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 7308,
+      "startup_seconds": 1.422,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 921,
+      "generation_seconds": 2.453,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 162,
+        "prompt_tokens": 921,
+        "total_tokens": 1083,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926686208,
+      "runtime_peak_private_bytes": 3836227584,
+      "system_min_available_bytes": 19992940544,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 8,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 4.063
+    },
+    {
+      "model": "qwen3",
+      "case": "P-002",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 19464,
+      "startup_seconds": 1.422,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 918,
+      "generation_seconds": 2.172,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 142,
+        "prompt_tokens": 918,
+        "total_tokens": 1060,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926825472,
+      "runtime_peak_private_bytes": 3833393152,
+      "system_min_available_bytes": 20005081088,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 3.765
+    },
+    {
+      "model": "qwen3",
+      "case": "P-002",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 28624,
+      "startup_seconds": 1.438,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 918,
+      "generation_seconds": 2.156,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 142,
+        "prompt_tokens": 918,
+        "total_tokens": 1060,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2927144960,
+      "runtime_peak_private_bytes": 3836026880,
+      "system_min_available_bytes": 20009963520,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 3.75
+    },
+    {
+      "model": "qwen3",
+      "case": "P-002",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 17196,
+      "startup_seconds": 1.36,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 918,
+      "generation_seconds": 2.156,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 142,
+        "prompt_tokens": 918,
+        "total_tokens": 1060,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926481408,
+      "runtime_peak_private_bytes": 3833618432,
+      "system_min_available_bytes": 20017119232,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.11,
+      "total_seconds": 3.657
+    },
+    {
+      "model": "qwen3",
+      "case": "P-003",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 21932,
+      "startup_seconds": 1.406,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 913,
+      "generation_seconds": 3.484,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 237,
+        "prompt_tokens": 913,
+        "total_tokens": 1150,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926821376,
+      "runtime_peak_private_bytes": 3835944960,
+      "system_min_available_bytes": 20002439168,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 9,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.094,
+      "total_seconds": 5.031
+    },
+    {
+      "model": "qwen3",
+      "case": "P-003",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 7152,
+      "startup_seconds": 1.406,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 913,
+      "generation_seconds": 3.641,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 249,
+        "prompt_tokens": 913,
+        "total_tokens": 1162,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926551040,
+      "runtime_peak_private_bytes": 3835351040,
+      "system_min_available_bytes": 19995058176,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 10,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 5.203
+    },
+    {
+      "model": "qwen3",
+      "case": "P-003",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 15024,
+      "startup_seconds": 1.359,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 913,
+      "generation_seconds": 3.625,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 249,
+        "prompt_tokens": 913,
+        "total_tokens": 1162,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926608384,
+      "runtime_peak_private_bytes": 3834388480,
+      "system_min_available_bytes": 19989200896,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 10,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.14,
+      "total_seconds": 5.187
+    },
+    {
+      "model": "qwen3",
+      "case": "P-004",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 29076,
+      "startup_seconds": 1.375,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 907,
+      "generation_seconds": 0.906,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 49,
+        "prompt_tokens": 907,
+        "total_tokens": 956,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926530560,
+      "runtime_peak_private_bytes": 3833667584,
+      "system_min_available_bytes": 19998334976,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 2.422
+    },
+    {
+      "model": "qwen3",
+      "case": "P-004",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 12464,
+      "startup_seconds": 1.375,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 907,
+      "generation_seconds": 0.922,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 49,
+        "prompt_tokens": 907,
+        "total_tokens": 956,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926481408,
+      "runtime_peak_private_bytes": 3833102336,
+      "system_min_available_bytes": 20020785152,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.094,
+      "total_seconds": 2.453
+    },
+    {
+      "model": "qwen3",
+      "case": "P-004",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 5992,
+      "startup_seconds": 1.359,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 907,
+      "generation_seconds": 0.937,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 49,
+        "prompt_tokens": 907,
+        "total_tokens": 956,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926505984,
+      "runtime_peak_private_bytes": 3834257408,
+      "system_min_available_bytes": 20005425152,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.094,
+      "total_seconds": 2.437
+    },
+    {
+      "model": "qwen3",
+      "case": "P-005",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 19260,
+      "startup_seconds": 1.438,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 907,
+      "generation_seconds": 2.078,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 134,
+        "prompt_tokens": 907,
+        "total_tokens": 1041,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3685,
+      "runtime_peak_ws_bytes": 2926784512,
+      "runtime_peak_private_bytes": 3834576896,
+      "system_min_available_bytes": 20000436224,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 3156,
+      "cleanup_seconds": 0.11,
+      "total_seconds": 3.641
+    },
+    {
+      "model": "qwen3",
+      "case": "P-005",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 16160,
+      "startup_seconds": 1.312,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 907,
+      "generation_seconds": 2.109,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 137,
+        "prompt_tokens": 907,
+        "total_tokens": 1044,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926379008,
+      "runtime_peak_private_bytes": 3835346944,
+      "system_min_available_bytes": 19942821888,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.11,
+      "total_seconds": 3.594
+    },
+    {
+      "model": "qwen3",
+      "case": "P-005",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 22032,
+      "startup_seconds": 1.296,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 907,
+      "generation_seconds": 2.109,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 137,
+        "prompt_tokens": 907,
+        "total_tokens": 1044,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926833664,
+      "runtime_peak_private_bytes": 3835289600,
+      "system_min_available_bytes": 19977875456,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 3.546
+    },
+    {
+      "model": "qwen3",
+      "case": "P-006",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 33512,
+      "startup_seconds": 1.282,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 925,
+      "generation_seconds": 2.328,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 152,
+        "prompt_tokens": 925,
+        "total_tokens": 1077,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926510080,
+      "runtime_peak_private_bytes": 3833933824,
+      "system_min_available_bytes": 19987808256,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.094,
+      "total_seconds": 3.735
+    },
+    {
+      "model": "qwen3",
+      "case": "P-006",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 23632,
+      "startup_seconds": 1.391,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 925,
+      "generation_seconds": 2.328,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 152,
+        "prompt_tokens": 925,
+        "total_tokens": 1077,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926485504,
+      "runtime_peak_private_bytes": 3834601472,
+      "system_min_available_bytes": 19989401600,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 3.844
+    },
+    {
+      "model": "qwen3",
+      "case": "P-006",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 21740,
+      "startup_seconds": 1.391,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 925,
+      "generation_seconds": 2.328,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 152,
+        "prompt_tokens": 925,
+        "total_tokens": 1077,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926546944,
+      "runtime_peak_private_bytes": 3832827904,
+      "system_min_available_bytes": 19984060416,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.094,
+      "total_seconds": 3.844
+    },
+    {
+      "model": "qwen3",
+      "case": "P-007",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 21724,
+      "startup_seconds": 1.375,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 915,
+      "generation_seconds": 2.047,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 133,
+        "prompt_tokens": 915,
+        "total_tokens": 1048,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3678,
+      "runtime_peak_ws_bytes": 2926567424,
+      "runtime_peak_private_bytes": 3835371520,
+      "system_min_available_bytes": 19968086016,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 3.578
+    },
+    {
+      "model": "qwen3",
+      "case": "P-007",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 24140,
+      "startup_seconds": 1.343,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 915,
+      "generation_seconds": 2.187,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 143,
+        "prompt_tokens": 915,
+        "total_tokens": 1058,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3678,
+      "runtime_peak_ws_bytes": 2926501888,
+      "runtime_peak_private_bytes": 3833176064,
+      "system_min_available_bytes": 19976523776,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.11,
+      "total_seconds": 3.703
+    },
+    {
+      "model": "qwen3",
+      "case": "P-007",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 6408,
+      "startup_seconds": 1.375,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 915,
+      "generation_seconds": 2.047,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 133,
+        "prompt_tokens": 915,
+        "total_tokens": 1048,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3678,
+      "runtime_peak_ws_bytes": 2926530560,
+      "runtime_peak_private_bytes": 3834347520,
+      "system_min_available_bytes": 19978510336,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 7,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.11,
+      "total_seconds": 3.594
+    },
+    {
+      "model": "qwen3",
+      "case": "P-008",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 16520,
+      "startup_seconds": 1.421,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 927,
+      "generation_seconds": 2.562,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 169,
+        "prompt_tokens": 927,
+        "total_tokens": 1096,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3698,
+      "runtime_peak_ws_bytes": 2926567424,
+      "runtime_peak_private_bytes": 3833024512,
+      "system_min_available_bytes": 19975835648,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 8,
+      "gpu_delta_peak_mib": 3169,
+      "cleanup_seconds": 0.11,
+      "total_seconds": 4.156
+    },
+    {
+      "model": "qwen3",
+      "case": "P-008",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 34632,
+      "startup_seconds": 1.406,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 927,
+      "generation_seconds": 2.562,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 169,
+        "prompt_tokens": 927,
+        "total_tokens": 1096,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3692,
+      "runtime_peak_ws_bytes": 2926837760,
+      "runtime_peak_private_bytes": 3834617856,
+      "system_min_available_bytes": 19967873024,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 8,
+      "gpu_delta_peak_mib": 3143,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 4.14
+    },
+    {
+      "model": "qwen3",
+      "case": "P-008",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 27540,
+      "startup_seconds": 1.344,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 927,
+      "generation_seconds": 2.563,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 169,
+        "prompt_tokens": 927,
+        "total_tokens": 1096,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3716,
+      "runtime_peak_ws_bytes": 2927030272,
+      "runtime_peak_private_bytes": 3835494400,
+      "system_min_available_bytes": 19967561728,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 8,
+      "gpu_delta_peak_mib": 3181,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 4.063
+    },
+    {
+      "model": "qwen3",
+      "case": "P-009",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 22784,
+      "startup_seconds": 1.375,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 916,
+      "generation_seconds": 3.515,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 238,
+        "prompt_tokens": 916,
+        "total_tokens": 1154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3719,
+      "runtime_peak_ws_bytes": 2926534656,
+      "runtime_peak_private_bytes": 3834228736,
+      "system_min_available_bytes": 19956588544,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 9,
+      "gpu_delta_peak_mib": 3186,
+      "cleanup_seconds": 0.141,
+      "total_seconds": 5.047
+    },
+    {
+      "model": "qwen3",
+      "case": "P-009",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 8032,
+      "startup_seconds": 1.375,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 916,
+      "generation_seconds": 3.5,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 238,
+        "prompt_tokens": 916,
+        "total_tokens": 1154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3701,
+      "runtime_peak_ws_bytes": 2927026176,
+      "runtime_peak_private_bytes": 3835777024,
+      "system_min_available_bytes": 19938217984,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 9,
+      "gpu_delta_peak_mib": 3142,
+      "cleanup_seconds": 0.093,
+      "total_seconds": 5.015
+    },
+    {
+      "model": "qwen3",
+      "case": "P-009",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 31756,
+      "startup_seconds": 1.422,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 916,
+      "generation_seconds": 3.5,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 238,
+        "prompt_tokens": 916,
+        "total_tokens": 1154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3676,
+      "runtime_peak_ws_bytes": 2926940160,
+      "runtime_peak_private_bytes": 3835568128,
+      "system_min_available_bytes": 19952582656,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 10,
+      "gpu_delta_peak_mib": 3148,
+      "cleanup_seconds": 0.156,
+      "total_seconds": 5.125
+    },
+    {
+      "model": "qwen3",
+      "case": "P-010",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 21816,
+      "startup_seconds": 1.375,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 914,
+      "generation_seconds": 5.281,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 367,
+        "prompt_tokens": 914,
+        "total_tokens": 1281,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3678,
+      "runtime_peak_ws_bytes": 2954215424,
+      "runtime_peak_private_bytes": 3834822656,
+      "system_min_available_bytes": 19960377344,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 13,
+      "gpu_delta_peak_mib": 3151,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 6.844
+    },
+    {
+      "model": "qwen3",
+      "case": "P-010",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 28984,
+      "startup_seconds": 1.344,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 914,
+      "generation_seconds": 5.281,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 367,
+        "prompt_tokens": 914,
+        "total_tokens": 1281,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3678,
+      "runtime_peak_ws_bytes": 2954604544,
+      "runtime_peak_private_bytes": 3834925056,
+      "system_min_available_bytes": 19923517440,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 12,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.094,
+      "total_seconds": 6.781
+    },
+    {
+      "model": "qwen3",
+      "case": "P-010",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 25712,
+      "startup_seconds": 1.422,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 914,
+      "generation_seconds": 5.282,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 367,
+        "prompt_tokens": 914,
+        "total_tokens": 1281,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3678,
+      "runtime_peak_ws_bytes": 2954670080,
+      "runtime_peak_private_bytes": 3833507840,
+      "system_min_available_bytes": 19926331392,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 13,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 6.875
+    },
+    {
+      "model": "qwen3",
+      "case": "P-011",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 4716,
+      "startup_seconds": 1.297,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 929,
+      "generation_seconds": 1.391,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 83,
+        "prompt_tokens": 929,
+        "total_tokens": 1012,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3678,
+      "runtime_peak_ws_bytes": 2926596096,
+      "runtime_peak_private_bytes": 3834408960,
+      "system_min_available_bytes": 19950870528,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 2.843
+    },
+    {
+      "model": "qwen3",
+      "case": "P-011",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 9996,
+      "startup_seconds": 1.297,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 929,
+      "generation_seconds": 1.375,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 83,
+        "prompt_tokens": 929,
+        "total_tokens": 1012,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926800896,
+      "runtime_peak_private_bytes": 3834994688,
+      "system_min_available_bytes": 19946991616,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 2.813
+    },
+    {
+      "model": "qwen3",
+      "case": "P-011",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 10400,
+      "startup_seconds": 1.312,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 929,
+      "generation_seconds": 1.391,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 83,
+        "prompt_tokens": 929,
+        "total_tokens": 1012,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926604288,
+      "runtime_peak_private_bytes": 3835166720,
+      "system_min_available_bytes": 20002521088,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 6,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.171,
+      "total_seconds": 2.937
+    },
+    {
+      "model": "qwen3",
+      "case": "P-012",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 11488,
+      "startup_seconds": 1.297,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 937,
+      "generation_seconds": 1.25,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 73,
+        "prompt_tokens": 937,
+        "total_tokens": 1010,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3679,
+      "runtime_peak_ws_bytes": 2926616576,
+      "runtime_peak_private_bytes": 3835183104,
+      "system_min_available_bytes": 20008689664,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 3150,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 2.719
+    },
+    {
+      "model": "qwen3",
+      "case": "P-012",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 14172,
+      "startup_seconds": 1.375,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 937,
+      "generation_seconds": 1.25,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 73,
+        "prompt_tokens": 937,
+        "total_tokens": 1010,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3678,
+      "runtime_peak_ws_bytes": 2926428160,
+      "runtime_peak_private_bytes": 3833946112,
+      "system_min_available_bytes": 19991728128,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.141,
+      "total_seconds": 2.797
+    },
+    {
+      "model": "qwen3",
+      "case": "P-012",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 27120,
+      "startup_seconds": 1.281,
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_has_enable_thinking": false,
+      "thinking_closed_in_generation_prefix": false,
+      "input_tokens_measured": 937,
+      "generation_seconds": 1.25,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 73,
+        "prompt_tokens": 937,
+        "total_tokens": 1010,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3678,
+      "runtime_peak_ws_bytes": 2926968832,
+      "runtime_peak_private_bytes": 3834576896,
+      "system_min_available_bytes": 19986984960,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 5,
+      "gpu_delta_peak_mib": 3149,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 2.703
+    },
+    {
+      "model": "qwen35",
+      "case": "P-001",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 9876,
+      "startup_seconds": 1.422,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 768,
+      "generation_seconds": 3.469,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 216,
+        "prompt_tokens": 768,
+        "total_tokens": 984,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3497,
+      "runtime_peak_ws_bytes": 3242754048,
+      "runtime_peak_private_bytes": 4060364800,
+      "system_min_available_bytes": 19710267392,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 10,
+      "gpu_delta_peak_mib": 2968,
+      "cleanup_seconds": 0.203,
+      "total_seconds": 5.125
+    },
+    {
+      "model": "qwen35",
+      "case": "P-001",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 4780,
+      "startup_seconds": 1.563,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 768,
+      "generation_seconds": 3.5,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 217,
+        "prompt_tokens": 768,
+        "total_tokens": 985,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3242971136,
+      "runtime_peak_private_bytes": 4057849856,
+      "system_min_available_bytes": 19694395392,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 10,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 5.219
+    },
+    {
+      "model": "qwen35",
+      "case": "P-001",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 5500,
+      "startup_seconds": 1.516,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 768,
+      "generation_seconds": 3.36,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 208,
+        "prompt_tokens": 768,
+        "total_tokens": 976,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3243278336,
+      "runtime_peak_private_bytes": 4062990336,
+      "system_min_available_bytes": 19690553344,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 9,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 5.031
+    },
+    {
+      "model": "qwen35",
+      "case": "P-002",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 8400,
+      "startup_seconds": 1.531,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 761,
+      "generation_seconds": 3.094,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 190,
+        "prompt_tokens": 761,
+        "total_tokens": 951,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3195957248,
+      "runtime_peak_private_bytes": 4057210880,
+      "system_min_available_bytes": 19709628416,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 9,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 4.797
+    },
+    {
+      "model": "qwen35",
+      "case": "P-002",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 11388,
+      "startup_seconds": 1.531,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 761,
+      "generation_seconds": 3.0,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 184,
+        "prompt_tokens": 761,
+        "total_tokens": 945,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3478,
+      "runtime_peak_ws_bytes": 3196661760,
+      "runtime_peak_private_bytes": 4060987392,
+      "system_min_available_bytes": 19706871808,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 9,
+      "gpu_delta_peak_mib": 2949,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 4.703
+    },
+    {
+      "model": "qwen35",
+      "case": "P-002",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 7116,
+      "startup_seconds": 1.578,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 761,
+      "generation_seconds": 3.125,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 192,
+        "prompt_tokens": 761,
+        "total_tokens": 953,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3195723776,
+      "runtime_peak_private_bytes": 4061204480,
+      "system_min_available_bytes": 19744964608,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 9,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 4.828
+    },
+    {
+      "model": "qwen35",
+      "case": "P-003",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 20308,
+      "startup_seconds": 1.469,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 761,
+      "generation_seconds": 4.485,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 285,
+        "prompt_tokens": 761,
+        "total_tokens": 1046,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3243294720,
+      "runtime_peak_private_bytes": 4064018432,
+      "system_min_available_bytes": 19747930112,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 11,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 6.094
+    },
+    {
+      "model": "qwen35",
+      "case": "P-003",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 29828,
+      "startup_seconds": 1.5,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 761,
+      "generation_seconds": 5.062,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 323,
+        "prompt_tokens": 761,
+        "total_tokens": 1084,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3242881024,
+      "runtime_peak_private_bytes": 4060917760,
+      "system_min_available_bytes": 19778232320,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 12,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 6.718
+    },
+    {
+      "model": "qwen35",
+      "case": "P-003",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 33644,
+      "startup_seconds": 1.5,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 761,
+      "generation_seconds": 4.579,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 292,
+        "prompt_tokens": 761,
+        "total_tokens": 1053,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3242979328,
+      "runtime_peak_private_bytes": 4079775744,
+      "system_min_available_bytes": 19756122112,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 12,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.156,
+      "total_seconds": 6.235
+    },
+    {
+      "model": "qwen35",
+      "case": "P-004",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 21960,
+      "startup_seconds": 1.5,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 753,
+      "generation_seconds": 2.61,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 159,
+        "prompt_tokens": 753,
+        "total_tokens": 912,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3195789312,
+      "runtime_peak_private_bytes": 4059504640,
+      "system_min_available_bytes": 19762323456,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 8,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 4.282
+    },
+    {
+      "model": "qwen35",
+      "case": "P-004",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 33048,
+      "startup_seconds": 1.515,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 753,
+      "generation_seconds": 2.891,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 178,
+        "prompt_tokens": 753,
+        "total_tokens": 931,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3196653568,
+      "runtime_peak_private_bytes": 4058615808,
+      "system_min_available_bytes": 19759525888,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 9,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 4.578
+    },
+    {
+      "model": "qwen35",
+      "case": "P-004",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 13472,
+      "startup_seconds": 1.531,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 753,
+      "generation_seconds": 2.906,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 179,
+        "prompt_tokens": 753,
+        "total_tokens": 932,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3196403712,
+      "runtime_peak_private_bytes": 4058836992,
+      "system_min_available_bytes": 19752927232,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 9,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.125,
+      "total_seconds": 4.609
+    },
+    {
+      "model": "qwen35",
+      "case": "P-005",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 6004,
+      "startup_seconds": 1.531,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 758,
+      "generation_seconds": 2.766,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 169,
+        "prompt_tokens": 758,
+        "total_tokens": 927,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3196682240,
+      "runtime_peak_private_bytes": 4061405184,
+      "system_min_available_bytes": 19773140992,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 8,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.109,
+      "total_seconds": 4.453
+    },
+    {
+      "model": "qwen35",
+      "case": "P-005",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 27244,
+      "startup_seconds": 1.469,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 758,
+      "generation_seconds": 3.515,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 221,
+        "prompt_tokens": 758,
+        "total_tokens": 979,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3197145088,
+      "runtime_peak_private_bytes": 4062396416,
+      "system_min_available_bytes": 19765932032,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 10,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.156,
+      "total_seconds": 5.187
+    },
+    {
+      "model": "qwen35",
+      "case": "P-005",
+      "seed": 33,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 33596,
+      "startup_seconds": 1.5,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 758,
+      "generation_seconds": 3.5,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 221,
+        "prompt_tokens": 758,
+        "total_tokens": 979,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3196268544,
+      "runtime_peak_private_bytes": 4060512256,
+      "system_min_available_bytes": 19756630016,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 10,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.14,
+      "total_seconds": 5.172
+    },
+    {
+      "model": "qwen35",
+      "case": "P-006",
+      "seed": 11,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 12924,
+      "startup_seconds": 1.516,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 772,
+      "generation_seconds": 11.234,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 742,
+        "prompt_tokens": 772,
+        "total_tokens": 1514,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3479,
+      "runtime_peak_ws_bytes": 3243134976,
+      "runtime_peak_private_bytes": 4062089216,
+      "system_min_available_bytes": 19753222144,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 24,
+      "gpu_delta_peak_mib": 2950,
+      "cleanup_seconds": 0.157,
+      "total_seconds": 12.907
+    },
+    {
+      "model": "qwen35",
+      "case": "P-006",
+      "seed": 22,
+      "actual_call": true,
+      "error": null,
+      "critical": [],
+      "checks": {
+        "format": false,
+        "evidence": false,
+        "semantics": false,
+        "emoji_free": false
+      },
+      "process_terminated": true,
+      "pid": 3504,
+      "startup_seconds": 1.515,
+      "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "template_has_enable_thinking": true,
+      "thinking_closed_in_generation_prefix": true,
+      "input_tokens_measured": 772,
+      "generation_seconds": 8.031,
+      "finish_reason": "stop",
+      "tokens": {
+        "completion_tokens": 524,
+        "prompt_tokens": 772,
+        "total_tokens": 1296,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "validation_errors": [
+        "invalid_schema"
+      ],
+      "gpu_peak_mib": 3503,
+      "runtime_peak_ws_bytes": 3243331584,
+      "runtime_peak_private_bytes": 4062859264,
+      "system_min_available_bytes": 19744854016,
+      "gpu_energy_wh_sampled": null,
+      "power_measurement_available": false,
+      "resource_samples": 18,
+      "gpu_delta_peak_mib": 2974,
+      "cleanup_seconds": 0.157,
+      "total_seconds": 9.703
+    }
+  ],
+  "stopped_models": {},
+  "total_system_energy": "unmeasured",
+  "network_audit": "loopback client and offline runtime; OS-wide traffic not captured",
+  "actual_calls": 53,
+  "elapsed_seconds": 244.047
+}

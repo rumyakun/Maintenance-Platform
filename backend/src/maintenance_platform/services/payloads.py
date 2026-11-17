@@ -91,7 +91,14 @@ class FieldStatePayload(ContractModel):
 
 
 class IntakePayload(ContractModel):
-    original_narrative: NonEmptyStr
+    original_narrative: str = Field(strict=True, min_length=1)
+
+    @field_validator("original_narrative")
+    @classmethod
+    def narrative_not_blank(cls, value):
+        if not value.strip():
+            raise ValueError("narrative cannot be blank")
+        return value
     observer_role: NonEmptyStr
     equipment_context: EquipmentContext
     observation_time: TimeExpression
@@ -123,7 +130,14 @@ class KnowledgeSearchPayload(ContractModel):
     phenomenon_codes: list[NonEmptyStr] = Field(default_factory=list)
     context_codes: list[NonEmptyStr] = Field(default_factory=list)
     query_terms: list[NonEmptyStr] = Field(default_factory=list)
-    question_text: NonEmptyStr | None = None
+    question_text: str | None = Field(default=None, strict=True, min_length=1)
+
+    @field_validator("question_text")
+    @classmethod
+    def question_not_blank(cls, value):
+        if value is not None and not value.strip():
+            raise ValueError("question cannot be blank")
+        return value
     context_observation_refs: list[OpaqueId] = Field(default_factory=list)
     excluded_context_codes: list[NonEmptyStr] = Field(default_factory=list)
     policy: PolicyInputPayload = Field(default_factory=PolicyInputPayload)

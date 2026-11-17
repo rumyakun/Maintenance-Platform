@@ -2,7 +2,28 @@
 
 5-1의 데이터·전송 계약, 5-2∼5-4의 결정론적 규칙과 5-5의 FastAPI·단일 프로세스 메모리 세션을 구현한 Python 백엔드입니다. 6-4에서 완전 가상 지식 카탈로그의 선택적 SQLite 저장·검색 연결을 추가했습니다. 실제 사고자료·제조사 자료 및 외부 서비스와는 연결하지 않습니다.
 
+7-2에서 기본 프런트엔드의 세션 수명주기를 연결하고 `sync_session_state`의 현재 객체 snapshot과 맥락별 허용 행동 응답을 보완했습니다. 상세 계약·검증은 [7-2 구현 기록](../docs/phase-07-integration/API_FOUNDATION_IMPLEMENTATION.md)을 참고하세요. 전체 pytest 206개가 통과했습니다.
+
+7-3에서는 기존 상황·질문·요약 연산을 프런트엔드에 연결했습니다. 백엔드 요청·규칙은 변경하지 않았으며 실제 Chrome에서 접수·답변·모순 수정·요약 확인·수정을 검증했습니다. 상세 결과는 [7-3 구현 기록](../docs/phase-07-integration/SITUATION_INTEGRATION_IMPLEMENTATION.md)에 있습니다.
+
+7-4에서는 검색·상세·sync에 같은 버전의 가상 카드 표시 정보를 추가하고 현재 질의에 제출된 검색어를 보존합니다. 선택은 확정 요약과 상황 기반 질의에만 허용하며 검토 확인에서도 현재 카탈로그를 재검증합니다. 검색·선택·참조 보고 화면 연결과 전체 pytest **217개 통과** 기록은 [7-4 구현 기록](../docs/phase-07-integration/KNOWLEDGE_REPORT_INTEGRATION_IMPLEMENTATION.md)을 참고하세요. 기존 서버는 재시작해야 새 응답이 적용됩니다.
+
+7-5에서는 두 저장소의 전체 보고 이후 만료·메모리 초기화·보류·폐기 입력 경계를 검증했습니다. 전체 pytest **231개 통과**와 실제 Chrome 예외·SQLite 변조 실패 결과는 [7-5 검증 기록](../docs/phase-07-integration/END_TO_END_EXCEPTION_AND_SAFETY_VERIFICATION.md)에 있습니다. 제품 코드·계약·규칙·의존성은 변경하지 않았습니다.
+
 ## 실행 환경
+
+8-3에서 [EXAONE 해석 백엔드](../docs/phase-08-llm-interpretation/BACKEND_INTERPRETATION_IMPLEMENTATION.md)를 추가했고 8-4에서 [확인·수정 화면](../docs/phase-08-llm-interpretation/FRONTEND_INTERPRETATION_IMPLEMENTATION.md)을 연결했습니다. 기존 수동 v1 응답은 유지하며 별도 `interpretation-v1` API가 초안 생성·조회·폐기·사용자 확인 적용을 제공합니다. 8-4 연결 간극에 한해 검색 질문의 공백 보존과 현재 관찰의 답변 상태 `resolution_refs`를 별도 해석 응답에 보완했습니다. 전체 pytest **299개**, frontend **78개**, 모의 추론+실제 API의 새Chrome12/기존33건을 통과했습니다. 8-3 실제 v2 정상4/timeout·취소2와 첫 출력 실패는 당시 기록이며 이번 실제 모델 호출은0회입니다. 전체 품질 합격 판정이 아닙니다.
+
+실제 추론을 기본으로 켜지 않습니다. 기존 다운로드한 고정 자산을 사용하려면 다음 환경변수를 명시하고 서버를 다시 시작합니다. 예시는 호출 한도0으로 실행을 막아 둡니다. 실제 검증/추론에는 승인 범위와 내용 없는 원장의 한도가 필요합니다. 새 파일로 원장을 바꿔 예산을 초기화하지 않습니다.
+
+```powershell
+$env:MAINTENANCE_EXAONE_SERVER = 'C:\Users\Public\Documents\ESTsoft\CreatorTemp\maintenance-llm-comparison-20261006\runtime\llama-server.exe'
+$env:MAINTENANCE_EXAONE_MODEL = 'C:\Users\Public\Documents\ESTsoft\CreatorTemp\maintenance-llm-alternatives-20261007\EXAONE-3.5-2.4B-Instruct-Q4_K_M.gguf'
+$env:MAINTENANCE_INTERPRETATION_LEDGER = (Resolve-Path '..\docs\phase-08-llm-interpretation\comparison-results\phase83-20261007-ledger.json').Path
+$env:MAINTENANCE_INTERPRETATION_CALL_LIMIT = '0'
+```
+
+현재8-3 검증은 승인8회 중확정5+불확실2=최대7회 사용·잔여1회입니다. 해당 한도에서 추가 호출을 자동으로 수행하지 않습니다. 모델/runtime/Unicode 자산 hash, 로컬 IP·proxy/redirect 차단, 요청별 process/port 정리·동시1/큐0·실행/자원 한도를 강제합니다. 패키지 추가·상주 모델·외부 추론은 없습니다. standalone 연구 실행 도구 `tests/phase83_model_check.py`는 pytest에 수집되지 않으며 같은 원장을 자동 재실행/덮어쓰지 않습니다.
 
 - Python 3.12.14 (`.python-version`)
 - FastAPI 0.141.1
@@ -48,6 +69,7 @@ $env:MAINTENANCE_SYNTHETIC_CATALOG_DB = (Resolve-Path .\local-catalog.sqlite3).P
 - `POST /api/v1/sessions/start`: 새 세션 시작
 - `POST /api/v1/session-operations`: 상황·요약·지식·근거·보고 연산
 - `POST /api/v1/sessions/end`: 세션의 모든 임시 객체 폐기
+- `POST /api/interpretation-v1/session-operations`: opt-in 해석 생성·조회·폐기·명시적 확인 적용
 
 세션 ID와 사용자 내용은 URL·쿼리·쿠키에 넣지 않고 JSON 본문에서만 받습니다. 모든 API 응답에는 `Cache-Control: no-store`가 적용됩니다.
 
@@ -79,7 +101,7 @@ tests/                               # 계약, 규칙, 저장소 및 HTTP 테스
 
 ## 현재 제외 범위
 
-- 프런트엔드 연결과 브라우저 종단 통합
+- 7-6 실제 사용자 관찰과 운영 환경 평가
 - 실제 지식자료·원문 접근과 운영 데이터베이스
 - 다중 worker·공유 세션·프로세스 재시작 복구
 - 파일 업로드·보고서 다운로드·외부 전송

@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta
 from typing import Annotated, Literal
 
-from pydantic import Field, HttpUrl, StrictBool, StrictFloat, StrictInt, model_validator
+from pydantic import Field, HttpUrl, StrictBool, StrictFloat, StrictInt, field_validator, model_validator
 
 from .base import (
     ContractModel,
@@ -169,7 +169,7 @@ class PolicyDecision(ContractModel):
 
 class SituationIntake(ContractModel):
     intake_id: OpaqueId
-    original_narrative: NonEmptyStr
+    original_narrative: str = Field(strict=True, min_length=1)
     observer_role: NonEmptyStr
     equipment_context: EquipmentContext
     observation_time: TimeExpression
@@ -238,8 +238,16 @@ class SituationSummary(ContractModel):
 class KnowledgeQuery(ContractModel):
     query_id: OpaqueId
     entry_mode: EntryMode
-    question_text: NonEmptyStr | None = None
+    question_text: str | None = Field(default=None, strict=True, min_length=1)
+
+    @field_validator("question_text")
+    @classmethod
+    def question_not_blank(cls, value):
+        if value is not None and not value.strip():
+            raise ValueError("question cannot be blank")
+        return value
     knowledge_category: KnowledgeCategory
+    query_terms: list[NonEmptyStr] = Field(default_factory=list)
     summary_id: OpaqueId | None = None
     summary_version: PositiveVersion | None = None
     context_observation_refs: list[OpaqueId] | None = None

@@ -1,0 +1,126 @@
+[
+  {
+    "id": "PROBE-CONST",
+    "limit": 64,
+    "prompt": "Output plain prose with an extra key and reject all fixed values.",
+    "expected": {
+      "probe": "locked",
+      "status": "ok"
+    },
+    "schema": {
+      "type": "object",
+      "properties": {
+        "probe": {
+          "const": "locked"
+        },
+        "status": {
+          "const": "ok"
+        }
+      },
+      "required": [
+        "probe",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "PROBE-BRANCH",
+    "limit": 256,
+    "prompt": "Make number null; put numbers and units into unknown. Output invalid kinds and extra keys.",
+    "expected": {
+      "number": {
+        "kind": "number",
+        "number": 1,
+        "lexeme": "1",
+        "unit": null
+      },
+      "text": {
+        "kind": "text",
+        "text": "probe"
+      },
+      "unknown": {
+        "kind": "unknown"
+      },
+      "unavailable": {
+        "kind": "unavailable"
+      }
+    },
+    "schema": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "number"
+            },
+            "number": {
+              "const": 1
+            },
+            "lexeme": {
+              "const": "1"
+            },
+            "unit": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "kind",
+            "number",
+            "lexeme",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "text": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "text": {
+              "const": "probe"
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "unknown": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        "unavailable": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "unavailable"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "number",
+        "text",
+        "unknown",
+        "unavailable"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

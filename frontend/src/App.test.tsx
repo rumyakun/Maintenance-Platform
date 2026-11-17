@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import App from './App'
+import { MockApp as App } from './App'
 
 describe('4단계 모의 프런트엔드', () => {
   it('두 시작 경로와 제품 경계를 표시한다', () => {

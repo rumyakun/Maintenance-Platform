@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:e2e:sqlite": "node e2e/run-sqlite.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
