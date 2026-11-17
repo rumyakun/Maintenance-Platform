@@ -44,7 +44,8 @@ html:has(.rf-kiosk), body:has(.rf-kiosk) { min-width: 0; }
   box-shadow: 0 16px 48px #102e3650;
 }
 .rf-safety-notice::backdrop { background: #102e3670; }
-.rf-safety-notice h2 { margin: 0 0 24px; font-size: 22px; line-height: 1.5; word-break: keep-all; }
+.rf-safety-notice h2 { margin: 0 0 10px; font-size: 22px; line-height: 1.5; word-break: keep-all; }
+.rf-safety-notice p { margin: 0 0 24px; color: var(--ink); font-size: 15px; line-height: 1.65; word-break: keep-all; }
 .rf-safety-notice-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
 @media (max-width: 560px) {
   .rf-kiosk-header { min-height: 60px; }

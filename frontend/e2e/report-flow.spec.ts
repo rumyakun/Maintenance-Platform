@@ -191,6 +191,9 @@ test('보고 시작은 안전 안내를 거치고 독립 검색은 바로 열리
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
   await reportButton.click()
   await expect(notice).toBeInViewport()
+  const examples = '예를 들어 압력이 선박에서 정한 기준보다 크게 떨어지거나 냉각수 온도가 급상승한 경우입니다.'
+  await expect(notice).toHaveAccessibleDescription(examples)
+  await expect(notice.getByText(examples, { exact: true })).toBeInViewport()
   await expect(notice.getByRole('button', { name: '보고 작성 계속' })).toBeInViewport()
   await returnButton.click()
   await expect(notice).toBeHidden()
