@@ -1,5 +1,9 @@
 # 다음 세션 안내와 보고 중심 전환 이력
 
+## 2026-11-17 과거 시험 호출 제한 종료 (D-086)
+
+사용자 지시에 따라 과거 시험의 호출 한도·잔여 횟수·호출 승인 조건은 종료된 이력이다. 이후 작업과 일반·발표용 실행의 승인 조건으로 참조하지 않는다. 일반 실행은 서버와 모델 경로만으로 실제 모델을 구성하며 과거 호출 원장과 한도 환경변수를 읽지 않는다. 과거 시험 결과와 명시적 시험 도구의 원장은 역사 기록으로 보존한다.
+
 - 작성일: 2026-11-02 · 인계 갱신: 2026-11-17
 - 기준: [프로젝트 기준서](./PROJECT_CHARTER.md), [단계 계획](./PHASE_PLAN.md), [현재 상태](./CURRENT_STATUS.md), [결정 D-083](./DECISION_LOG.md), [보고 명세](./REPORT_DRAFT_SPEC.md)
 - 작업 브랜치: `codex/report-workflow-docs`
@@ -12,7 +16,7 @@
 3. 일반 앱 시작 화면에서 ‘보고 초안 작성’ → 안전 안내 → 이상 현상 입력 → 필요할 때 질문 하나 → 후보 채택·폐기 → 초안을 확인한다. 작성자 역할은 초안에서 추가한다. ‘근거 자료 검색’은 검색어 한 칸으로 시작한다. 모델을 사용할 수 없으면 이상 현상으로 카탈로그를 검색한다.
 4. 일반 앱과 발표용 데모는 [GuidedReportApp](../frontend/src/report/GuidedReportApp.tsx)을 공유한다. API는 [근거 선별 서비스](../backend/src/maintenance_platform/services/guided_report.py)와 [보고 서비스](../backend/src/maintenance_platform/services/report_workflow.py)에 있다. 예전 구조화 보고는 Vite의 `/legacy.html?report`에서 회귀 검증한다. 발표용 모의 추론과 공개 참고자료는 [전용 실행 안내](./phase-09-deployment/PRESENTATION_DEMO_GUIDE.md)를 따른다.
 5. 로컬 실행은 [데모 안내](./phase-09-deployment/LOCAL_DEMO_GUIDE.md)를 따른다. 모의 흐름은 `frontend`에서 `pnpm run build` 다음 `pnpm exec playwright test --config=playwright.report-search.config.ts guided-report.spec.ts`로 확인한다. [인수 검사](../frontend/e2e/guided-report.spec.ts)와 [현재 상태](./CURRENT_STATUS.md)에 검증 범위가 있다.
-6. 실제 로컬 EXAONE의 질문 적절성·자료 제안 품질과 응답 시간 확인이 남아 있다. 실제 호출은 0회이며 평가 범위와 호출 한도는 별도 승인 대상이다.
+6. 실제 로컬 EXAONE의 질문 적절성·자료 제안 품질과 응답 시간 확인이 남아 있다. 실제 호출은 0회이며 평가 범위는 별도로 확인한다. 과거 호출 한도는 종료됐다.
 
 아래 전환 1∼7은 2026-11-02∼04의 작업 순서와 결과다. 8-5 평가 및 9단계 배포 상태는 현재 상태 문서를 따른다.
 
@@ -100,4 +104,4 @@
 
 ## 11. 현재 후속 검증 범위
 
-사용자가 실제 모델 확인을 요청하면 D-081의 보고 접수 흐름에 대해 원문 구절의 충실성, 추가 확인의 적절성, 가상 후보 관련성, 응답 시간을 검토한다. 평가 범위·호출 한도를 확인한 뒤 기존 실행 자산과 호출 원장을 사용한다. 기존 8-5 전체 연구 평가의 범위는 해당 [실행 계획](./phase-08-llm-interpretation/PHASE_85_EXECUTION_PLAN.md)을 따른다.
+사용자가 실제 모델 확인을 요청하면 D-081의 보고 접수 흐름에 대해 원문 구절의 충실성, 추가 확인의 적절성, 가상 후보 관련성, 응답 시간을 검토한다. 평가 범위를 확인한 뒤 기존 실행 자산을 사용한다. 기존 8-5 전체 연구 평가의 범위는 해당 [실행 계획](./phase-08-llm-interpretation/PHASE_85_EXECUTION_PLAN.md)을 따른다.

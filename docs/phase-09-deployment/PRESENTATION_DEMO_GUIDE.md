@@ -35,6 +35,6 @@
 
 ## 실제 EXAONE 실행 옵션
 
-기존 Windows 로컬 EXAONE 실행 파일·모델·호출 원장·호출 한도를 설정한 셸에서 `.\Start-Presentation-Demo.cmd --live-llm`로 실행한다. 기존 실행 설정의 `MAINTENANCE_EXAONE_SERVER`, `MAINTENANCE_EXAONE_MODEL`, `MAINTENANCE_INTERPRETATION_LEDGER`, `MAINTENANCE_INTERPRETATION_CALL_LIMIT`을 사용한다. 승인된 호출 범위에서 이상 현상 또는 추가 답변을 제출하면 모델을 사용할 수 있다.
+기존 Windows 로컬 EXAONE 실행 파일·모델 경로를 설정한 셸에서 `.\Start-Presentation-Demo.cmd --live-llm`로 실행한다. 기존 실행 설정의 `MAINTENANCE_EXAONE_SERVER`, `MAINTENANCE_EXAONE_MODEL`을 사용한다. 이상 현상 또는 추가 답변을 제출하면 모델을 사용할 수 있다.
 
 실행 파일과 모델의 무결성은 시작할 때 검사한다. 발표 화면 상단에는 `로컬 EXAONE`이 표시된다. 실제 EXAONE의 응답과 지연 시간은 별도 리허설에서 확인한다.

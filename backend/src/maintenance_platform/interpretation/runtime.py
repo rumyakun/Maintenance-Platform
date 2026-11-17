@@ -84,7 +84,7 @@ class ExaoneAdapter:
     _gate = threading.Lock()
     _quarantined = False
 
-    def __init__(self, *, server: Path, model: Path, budget: CallBudget, generation_timeout: float = 45):
+    def __init__(self, *, server: Path, model: Path, budget: CallBudget | None = None, generation_timeout: float = 45):
         if not 0 < generation_timeout <= 45:
             raise ValueError("generation timeout must be positive and at most 45 seconds")
         self.server, self.model, self.budget = server.resolve(), model.resolve(), budget
@@ -114,7 +114,7 @@ class ExaoneAdapter:
 
     def generate(self, *, messages, schema, cancelled):
         if type(self)._quarantined or self.stopping.is_set(): raise RuntimeFault("RUNTIME_QUARANTINED")
-        if self.budget.limit == 0: raise RuntimeFault("CALL_BUDGET_EXHAUSTED")
+        if self.budget is not None and self.budget.limit == 0: raise RuntimeFault("CALL_BUDGET_EXHAUSTED")
         if not self._gate.acquire(blocking=False): raise RuntimeFault("RUNTIME_BUSY")
         try:
             self.verify_assets()
@@ -191,7 +191,7 @@ class ExaoneAdapter:
             count = len(http("/tokenize", {"content": rendered, "add_special": False})["tokens"])
             if count > 2560: raise RuntimeFault("INPUT_TOKEN_LIMIT")
             if cancelled(): raise RuntimeFault("RUNTIME_CANCELLED")
-            index = self.budget.reserve()
+            index = self.budget.reserve() if self.budget is not None else None
             generation_at = time.monotonic()
             self.generation_started.set()
             metadata["state"] = "reserved_uncertain"
@@ -253,8 +253,6 @@ def adapter_from_environment():
     from .service import UnavailableAdapter
     server = os.environ.get("MAINTENANCE_EXAONE_SERVER")
     model = os.environ.get("MAINTENANCE_EXAONE_MODEL")
-    ledger = os.environ.get("MAINTENANCE_INTERPRETATION_LEDGER")
-    if not server or not model or not ledger:
+    if not server or not model:
         return UnavailableAdapter()
-    limit = int(os.environ.get("MAINTENANCE_INTERPRETATION_CALL_LIMIT", "0"))
-    return ExaoneAdapter(server=Path(server), model=Path(model), budget=CallBudget(Path(ledger), limit))
+    return ExaoneAdapter(server=Path(server), model=Path(model))

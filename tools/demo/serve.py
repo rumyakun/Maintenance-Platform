@@ -77,7 +77,7 @@ def main() -> int:
     parser.add_argument("--port", type=port_number, default=8080)
     parser.add_argument("--skip-build", action="store_true", help="Reuse the existing UI build")
     parser.add_argument("--check", action="store_true", help="Check the build/dependencies/port without starting")
-    parser.add_argument("--live-llm", action="store_true", help="Use the configured local EXAONE runtime and existing call ledger")
+    parser.add_argument("--live-llm", action="store_true", help="Use the configured local EXAONE runtime")
     args = parser.parse_args()
     args.live_llm = args.live_llm or bool(os.environ.get("MAINTENANCE_EXAONE_SERVER"))
     try:
@@ -97,8 +97,8 @@ def main() -> int:
         import uvicorn
 
         adapter = adapter_from_environment() if args.live_llm else None
-        if args.live_llm and (not isinstance(adapter, ExaoneAdapter) or not adapter.budget.limit):
-            raise RuntimeError("Configure the existing EXAONE runtime and approved call limit, or omit --live-llm.")
+        if args.live_llm and not isinstance(adapter, ExaoneAdapter):
+            raise RuntimeError("Configure the existing EXAONE runtime, or omit --live-llm.")
         if isinstance(adapter, ExaoneAdapter):
             adapter.verify_assets()
         application = create_demo_app(live_adapter=adapter)

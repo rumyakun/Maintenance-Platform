@@ -13,7 +13,7 @@ def main() -> int:
     parser.add_argument("--port", type=port_number, default=8082)
     parser.add_argument("--skip-build", action="store_true", help="Reuse the presentation UI build")
     parser.add_argument("--check", action="store_true", help="Check the existing build and port without starting")
-    parser.add_argument("--live-llm", action="store_true", help="Use the configured local EXAONE runtime and existing call ledger")
+    parser.add_argument("--live-llm", action="store_true", help="Use the configured local EXAONE runtime")
     args = parser.parse_args()
     args.live_llm = args.live_llm or bool(os.environ.get("MAINTENANCE_EXAONE_SERVER"))
     host = "127.0.0.1"
@@ -31,14 +31,14 @@ def main() -> int:
         from maintenance_platform.presentation_demo import create_presentation_app
 
         adapter = adapter_from_environment() if args.live_llm else None
-        if args.live_llm and (not isinstance(adapter, ExaoneAdapter) or not adapter.budget.limit):
-            raise RuntimeError("Configure the existing EXAONE runtime and approved call limit, or start in simulated mode.")
+        if args.live_llm and not isinstance(adapter, ExaoneAdapter):
+            raise RuntimeError("Configure the existing EXAONE runtime, or start in simulated mode.")
         if isinstance(adapter, ExaoneAdapter):
             adapter.verify_assets()
         if not args.skip_build and not args.check:
             build_frontend("--config", "vite.presentation.config.ts")
         application = create_presentation_app(live_adapter=adapter)
-        mode = "local EXAONE with the configured call ledger" if adapter else "simulated inference"
+        mode = "local EXAONE" if adapter else "simulated inference"
         if args.check:
             print(f"Presentation checks passed at {host}:{args.port} ({mode}). Server was not started.", flush=True)
             return 0

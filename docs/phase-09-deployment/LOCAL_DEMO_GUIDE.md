@@ -36,7 +36,7 @@ Docker·클라우드 없이 현재 Windows PC에서 React 빌드 화면과 FastA
 
 ### AI 우선 보고를 이 PC에서 확인
 
-기존 EXAONE 모델·런타임·호출 원장과 승인된 사용 가능 호출 한도를 설정한 PowerShell에서 실행한다.
+EXAONE 서버·모델 경로를 설정한 PowerShell에서 실행한다.
 
 ```powershell
 .\Start-Demo.cmd --live-llm
