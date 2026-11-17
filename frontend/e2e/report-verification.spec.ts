@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import type { ReportResponse } from '../src/report/contracts'
-import { answer, openQuestions, enterReportBasics } from './report-search-helpers'
+import { answer, openQuestions, enterReportBasics, startReport } from './report-search-helpers'
 
 // Transition 4: synthetic inputs, real report API, no inference or catalog calls.
 const api = '**/api/report-v1/session-operations'
@@ -231,7 +231,7 @@ for (const [memo, copy] of [
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)
   await expect(page.getByLabel('선택 메모', { exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: '입력을 폐기하고 시작 화면으로', exact: true }).click()
-  await page.getByRole('button', { name: '보고 초안 작성', exact: true }).click()
+  await startReport(page)
   await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveValue('')
 })
 
@@ -364,12 +364,12 @@ test('V4-11 실제 종료 후 410과 새로고침: 이전 입력·초안·검토
   await page.getByRole('button', { name: '현재 기록 다시 불러오기', exact: true }).click()
   await expect(page.getByText('세션이 만료되었거나 종료되었습니다. 새로 시작해 주세요.', { exact: true })).toBeVisible()
   await expect(page.getByLabel(reviewLabel)).toHaveCount(0)
-  await page.getByRole('button', { name: '보고 초안 작성', exact: true }).click()
+  await startReport(page)
   await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveValue('')
   await openQuestions(page, 'optional')
   await page.getByLabel('선택 메모', { exact: true }).fill('복원하지 않을 가상 메모')
   await page.reload()
   await expect(page.getByRole('button', { name: '보고 초안 작성', exact: true })).toBeVisible()
-  await page.getByRole('button', { name: '보고 초안 작성', exact: true }).click()
+  await startReport(page)
   await expect(page.getByLabel('선택 메모', { exact: true })).toHaveValue('')
 })

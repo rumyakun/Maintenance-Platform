@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { enterReportBasics, openQuestions } from './report-search-helpers'
+import { enterReportBasics, openQuestions, safetyNoticeText, startReport } from './report-search-helpers'
 
 async function entered(page: Page) {
   await enterReportBasics(page, '가상 기록: 스트레이너 차압 표시 변화')
@@ -81,6 +81,8 @@ test('누락 항목과 안전 보류를 실제 API 결과로 표시', async ({ p
   await expect(page.getByRole('button', { name: '확인하고 초안 보기', exact: true })).toHaveCount(0)
   await page.getByLabel('확인할 항목만 보기').uncheck()
   await page.getByLabel('현장 위험 징후', { exact: true }).selectOption('observed')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: '상황보고 작성을 보류합니다' })).toHaveCount(0)
   const memo = page.getByRole('region', { name: '책임자에게 전달할 메모' })
   await expect(memo).toContainText('가상 기록: 스트레이너 차압 표시 변화')
   await page.getByRole('button', { name: '답변 반영', exact: true }).click()
@@ -91,7 +93,7 @@ test('누락 항목과 안전 보류를 실제 API 결과로 표시', async ({ p
   await expect(page.getByRole('status', { name: '세션 상태' })).toHaveText('세션 보류 중')
   await page.getByRole('button', { name: '입력을 폐기하고 시작 화면으로' }).click()
   await expect(page.getByText('세션을 종료하고 입력을 폐기했습니다.', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: '보고 초안 작성', exact: true }).click()
+  await startReport(page)
   await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveValue('')
   await expect(memo).toHaveCount(0)
 })
@@ -163,12 +165,14 @@ test('수정 후 이전 검토를 재사용하지 않음', async ({ page }) => {
   await page.getByRole('button', { name: '확인하고 초안 보기', exact: true }).click()
   await expect(page.getByLabel('현재 초안의 정보 성격·미확인 사항·자료 제한을 검토했습니다.')).not.toBeChecked()
 })
-test('키오스크 시작 화면의 두 버튼이 별도 서버 세션을 열고 종료 후 복귀한다', async ({ page }, info) => {
+test('보고 시작은 안전 안내를 거치고 독립 검색은 바로 열리며 각 세션을 종료할 수 있다', async ({ page }, info) => {
   const starts: string[] = []
   page.on('request', request => { if (request.url().endsWith('/sessions/start')) starts.push(request.url()) })
   await page.goto('/')
   const reportButton = page.getByRole('button', { name: '보고 초안 작성', exact: true })
   const searchButton = page.getByRole('button', { name: '근거 자료 검색', exact: true })
+  const notice = page.getByRole('dialog', { name: safetyNoticeText, exact: true })
+  const returnButton = notice.getByRole('button', { name: '돌아가기', exact: true })
   await expect(page.getByRole('button')).toHaveCount(2)
   await expect(page.getByRole('heading', { name: '해수 냉각 스트레이너', exact: true })).toBeFocused()
   await expect(page.getByText('보고 작성 흐름', { exact: true })).toHaveCount(0)
@@ -185,6 +189,11 @@ test('키오스크 시작 화면의 두 버튼이 별도 서버 세션을 열고
   await expect(searchButton).toBeInViewport()
   expect((await searchButton.boundingBox())!.y).toBeGreaterThan((await reportButton.boundingBox())!.y)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+  await reportButton.click()
+  await expect(notice).toBeInViewport()
+  await expect(notice.getByRole('button', { name: '보고 작성 계속' })).toBeInViewport()
+  await returnButton.click()
+  await expect(notice).toBeHidden()
   await page.setViewportSize(desktop)
   expect(starts).toHaveLength(0)
 
@@ -194,6 +203,7 @@ test('키오스크 시작 화면의 두 버튼이 별도 서버 세션을 열고
   ])
   expect(await searchStart.json()).toMatchObject({ session: { current_flow: 'knowledge', current_screen: 'SC-05' }, snapshot: { browse: true } })
   await expect(page.getByRole('heading', { name: '근거 자료 검색', exact: true })).toBeFocused()
+  await expect(notice).toBeHidden()
   await expect(page.getByLabel('찾고 싶은 내용', { exact: true })).toBeVisible()
   await expect(page.getByRole('status', { name: '세션 상태' })).toHaveText('자료 열람 세션 진행 중')
   await expect(page.getByText('보고 작성 흐름', { exact: true })).toHaveCount(0)
@@ -201,9 +211,19 @@ test('키오스크 시작 화면의 두 버튼이 별도 서버 세션을 열고
   await page.getByRole('button', { name: '종료하고 입력 폐기', exact: true }).click()
   await expect(page.getByText('세션을 종료하고 입력을 폐기했습니다.', { exact: true })).toBeVisible()
   await expect(page.getByRole('button')).toHaveCount(2)
+  await reportButton.press('Enter')
+  await expect(notice).toBeVisible()
+  await expect(returnButton).toBeFocused()
+  await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toHaveCount(0)
+  expect(starts).toHaveLength(1)
+  await page.keyboard.press('Escape')
+  await expect(notice).toBeHidden()
+  await expect(reportButton).toBeFocused()
+  expect(starts).toHaveLength(1)
+  await reportButton.press('Enter')
   const [reportStart] = await Promise.all([
     page.waitForResponse(response => response.url().endsWith('/sessions/start')),
-    reportButton.press('Enter'),
+    notice.getByRole('button', { name: '보고 작성 계속', exact: true }).press('Enter'),
   ])
   expect(await reportStart.json()).toMatchObject({ session: { current_flow: 'situation', current_screen: 'SC-02' } })
   await expect(page.getByLabel('관찰 설명 원문', { exact: true })).toBeVisible()

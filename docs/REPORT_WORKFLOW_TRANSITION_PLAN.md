@@ -9,7 +9,7 @@
 
 1. 같은 프로젝트에서 [AGENTS.md](../AGENTS.md)를 읽고 지정된 순서대로 프로젝트 기준서 → 단계 계획 → 현재 상태 → 결정 기록을 확인한다.
 2. 이 문서와 보고 명세를 읽는다. 현재 브랜치·작업 트리·기존 사용자 변경사항을 확인하고 보존한다. 다른 브랜치나 작업 공간이면 기록된 브랜치와 파일 상태의 차이를 먼저 확인한다.
-3. 일반 앱은 ‘보고 초안 작성’과 ‘근거 자료 검색’에서 시작한다. 로컬 모델이 연결된 보고에서는 ‘약 20분 전 차압 표시계가 흔들리는 사항 발견’을 입력해 관찰 정보 확인 → 한 화면의 추가 답변 → 가상 후보 채택·폐기 → 초안 검토를 재현할 수 있다. 누락이 없으면 정리 내용 확인 후 바로 후보 검토로 이동한다. 모델을 사용할 수 없으면 직접 입력으로 이어진다. 후보 추천에는 첫 관찰을 사용하고, 추가 답변은 초안에 반영한다.
+3. 일반 앱은 ‘보고 초안 작성’과 ‘근거 자료 검색’에서 시작한다. 보고는 상급자 보고 안내를 먼저 열며 ‘보고 작성 계속’으로 입력을 시작한다(D-082). 로컬 모델이 연결된 보고에서는 ‘약 20분 전 차압 표시계가 흔들리는 사항 발견’을 입력해 관찰 정보 확인 → 한 화면의 추가 답변 → 가상 후보 채택·폐기 → 초안 검토를 재현할 수 있다. 누락이 없으면 정리 내용 확인 후 바로 후보 검토로 이동한다. 모델을 사용할 수 없으면 직접 입력으로 이어진다. 후보 추천에는 첫 관찰을 사용하고, 추가 답변은 초안에 반영한다.
 4. 일반 앱 구현은 [보고 화면](../frontend/src/report/ReportApp.tsx)·[근거 후보 화면](../frontend/src/report/EvidenceReview.tsx), API는 [접수 추론](../backend/src/maintenance_platform/services/report_intake.py)·[보고 서비스](../backend/src/maintenance_platform/services/report_workflow.py)를 확인한다. [Chrome 재현 검사](../frontend/e2e/report-intake.spec.ts)는 전용 모의 어댑터와 실제 API를 사용한다.
 5. 로컬 실행은 [데모 안내](./phase-09-deployment/LOCAL_DEMO_GUIDE.md)를 따른다. 기존 의존성으로 모의 흐름을 확인하려면 `frontend`에서 `pnpm run build` 다음 `pnpm exec playwright test --config=playwright.report-search.config.ts report-intake.spec.ts`를 실행한다. 구현 시 pytest 555개, Vitest 107개, 일반·모의 Chrome 29개가 통과했다.
 6. 후속 후보는 실제 로컬 EXAONE의 원문 추출·자료 제안 품질과 응답 시간 확인이다. 실제 호출은 0회이며 평가 범위와 호출 한도는 사용자의 별도 승인 대상이다. 새 변경·검증·한계는 [현재 상태](./CURRENT_STATUS.md)에 기록한다.

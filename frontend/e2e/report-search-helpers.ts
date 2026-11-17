@@ -1,6 +1,11 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 
 export const reviewLabel = '현재 초안의 정보 성격·미확인 사항·자료 제한을 검토했습니다.'
+export const safetyNoticeText = '위험이 있을 경우 상급자에게 먼저 보고하세요'
+export async function startReport(page: Page) {
+  await page.getByRole('button', { name: '보고 초안 작성', exact: true }).click()
+  await page.getByRole('dialog', { name: safetyNoticeText }).getByRole('button', { name: '보고 작성 계속', exact: true }).click()
+}
 export async function openQuestions(page: Page, group: 'required' | 'optional') {
   const summary = page.locator('summary').filter({
     hasText: group === 'required' ? '보고에 필요한 추가 질문' : '알고 있는 세부 정보 추가',
@@ -18,7 +23,7 @@ export async function answer(form: Page | Locator, label: string, resolution: st
 }
 export async function enterReportBasics(page: Page, description = '가상 보고 기록: 표시 변화') {
   await page.goto('/')
-  await page.getByRole('button', { name: '보고 초안 작성', exact: true }).click()
+  await startReport(page)
   if (process.env.MAINTENANCE_REPORT_SEARCH_E2E === '1') await page.getByRole('button', { name: '항목별로 직접 입력' }).click()
   await page.getByLabel('현장 위험 징후', { exact: true }).selectOption('clear')
   await page.getByLabel('즉각 위험 우려', { exact: true }).selectOption('no')

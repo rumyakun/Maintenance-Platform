@@ -112,7 +112,7 @@ function QuestionGroup({ title, badge, caption, visible, initiallyOpen, children
   </details>
 }
 
-export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit, onCancel, onDirty, assisted, analysisUnavailable }: {
+export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit, onCancel, onDirty, assisted, analysisUnavailable, showSafetyReminder }: {
   record?: RecordData
   initialDraft?: () => RecordDraft
   issues: Issue[]
@@ -122,6 +122,7 @@ export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit,
   onDirty: () => void
   assisted?: boolean
   analysisUnavailable?: boolean
+  showSafetyReminder: boolean
 }) {
   const [firstDraft] = useState<RecordDraft>(() => !record && initialDraft ? initialDraft() : editRecord(record))
   const [draft, setDraftState] = useState(firstDraft)
@@ -328,7 +329,7 @@ export function RecordEditor({ record, initialDraft, issues, disabled, onSubmit,
         </div>
         <p className="rf-hint">이미 관찰한 상황을 기준으로 직접 답해 주세요.</p>
         {urgent && <>
-          <p className="rf-alert" role="status">위험 징후나 우려가 있다면 현장 안전 확보와 책임자 보고를 우선하세요.</p>
+          {showSafetyReminder && <p className="rf-alert" role="status">위험 징후나 우려가 있다면 현장 안전 확보와 책임자 보고를 우선하세요.</p>}
           <UrgentHandoff lines={handoffLines(draft)} />
         </>}
       </section>}

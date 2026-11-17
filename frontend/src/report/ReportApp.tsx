@@ -30,6 +30,7 @@ export function ReportApp({ adapter: supplied, presentation }: { adapter?: Repor
   const [manualIntake, setManualIntake] = useState<{ source: string; context: IntakeContext } | null>(null)
   const previewInFlight = useRef(false)
   const summaryDetails = useRef<HTMLDetailsElement>(null)
+  const safetyNotice = useRef<HTMLDialogElement>(null)
   const lifetime = useRef({ generation: 0 })
   useEffect(() => { const marker = lifetime.current, token = ++marker.generation; return () => { queueMicrotask(() => { if (marker.generation === token) adapter.dispose() }) } }, [adapter])
   const response = state.response, snapshot = response?.snapshot
@@ -118,7 +119,7 @@ export function ReportApp({ adapter: supplied, presentation }: { adapter?: Repor
         {homeMessage}
         {busy && <p className="rf-status" role="status">작업 화면을 여는 중입니다.</p>}
         <div className="rf-kiosk-actions">
-          <button className="rf-kiosk-button rf-kiosk-button--primary" disabled={busy} onClick={() => startSession()}>
+          <button className="rf-kiosk-button rf-kiosk-button--primary" aria-haspopup="dialog" disabled={busy} onClick={() => safetyNotice.current?.showModal()}>
             <span className="rf-kiosk-icon rf-kiosk-icon--report" aria-hidden="true" />보고 초안 작성
           </button>
           <button className="rf-kiosk-button" disabled={busy} onClick={() => startSession('browse')}>
@@ -126,6 +127,16 @@ export function ReportApp({ adapter: supplied, presentation }: { adapter?: Repor
           </button>
         </div>
       </main>
+      <dialog className="rf-safety-notice" ref={safetyNotice} aria-labelledby="report-safety-notice-title">
+        <h2 id="report-safety-notice-title">위험이 있을 경우 상급자에게 먼저 보고하세요</h2>
+        <div className="rf-safety-notice-actions">
+          <button className="button button--secondary" type="button" onClick={() => safetyNotice.current?.close()}>돌아가기</button>
+          <button className="button button--primary" type="button" onClick={() => {
+            safetyNotice.current?.close()
+            startSession()
+          }}>보고 작성 계속</button>
+        </div>
+      </dialog>
       <footer className="rf-kiosk-footer">{safetyBoundary}</footer>
     </div>
   }
@@ -172,6 +183,7 @@ export function ReportApp({ adapter: supplied, presentation }: { adapter?: Repor
               ? () => seedIntake(intake.source, intakeContext ?? {}, intake)
               : manualIntake ? () => seedIntake(manualIntake.source, manualIntake.context) : presentation?.createRecord}
               issues={snapshot.issues} disabled={!adapter.can('update_report')} assisted={assisted} analysisUnavailable={intake?.status === 'unavailable'}
+              showSafetyReminder={Boolean(presentation)}
               onDirty={() => setDirtyEpoch(state.epoch)} onSubmit={record => { void submitRecord(record) }}
               onCancel={snapshot.record && !snapshot.issues.length
                 ? () => afterDiscardConfirmation('작성 중인 수정 내용을 버리고 돌아갈까요?', () => { setNavigation(null); setDirtyEpoch(null) })

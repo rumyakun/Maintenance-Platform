@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { safety, searchReady, search, select, source, reviewLabel } from './report-search-helpers'
+import { safety, searchReady, search, select, source, reviewLabel, startReport } from './report-search-helpers'
 
 test.skip(process.env.MAINTENANCE_REPORT_SEARCH_E2E !== '1', 'Dedicated synthetic adapter server only')
 
@@ -103,7 +103,7 @@ test('V5-M06 추론 중 모의 만료의 실제 410은 입력·후보·초안을
   await page.getByRole('button', { name: '검색 조건 후보 요청', exact: true }).click()
   await expect(page.getByText('세션이 만료되었거나 종료되었습니다. 새로 시작해 주세요.', { exact: true })).toBeVisible()
   await expect(page.getByRole('region', { name: '검색 조건 후보 확인', exact: true })).toHaveCount(0)
-  await page.getByRole('button', { name: '보고 초안 작성', exact: true }).click()
+  await startReport(page)
   await expect(page.getByLabel('관찰한 상황', { exact: true })).toHaveValue('')
 })
 

@@ -2,7 +2,7 @@
 
 ## 2026-11-17 현재 진행
 
-일반 앱의 두 버튼 시작 화면과 모델 연결 시 AI 우선 보고 작성이 구현됐다(D-080, D-081, `a5e287c`). 다음 세션은 [인계 안내](./REPORT_WORKFLOW_TRANSITION_PLAN.md)와 [현재 진행 상태](./CURRENT_STATUS.md)에서 구현 파일, 확인 방법, 검증 결과와 보류 항목을 확인한다. 현재 보고 항목과 완료 조건은 [보고 명세](./REPORT_DRAFT_SPEC.md), 로컬 모델 실행은 [로컬 데모 안내](./phase-09-deployment/LOCAL_DEMO_GUIDE.md#ai-우선-보고를-이-pc에서-확인)를 따른다. 모의 모델과 실제 API·Chrome으로 검증했으며 실제 EXAONE 품질·응답 시간은 확인 대기다.
+일반 앱의 ‘보고 초안 작성’을 누르면 상급자 보고 안내를 먼저 표시한다(D-082). 계속하면 모델 연결 상태에 따라 자연어 또는 직접 입력이 열린다(D-080, D-081, `a5e287c`). 다음 세션은 [인계 안내](./REPORT_WORKFLOW_TRANSITION_PLAN.md)와 [현재 진행 상태](./CURRENT_STATUS.md)에서 구현 파일, 확인 방법, 검증 결과와 보류 항목을 확인한다. 현재 보고 항목과 완료 조건은 [보고 명세](./REPORT_DRAFT_SPEC.md), 로컬 모델 실행은 [로컬 데모 안내](./phase-09-deployment/LOCAL_DEMO_GUIDE.md#ai-우선-보고를-이-pc에서-확인)를 따른다. 실제 EXAONE 품질·응답 시간은 확인 대기다.
 
 ## 2026-11-06 로컬 데모 준비 이력
 

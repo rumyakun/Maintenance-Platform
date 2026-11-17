@@ -38,6 +38,14 @@ html:has(.rf-kiosk), body:has(.rf-kiosk) { min-width: 0; }
   padding: 14px 20px; color: #486169; border-top: 1px solid var(--line);
   text-align: center; font-size: 14px; line-height: 1.5;
 }
+.rf-safety-notice {
+  width: min(480px, calc(100% - 32px)); padding: clamp(20px, 5vw, 30px);
+  border: 1px solid var(--line); border-radius: 16px; background: white; color: var(--navy);
+  box-shadow: 0 16px 48px #102e3650;
+}
+.rf-safety-notice::backdrop { background: #102e3670; }
+.rf-safety-notice h2 { margin: 0 0 24px; font-size: 22px; line-height: 1.5; word-break: keep-all; }
+.rf-safety-notice-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
 @media (max-width: 560px) {
   .rf-kiosk-header { min-height: 60px; }
   .rf-kiosk-main { padding: 24px 20px; }

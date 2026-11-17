@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { startReport } from './report-search-helpers'
 
 test.skip(process.env.MAINTENANCE_REPORT_SEARCH_E2E !== '1', 'Dedicated synthetic adapter server only')
 
@@ -8,7 +9,7 @@ const reporting = '스트레이너 관련 보고 항목 구성 예시'
 
 async function intake(page: Page, source: string) {
   await page.goto('/')
-  await page.getByRole('button', { name: '보고 초안 작성' }).click()
+  await startReport(page)
   await page.getByLabel('관찰한 상황', { exact: true }).fill(source)
 }
 
