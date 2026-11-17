@@ -29,7 +29,7 @@ class Model:
         data = json.loads(messages[-1]["content"])
         self.inputs.append(data)
         ids = [item["id"] for item in data["catalog"]]
-        return json.dumps({"question": self.question if data["allow_question"] else "none",
+        return json.dumps({"questions": [self.question] if data["allow_question"] and self.question != "none" else [], "excerpts": [data["observation"]],
                            "catalog_ids": ids if data["answer"] else ids[:1]})
 
 
@@ -91,7 +91,7 @@ def test_model_attempt_to_ask_a_second_question_uses_catalog_fallback():
     class RepeatingModel(Model):
         def generate(self, **kwargs):
             result = json.loads(super().generate(**kwargs))
-            result["question"] = "operating_state"
+            result["questions"] = ["operating_state"]
             return json.dumps(result)
 
     client = client_with(RepeatingModel())
@@ -122,3 +122,28 @@ def test_follow_up_safety_uses_original_and_answer_together():
     held = post(client, state, "answer_guided_report", "answer", narrative="급격히 하강했습니다.", handoff_requested=True).json()
     assert held["state_code"] == "B-01" and held["handoff_allowed"] is True
     assert "snapshot" not in held and len(adapter.inputs) == 1
+
+def test_multiple_missing_fields_and_exact_source_excerpts_reach_draft():
+    class AnalysisModel(Model):
+        def generate(self, **kwargs):
+            data = json.loads(kwargs["messages"][-1]["content"])
+            return json.dumps({
+                "questions": ["persistence", "temperature_values", "observation_time"] if data["allow_question"] else [],
+                "excerpts": [data["observation"]],
+                "catalog_ids": [data["catalog"][0]["id"]],
+            })
+    client = client_with(AnalysisModel())
+    source = "차압계 표시가 흔들렸으며 냉각수 온도가 올라갔습니다"
+    state = post(client, start(client), "begin_guided_report", "observe", narrative=source).json()
+    guided = state["snapshot"]["guided"]
+    assert guided["questions"] == ["persistence", "temperature_values", "observation_time"]
+    assert guided["excerpts"] == [source]
+    answer = "현재도 지속, 온도는 모름, 10분 전 관찰"
+    state = post(client, state, "answer_guided_report", "answer", narrative=answer).json()
+    guided = state["snapshot"]["guided"]
+    assert guided["answer"] == answer
+    assert guided["analysis_status"] == "complete"
+    state = post(client, state, "compose_guided_draft", "draft", material_decisions=[
+        {"match_id": card["match_id"], "decision": "omit"} for card in guided["cards"]
+    ]).json()
+    assert state["snapshot"]["guided"]["answer"] == answer

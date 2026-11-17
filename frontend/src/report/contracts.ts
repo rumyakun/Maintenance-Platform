@@ -31,6 +31,8 @@ const intakeFields = ['observer_role', 'observation_time', 'phenomenon', 'onset_
 export interface IntakeAnalysis { status: 'pending' | 'review_ready' | 'unavailable'; source: string; excerpts: { field: typeof intakeFields[number]; quote: string }[]; reference_time?: string }
 export type MaterialDecision = { match_id: string; decision: 'omit' } | { match_id: string; decision: 'accept'; limitation_acknowledged: true }
 export const guidedQuestions = {
+  persistence: '현재도 차압 표시 변동이 지속되나요?',
+  temperature_values: '냉각수 온도는 이전 몇 도에서 현재 몇 도로 변했나요? 상승량만 알아도 적어 주세요.',
   operating_state: '이상을 확인했을 때 장비가 운전 중이었나요?',
   observation_time: '이상 현상을 처음 확인한 때는 언제인가요?',
   observed_change: '표시나 계기에서 어떤 변화가 보였나요?',
@@ -39,6 +41,7 @@ export interface GuidedReport {
   stage: 'intake' | 'analyzing' | 'question' | 'finding' | 'candidates' | 'draft'
   observation?: string; question?: keyof typeof guidedQuestions; answer?: string; catalog_version?: string
   cards: Material[]; model_used: boolean; author_role?: string
+  questions?: (keyof typeof guidedQuestions)[]; excerpts?: string[]; analysis_status?: 'pending' | 'complete' | 'unavailable'
 }
 export interface MaterialLookup { query: string; catalog_version: string; cards: Material[] }
 export interface Issue { field_path: string; code: 'required' | 'conflicting' | 'format_invalid' | 'prohibited' }
@@ -160,9 +163,12 @@ function validateGuided(snapshot: Obj, catalog: unknown) {
   if (snapshot.guided !== undefined) {
     if (snapshot.browse || snapshot.record || snapshot.summary || snapshot.search || snapshot.assistance || snapshot.intake || snapshot.lookup) throw new InvalidResponse()
     const guided = obj(snapshot.guided)
-    keys(guided, ['stage', 'observation', 'question', 'answer', 'catalog_version', 'cards', 'model_used', 'author_role'])
+    keys(guided, ['stage', 'observation', 'question', 'answer', 'catalog_version', 'cards', 'model_used', 'author_role', 'questions', 'excerpts', 'analysis_status'])
     choice(guided.stage, ['intake', 'analyzing', 'question', 'finding', 'candidates', 'draft'])
     bool(guided.model_used)
+    if (guided.questions !== undefined) array(guided.questions).forEach(item => choice(item, Object.keys(guidedQuestions)))
+    if (guided.excerpts !== undefined) array(guided.excerpts).forEach(item => text(item))
+    if (guided.analysis_status !== undefined) choice(guided.analysis_status, ['pending', 'complete', 'unavailable'])
     if (guided.stage === 'intake') {
       if (guided.observation !== undefined) throw new InvalidResponse()
     } else text(guided.observation)

@@ -23,6 +23,34 @@ function MaterialDetails({ card }: { card: Material }) {
   </details>
 }
 
+function FollowUp({ guided, disabled, onSubmit }: {
+  guided: GuidedReport; disabled: boolean; onSubmit: (value: string) => void
+}) {
+  const questions = guided.questions?.length ? guided.questions : guided.question ? [guided.question] : []
+  const [answers, setAnswers] = useState<Record<string, string>>({})
+  return <>
+    <h1 data-report-title tabIndex={-1}>상황을 조금 더 알려 주세요</h1>
+    {guided.excerpts?.length ? <section aria-label="원문에서 확인한 내용" className="rf-compact-card">
+      <h2>원문에서 확인한 내용</h2><ul>{guided.excerpts.map((quote, index) => <li key={index}>{quote}</li>)}</ul>
+    </section> : null}
+    <form className="rf-compact-entry" onSubmit={event => {
+      event.preventDefault()
+      onSubmit(questions.map(key => guidedQuestions[key] + ' ' + answers[key].trim()).join('\n'))
+    }}>
+      {questions.map(key => <div key={key}>
+        <label htmlFor={'answer-' + key}>{guidedQuestions[key]}</label>
+        <input id={'answer-' + key} value={answers[key] ?? ''} disabled={disabled} maxLength={120}
+          onChange={event => setAnswers(previous => ({ ...previous, [key]: event.target.value }))} />
+        <button type="button" className="button button--secondary" disabled={disabled}
+          onClick={() => setAnswers(previous => ({ ...previous, [key]: '모름' }))}>이 항목은 모름</button>
+      </div>)}
+      <button className="button button--primary" disabled={disabled || questions.some(key => !answers[key]?.trim())}>
+        답변하고 근거 찾기
+      </button>
+    </form>
+  </>
+}
+
 function EvidenceChoices({ guided, disabled, simulated, onSubmit }: {
   guided: GuidedReport; disabled: boolean; simulated?: boolean; onSubmit: (decisions: MaterialDecision[]) => void
 }) {
@@ -57,7 +85,7 @@ function GuidedDraft({ guided, disabled, onAuthor }: { guided: GuidedReport; dis
     <h1 data-report-title tabIndex={-1}>보고 초안</h1>
     <section className="rf-compact-card" aria-label="보고 내용">
       <h2>입력한 이상 현상</h2><p className="rf-preserve">{guided.observation}</p>
-      {guided.question && <><h2>추가 확인</h2><p>{guidedQuestions[guided.question]}</p><p className="rf-preserve">{guided.answer ?? '미확인'}</p></>}
+      {guided.question && <><h2>추가 확인</h2><p className="rf-preserve">{guided.answer ?? '미확인'}</p></>}
       {guided.author_role && <><h2>작성자 역할</h2><p>{guided.author_role}</p></>}
     </section>
     <section className="rf-compact-card" aria-label="채택한 참고자료">
@@ -189,9 +217,10 @@ export function GuidedReportApp({ presentation }: { presentation?: Presentation 
           : guided?.stage === 'intake' ? <ObservationInput key="intake" disabled={!adapter.can('begin_guided_report')}
             sample={presentation?.sampleObservation}
             onSubmit={narrative => { void adapter.perform('begin_guided_report', { narrative }) }} />
-          : guided?.stage === 'question' && guided.question ? <ObservationInput key="answer" disabled={!adapter.can('answer_guided_report')}
-            question={guidedQuestions[guided.question]} onSubmit={narrative => { void adapter.perform('answer_guided_report', { narrative }) }} />
+          : guided?.stage === 'question' && guided.question ? <FollowUp key="answer" guided={guided} disabled={!adapter.can('answer_guided_report')}
+            onSubmit={narrative => { void adapter.perform('answer_guided_report', { narrative }) }} />
           : guided?.stage === 'candidates' ? <>
+            {guided.analysis_status === 'unavailable' && <p role="alert" className="rf-alert">AI 상황 분석을 사용할 수 없습니다. 현재 결과는 일반 검색입니다. 실제 모델 실행 설정과 연결 상태를 확인해 주세요.</p>}
             <EvidenceChoices guided={guided} simulated={presentation?.simulated} disabled={!adapter.can('compose_guided_draft')}
               onSubmit={material_decisions => { void adapter.perform('compose_guided_draft', { material_decisions }) }} />
             {presentation?.renderPublicReferences([guided.observation, guided.answer].filter(Boolean).join(' '))}

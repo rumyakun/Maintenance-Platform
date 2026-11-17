@@ -79,6 +79,7 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="Check the build/dependencies/port without starting")
     parser.add_argument("--live-llm", action="store_true", help="Use the configured local EXAONE runtime and existing call ledger")
     args = parser.parse_args()
+    args.live_llm = args.live_llm or bool(os.environ.get("MAINTENANCE_EXAONE_SERVER"))
     try:
         if sys.version_info[:2] != (3, 12):
             raise RuntimeError("Use backend/.venv Python 3.12 (Start-Demo.cmd selects it automatically).")

@@ -15,6 +15,7 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="Check the existing build and port without starting")
     parser.add_argument("--live-llm", action="store_true", help="Use the configured local EXAONE runtime and existing call ledger")
     args = parser.parse_args()
+    args.live_llm = args.live_llm or bool(os.environ.get("MAINTENANCE_EXAONE_SERVER"))
     host = "127.0.0.1"
     try:
         if sys.version_info[:2] != (3, 12):

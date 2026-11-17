@@ -47,9 +47,9 @@ test('한 번 답하면 후보가 정해지고 작성자 역할은 초안에서 
   const operations: string[] = []
   page.on('request', request => { if (request.url().includes('/api/')) operations.push(request.postDataJSON().operation) })
   await begin(page, observation)
-  await expect(page.getByRole('heading', { name: '이상을 확인했을 때 장비가 운전 중이었나요?' })).toBeFocused()
+  await expect(page.getByRole('heading', { name: '상황을 조금 더 알려 주세요' })).toBeFocused()
   await expect(page.locator('main textarea, main select, main input')).toHaveCount(1)
-  await page.getByLabel('추가 답변').fill('운전 중이었으며 차압 표시만 흔들렸습니다.')
+  await page.getByLabel('이상을 확인했을 때 장비가 운전 중이었나요?', { exact: true }).fill('운전 중이었으며 차압 표시만 흔들렸습니다.')
   await page.getByRole('button', { name: '답변하고 근거 찾기' }).click()
   await expect(page.getByRole('heading', { name: '근거 후보' })).toBeFocused()
   await page.getByRole('article', { name: measurementCard }).getByRole('button', { name: '제한 확인 후 채택' }).click()

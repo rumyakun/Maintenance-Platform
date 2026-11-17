@@ -44,10 +44,15 @@ class SimulatedPresentationAdapter:
                    if item.knowledge_id in allowed_ids}
         context = " ".join(filter(None, (payload["observation"], payload["answer"])))
         ids = matching_catalog_ids(catalog, context)
-        ask_operating_state = payload["allow_question"] and any(
-            "differential_pressure_fluctuating" in catalog[key].phenomenon_scope for key in ids
-        )
-        return json.dumps({"question": "operating_state" if ask_operating_state else "none", "catalog_ids": ids})
+        questions = []
+        if payload["allow_question"]:
+            questions.append("observation_time")
+            if "차압" in context:
+                questions.extend(["persistence", "operating_state"])
+            if "온도" in context:
+                questions.append("temperature_values")
+        return json.dumps({"questions": questions, "excerpts": [payload["observation"]], "catalog_ids": ids})
+
 
 
 def create_presentation_app(frontend_dist: Path = PRESENTATION_DIST, *, live_adapter: ExaoneAdapter | None = None) -> FastAPI:

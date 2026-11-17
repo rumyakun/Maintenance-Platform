@@ -244,13 +244,16 @@ class ReportMaterial(ContractModel):
     limitations: list[NonEmptyStr] = Field(min_length=1)
 
 
-GuidedQuestion = Literal["operating_state", "observation_time", "observed_change"]
+GuidedQuestion = Literal["operating_state", "observation_time", "observed_change", "persistence", "temperature_values"]
 
 
 class GuidedReport(ContractModel):
     stage: Literal["intake", "analyzing", "question", "finding", "candidates", "draft"] = "intake"
     observation: NonEmptyStr | None = None
     question: GuidedQuestion | None = None
+    questions: list[GuidedQuestion] = Field(default_factory=list, max_length=5)
+    excerpts: list[NonEmptyStr] = Field(default_factory=list, max_length=8)
+    analysis_status: Literal["pending", "complete", "unavailable"] = "pending"
     answer: NonEmptyStr | None = None
     catalog_version: NonEmptyStr | None = None
     cards: list[ReportMaterial] = Field(default_factory=list)

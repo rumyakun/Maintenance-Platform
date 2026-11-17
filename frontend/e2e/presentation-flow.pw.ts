@@ -3,7 +3,6 @@ import { startReport } from './report-search-helpers'
 
 const measurementCard = '해수 스트레이너 차압 변화 관찰 기록 예시'
 const reportingCard = '스트레이너 관련 보고 항목 구성 예시'
-const question = '이상을 확인했을 때 장비가 운전 중이었나요?'
 const references = (page: Page) => page.getByRole('region', { name: '공개 참고자료' })
 
 async function openSample(page: Page) {
@@ -15,7 +14,7 @@ async function openSample(page: Page) {
   await page.getByRole('button', { name: '가상 예시 입력' }).click()
   await expect(observation).toHaveValue(/차압계 표시가 오르내렸습니다/)
   await page.getByRole('button', { name: '근거 찾기' }).click()
-  await expect(page.getByRole('heading', { name: question })).toBeFocused()
+  await expect(page.getByRole('heading', { name: '상황을 조금 더 알려 주세요' })).toBeFocused()
 }
 
 test('발표용 가상 사례가 최신 보고 흐름에서 한 번 답변하고 초안으로 이어진다', async ({ page, request }) => {
@@ -24,7 +23,8 @@ test('발표용 가상 사례가 최신 보고 흐름에서 한 번 답변하고
   expect((await request.get('/legacy.html')).status()).toBe(404)
   await openSample(page)
   const answer = '운전 중이었습니다. 최근 조치와 반복 여부를 확인하지 못했습니다.'
-  await page.getByLabel('추가 답변').fill(answer)
+  for (const button of await page.getByRole('button', { name: '이 항목은 모름' }).all()) await button.click()
+  await page.getByLabel('이상을 확인했을 때 장비가 운전 중이었나요?', { exact: true }).fill(answer)
   await page.getByRole('button', { name: '답변하고 근거 찾기' }).click()
   await expect(page.getByRole('heading', { name: '근거 후보' })).toBeFocused()
   await expect(page.getByText('모의 추론으로 찾은 가상 검증자료')).toBeVisible()
@@ -105,10 +105,11 @@ test('발표용 화면에서도 위험 입력을 보류하고 종료한 세션�
   } })
   expect(ended.status()).toBe(410)
   await openSample(page)
-  await page.getByRole('button', { name: '모르겠어요' }).click()
+  for (const button of await page.getByRole('button', { name: '이 항목은 모름' }).all()) await button.click()
+  await page.getByRole('button', { name: '답변하고 근거 찾기' }).click()
   await expect(page.getByRole('heading', { name: '근거 후보' })).toBeVisible()
   await page.getByRole('article', { name: measurementCard }).getByRole('button', { name: '폐기' }).click()
   await page.getByRole('button', { name: '보고 초안 만들기' }).click()
-  await expect(page.getByRole('region', { name: '보고 내용' })).toContainText('미확인')
+  await expect(page.getByRole('region', { name: '보고 내용' })).toContainText('모름')
   await expect(page.getByRole('region', { name: '채택한 참고자료' })).toContainText('채택한 자료 없음')
 })
