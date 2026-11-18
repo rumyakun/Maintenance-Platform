@@ -58,7 +58,7 @@ class SimulatedPresentationAdapter:
 def create_presentation_app(frontend_dist: Path = PRESENTATION_DIST, *, live_adapter: ExaoneAdapter | None = None) -> FastAPI:
     service = SessionService()
     adapter = live_adapter or SimulatedPresentationAdapter(service.repository)
-    application = create_app(service=service, interpretation_adapter=adapter)
+    application = create_app(service=service, interpretation_adapter=adapter, report_public_references_enabled=True)
 
     @application.middleware("http")
     async def report_api_only(request: Request, call_next):

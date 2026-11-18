@@ -46,10 +46,11 @@ def report_error(code: str, *, request_id=None, issues=()) -> ReportResponse:
 
 
 class ReportWorkflowService:
-    def __init__(self, business: SessionService, adapter=None, *, search_assistance_enabled: bool = True):
+    def __init__(self, business: SessionService, adapter=None, *, search_assistance_enabled: bool = True,
+                 public_references_enabled: bool = False):
         self.business = business
         self.search = ReportSearchService(business, adapter)
-        self.guided = GuidedReportService(business, adapter)
+        self.guided = GuidedReportService(business, adapter, public_references_enabled=public_references_enabled)
         self.search_assistance_enabled = search_assistance_enabled
         self.intake_enabled = adapter is not None and not isinstance(adapter, UnavailableAdapter)
 
@@ -70,7 +71,8 @@ class ReportWorkflowService:
                 copy_version=COPY_VERSION, knowledge_catalog_version=self.business.repository.catalog_version,
             )
             session = MemorySession(context=context, workflow_contract="report-v1",
-                report_workflow=ReportSessionData(browse=browse, guided=GuidedReport() if request.mode == "guided" else None))
+                report_workflow=ReportSessionData(browse=browse, guided=GuidedReport() if request.mode == "guided" else None,
+                                                 lookup=self.guided.initial_lookup() if browse else None))
             return session, self._response(session, request)
 
         try:
@@ -318,6 +320,7 @@ class ReportWorkflowService:
         elif request.operation == "restart_after_hold":
             data.record = data.summary = data.draft = data.review = None
             self.search.clear(data)
+            data.lookup = self.guided.initial_lookup() if data.browse else None
             screen = ScreenCode.SC_05 if data.browse else ScreenCode.SC_02
             session.context = session.context.model_copy(update={"state_code": "N-01", "current_screen": screen})
         elif request.operation == "prepare_summary":

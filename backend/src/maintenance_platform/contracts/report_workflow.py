@@ -244,6 +244,28 @@ class ReportMaterial(ContractModel):
     limitations: list[NonEmptyStr] = Field(min_length=1)
 
 
+class PublicReferenceSource(ContractModel):
+    reference_id: OpaqueId
+    reference_version: PositiveVersion = 1
+    title: NonEmptyStr
+    publisher_document: NonEmptyStr
+    source_kind: Literal["safety_digest", "accident_report", "manufacturer_description"]
+    locator: NonEmptyStr
+    summary: NonEmptyStr
+    limitation: NonEmptyStr
+    url: NonEmptyStr
+    link_label: NonEmptyStr = "공식 원문 열기"
+    link_hint: NonEmptyStr | None = None
+    attribution: NonEmptyStr | None = None
+
+
+class PublicReferenceCard(ContractModel):
+    match_id: OpaqueId
+    source: PublicReferenceSource
+    review_state: Literal["expert_review_pending"] = "expert_review_pending"
+    matches_query: StrictBool
+
+
 GuidedQuestion = Literal["operating_state", "observation_time", "observed_change", "persistence", "temperature_values"]
 
 
@@ -257,14 +279,16 @@ class GuidedReport(ContractModel):
     answer: NonEmptyStr | None = None
     catalog_version: NonEmptyStr | None = None
     cards: list[ReportMaterial] = Field(default_factory=list)
+    public_references: list[PublicReferenceCard] | None = None
     model_used: StrictBool = False
     author_role: NonEmptyStr | None = None
 
 
 class MaterialLookup(ContractModel):
-    query: NonEmptyStr
+    query: NonEmptyStr | None = None
     catalog_version: NonEmptyStr
     cards: list[ReportMaterial]
+    public_references: list[PublicReferenceCard] | None = None
 
 
 class MaterialSearch(ContractModel):

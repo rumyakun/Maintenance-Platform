@@ -3,6 +3,9 @@ import { startReport } from './report-search-helpers'
 
 const measurementCard = '해수 스트레이너 차압 변화 관찰 기록 예시'
 const reportingCard = '스트레이너 관련 보고 항목 구성 예시'
+const maibCard = '스트레이너 이물질과 냉각수 흐름 감소'
+const excludedCard = '조사에서 스트레이너 막힘 가설을 배제한 사례'
+const perkoCard = 'PERKO 0594 복식 취수 스트레이너의 구성'
 const references = (page: Page) => page.getByRole('region', { name: '공개 참고자료' })
 
 async function openSample(page: Page) {
@@ -17,7 +20,7 @@ async function openSample(page: Page) {
   await expect(page.getByRole('heading', { name: '상황을 조금 더 알려 주세요' })).toBeFocused()
 }
 
-test('발표용 가상 사례가 최신 보고 흐름에서 한 번 답변하고 초안으로 이어진다', async ({ page, request }) => {
+test('발표용 가상 사례에서 공개자료와 가상 자료를 검토하고 채택한 자료만 초안에 인용한다', async ({ page, request }) => {
   expect(await (await request.get('/healthz')).json()).toMatchObject({ mode: 'presentation', llm: 'simulated' })
   expect((await request.post('/api/interpretation-v1/session-operations', { data: {} })).status()).toBe(404)
   expect((await request.get('/legacy.html')).status()).toBe(404)
@@ -28,8 +31,23 @@ test('발표용 가상 사례가 최신 보고 흐름에서 한 번 답변하고
   await page.getByRole('button', { name: '답변하고 근거 찾기' }).click()
   await expect(page.getByRole('heading', { name: '근거 후보' })).toBeFocused()
   await expect(page.getByText('모의 추론으로 찾은 가상 검증자료')).toBeVisible()
-  await expect(references(page)).toContainText('MAIB Safety Digest 1/2023')
-  await expect(references(page).getByRole('button', { name: '제한 확인 후 채택' })).toHaveCount(0)
+  const publicCards = references(page)
+  const openReference = async (title: string) => {
+    const card = publicCards.locator('details').filter({ hasText: title })
+    await card.getByText(title, { exact: true }).click()
+    return card
+  }
+  const maib = await openReference(maibCard)
+  await expect(maib).toContainText('차압 표시 변화만으로 같은 원인을 판단할 수 없다.')
+  await maib.getByRole('button', { name: '제한 확인 후 채택' }).click()
+  const perko = await openReference(perkoCard)
+  await perko.getByRole('button', { name: '제한 확인 후 채택' }).click()
+  const excluded = await openReference(excludedCard)
+  const toggle = excluded.getByRole('button', { name: '제한 확인 후 채택' })
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await toggle.click()
+  await expect(publicCards).toContainText('채택 2건')
   const measurement = page.getByRole('article', { name: measurementCard })
   await measurement.getByText('자료 상세 및 적용 제한').click()
   await measurement.getByRole('button', { name: '제한 확인 후 채택' }).click()
@@ -45,7 +63,16 @@ test('발표용 가상 사례가 최신 보고 흐름에서 한 번 답변하고
   const selected = page.getByRole('region', { name: '채택한 참고자료' })
   await expect(selected).toContainText(measurementCard)
   await expect(selected).not.toContainText(reportingCard)
-  await expect(selected).not.toContainText('MAIB')
+  await expect(selected).not.toContainText(excludedCard)
+  await expect(selected).toContainText(maibCard)
+  await expect(selected).toContainText('MAIB Safety Digest 1/2023')
+  await expect(selected).toContainText('인쇄 4쪽, 사례 1')
+  await expect(selected).toContainText('차압 표시 변화만으로 같은 원인을 판단할 수 없다.')
+  await expect(selected).toContainText('기관 분야 전문가 검토 전')
+  await expect(selected).toContainText('일반 참고 · 제조사 제품 설명')
+  await expect(selected).toContainText('Product Description')
+  await expect(selected.getByRole('listitem').filter({ hasText: maibCard }).getByRole('link', { name: '공식 원문 열기 (새 탭)' }))
+    .toHaveAttribute('href', /2023-SD1-SafetyDigest\.pdf#page=6$/)
 })
 
 test('독립 검색에서 가상 자료와 공개 참고자료를 찾아볼 수 있다', async ({ page }) => {
@@ -71,6 +98,7 @@ test('독립 검색에서 가상 자료와 공개 참고자료를 찾아볼 수 
   await expect(publicResults.getByRole('link', { name: '공식 원문 열기 (새 탭)' })).toHaveAttribute('href', /2023-SD1-SafetyDigest\.pdf#page=6$/)
   await publicResults.getByText('조사에서 스트레이너 막힘 가설을 배제한 사례', { exact: true }).click()
   await expect(publicResults.getByRole('link', { name: /MAIB 공식 보고서 검색 열기/ })).toHaveAttribute('href', 'https://www.gov.uk/maib-reports')
+  await expect(publicResults.getByRole('button', { name: '제한 확인 후 채택' })).toHaveCount(0)
   await publicResults.getByRole('button', { name: '공개 참고자료 전체 5건 보기' }).click()
   await expect(publicResults).toContainText('MAIB Safety Digest 3/1995')
   await expect(publicResults).toContainText('PERKO 0594')

@@ -1,17 +1,15 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ReportAdapter } from './adapter'
 import { guidedQuestions, type GuidedReport, type MaterialDecision, type MaterialLookup } from './contracts'
 import { ReportSafetyNotice } from './ReportSafetyNotice'
 import { UrgentHandoff } from './UrgentHandoff'
+import { AdoptedPublicReference, PublicReferences } from './PublicReferences'
 import type { Material } from './searchContracts'
 import './report.css'
-
-type PublicReferenceView = (query?: string) => ReactNode
 
 type Presentation = {
   simulated: boolean
   sampleObservation: string
-  renderPublicReferences: PublicReferenceView
 }
 
 function MaterialDetails({ card }: { card: Material }) {
@@ -55,13 +53,24 @@ function EvidenceChoices({ guided, disabled, simulated, onSubmit }: {
   guided: GuidedReport; disabled: boolean; simulated?: boolean; onSubmit: (decisions: MaterialDecision[]) => void
 }) {
   const [choices, setChoices] = useState<Record<string, MaterialDecision['decision']>>({})
+  const references = guided.public_references
+  const accepted = new Set(references?.filter(card => choices[card.match_id] === 'accept').map(card => card.match_id))
   const reviewed = guided.cards.every(card => choices[card.match_id])
+  const toggleReference = (id: string) => setChoices(previous => ({
+    ...previous, [id]: previous[id] === 'accept' ? 'omit' : 'accept',
+  }))
+  const compose = () => {
+    const decisions: MaterialDecision[] = guided.cards.map(({ match_id }) => choices[match_id] === 'accept'
+      ? { match_id, decision: 'accept', limitation_acknowledged: true } : { match_id, decision: 'omit' })
+    for (const match_id of accepted) decisions.push({ match_id, decision: 'accept', limitation_acknowledged: true })
+    onSubmit(decisions)
+  }
   return <>
     <h1 data-report-title tabIndex={-1}>근거 후보</h1>
     <p className="rf-compact-data">{guided.model_used
       ? `${simulated ? '모의 추론으로' : 'AI가'} 찾은 가상 검증자료`
       : '일반 검색으로 찾은 가상 검증자료'}</p>
-    {!guided.cards.length && <p className="rf-empty">관련 자료를 찾지 못했습니다. 자료 없이 초안을 만들 수 있습니다.</p>}
+    {!guided.cards.length && !references?.length && <p className="rf-empty">관련 자료를 찾지 못했습니다. 자료 없이 초안을 만들 수 있습니다.</p>}
     {guided.cards.map(card => <article className="rf-compact-card" aria-label={card.title} key={card.match_id}>
       <h2>{card.title}</h2><p>{card.summary_text}</p>
       <MaterialDetails card={card} />
@@ -72,8 +81,8 @@ function EvidenceChoices({ guided, disabled, simulated, onSubmit }: {
           onClick={() => setChoices(previous => ({ ...previous, [card.match_id]: 'omit' }))}>폐기</button>
       </div>
     </article>)}
-    <button className="button button--primary" disabled={disabled || !reviewed} onClick={() => onSubmit(guided.cards.map(({ match_id }) =>
-      choices[match_id] === 'accept' ? { match_id, decision: 'accept', limitation_acknowledged: true } : { match_id, decision: 'omit' }))}>
+    {references && <PublicReferences references={references} selection={{ accepted, disabled, toggle: toggleReference }} />}
+    <button className="button button--primary" disabled={disabled || !reviewed} onClick={compose}>
       보고 초안 만들기
     </button>
   </>
@@ -81,6 +90,7 @@ function EvidenceChoices({ guided, disabled, simulated, onSubmit }: {
 
 function GuidedDraft({ guided, disabled, onAuthor }: { guided: GuidedReport; disabled: boolean; onAuthor: (role: string) => void }) {
   const [role, setRole] = useState(guided.author_role ?? '')
+  const references = guided.public_references ?? []
   return <>
     <h1 data-report-title tabIndex={-1}>보고 초안</h1>
     <section className="rf-compact-card" aria-label="보고 내용">
@@ -91,9 +101,12 @@ function GuidedDraft({ guided, disabled, onAuthor }: { guided: GuidedReport; dis
     <section className="rf-compact-card" aria-label="채택한 참고자료">
       <h2>채택한 참고자료</h2>
       {guided.cards.length > 0 && <p className="rf-compact-data">가상 검증자료</p>}
-      {guided.cards.length ? <ul className="rf-compact-draft-materials">{guided.cards.map(card => <li key={card.match_id}>
+      {guided.cards.length > 0 && <ul className="rf-compact-draft-materials">{guided.cards.map(card => <li key={card.match_id}>
         <strong>{card.title}</strong><MaterialDetails card={card} />
-      </li>)}</ul> : <p>채택한 자료 없음</p>}
+      </li>)}</ul>}
+      {references.length > 0 && <ul className="rf-compact-draft-materials">{references.map(reference =>
+        <AdoptedPublicReference key={reference.match_id} reference={reference} />)}</ul>}
+      {!guided.cards.length && !references.length && <p>채택한 자료 없음</p>}
     </section>
     <details className="rf-compact-card rf-compact-details">
       <summary>작성 정보 추가</summary>
@@ -107,8 +120,8 @@ function GuidedDraft({ guided, disabled, onAuthor }: { guided: GuidedReport; dis
   </>
 }
 
-function Lookup({ result, disabled, renderPublicReferences, onSubmit }: {
-  result?: MaterialLookup; disabled: boolean; renderPublicReferences?: PublicReferenceView; onSubmit: (query: string) => void
+function Lookup({ result, disabled, onSubmit }: {
+  result?: MaterialLookup; disabled: boolean; onSubmit: (query: string) => void
 }) {
   const [query, setQuery] = useState(result?.query ?? '')
   return <>
@@ -118,14 +131,14 @@ function Lookup({ result, disabled, renderPublicReferences, onSubmit }: {
         maxLength={1000} placeholder="찾고 싶은 내용 입력" />
       <button className="button button--primary" type="submit" disabled={disabled || !query.trim()}>검색</button>
     </form>
-    {result && <section aria-label="검색 결과">
+    {result?.query && <section aria-label="검색 결과">
       <p className="rf-compact-data" role="status">‘{result.query}’ 검색 결과 · 가상 검증자료 {result.cards.length}건</p>
       {!result.cards.length && <p className="rf-empty">검색어와 일치하는 가상 검증자료가 없습니다.</p>}
       {result.cards.map(card => <article className="rf-compact-card" key={card.match_id}>
         <h2>{card.title}</h2><p>{card.summary_text}</p><MaterialDetails card={card} />
       </article>)}
     </section>}
-    {renderPublicReferences?.(result?.query)}
+    {result?.public_references && <PublicReferences key={result.query} references={result.public_references} />}
   </>
 }
 
@@ -212,7 +225,6 @@ export function GuidedReportApp({ presentation }: { presentation?: Presentation 
           <p className="rf-alert" role="alert">{hold}</p>
           {response?.state_code === 'B-01' && <UrgentHandoff lines={state.handoff ?? []} />}
         </> : snapshot?.browse ? <Lookup result={snapshot.lookup} disabled={!adapter.can('lookup_materials')}
-          renderPublicReferences={presentation?.renderPublicReferences}
           onSubmit={lookup_query => { void adapter.perform('lookup_materials', { lookup_query }) }} />
           : guided?.stage === 'intake' ? <ObservationInput key="intake" disabled={!adapter.can('begin_guided_report')}
             sample={presentation?.sampleObservation}
@@ -223,7 +235,6 @@ export function GuidedReportApp({ presentation }: { presentation?: Presentation 
             {guided.analysis_status === 'unavailable' && <p role="alert" className="rf-alert">AI 상황 분석을 사용할 수 없습니다. 현재 결과는 일반 검색입니다. 실제 모델 실행 설정과 연결 상태를 확인해 주세요.</p>}
             <EvidenceChoices guided={guided} simulated={presentation?.simulated} disabled={!adapter.can('compose_guided_draft')}
               onSubmit={material_decisions => { void adapter.perform('compose_guided_draft', { material_decisions }) }} />
-            {presentation?.renderPublicReferences([guided.observation, guided.answer].filter(Boolean).join(' '))}
           </>
           : guided?.stage === 'draft' ? <GuidedDraft guided={guided} disabled={!adapter.can('update_guided_author')}
             onAuthor={author_role => { void adapter.perform('update_guided_author', { author_role }) }} />

@@ -37,13 +37,22 @@ export const guidedQuestions = {
   observation_time: '이상 현상을 처음 확인한 때는 언제인가요?',
   observed_change: '표시나 계기에서 어떤 변화가 보였나요?',
 } as const
+export interface PublicReference {
+  match_id: string; review_state: 'expert_review_pending'; matches_query: boolean
+  source: {
+    reference_id: string; reference_version: number; title: string; publisher_document: string
+    source_kind: 'safety_digest' | 'accident_report' | 'manufacturer_description'
+    locator: string; summary: string; limitation: string; url: string; link_label: string
+    link_hint?: string; attribution?: string
+  }
+}
 export interface GuidedReport {
   stage: 'intake' | 'analyzing' | 'question' | 'finding' | 'candidates' | 'draft'
   observation?: string; question?: keyof typeof guidedQuestions; answer?: string; catalog_version?: string
-  cards: Material[]; model_used: boolean; author_role?: string
+  cards: Material[]; public_references?: PublicReference[]; model_used: boolean; author_role?: string
   questions?: (keyof typeof guidedQuestions)[]; excerpts?: string[]; analysis_status?: 'pending' | 'complete' | 'unavailable'
 }
-export interface MaterialLookup { query: string; catalog_version: string; cards: Material[] }
+export interface MaterialLookup { query?: string; catalog_version: string; cards: Material[]; public_references?: PublicReference[] }
 export interface Issue { field_path: string; code: 'required' | 'conflicting' | 'format_invalid' | 'prohibited' }
 export interface Section { section_id: string; title: string; field_refs: string[]; entry_refs: string[]; empty_message_key?: string; selection_refs?: string[] }
 export interface Snapshot extends SearchFields {
@@ -159,11 +168,32 @@ export function expectedSections(record: RecordData, selections: Selection[] = [
 function issues(value: unknown) {
   for (const item of array(value)) { const i = obj(item); keys(i, ['field_path', 'code']); text(i.field_path); choice(i.code, ['required', 'conflicting', 'format_invalid', 'prohibited']) }
 }
+function validatePublicReferences(value: unknown, materials: Obj[]) {
+  if (value === undefined) return []
+  const cards = array(value).map(obj)
+  const matches = new Set(materials.map(card => card.match_id))
+  const sources = new Set<unknown>()
+  for (const card of cards) {
+    keys(card, ['match_id', 'source', 'review_state', 'matches_query'])
+    text(card.match_id); choice(card.review_state, ['expert_review_pending']); bool(card.matches_query)
+    const source = obj(card.source)
+    keys(source, ['reference_id', 'reference_version', 'title', 'publisher_document', 'source_kind', 'locator', 'summary', 'limitation', 'url', 'link_label', 'link_hint', 'attribution'])
+    for (const field of ['reference_id', 'title', 'publisher_document', 'locator', 'summary', 'limitation', 'url', 'link_label']) text(source[field])
+    for (const field of ['link_hint', 'attribution']) if (field in source) text(source[field])
+    integer(source.reference_version, 1)
+    choice(source.source_kind, ['safety_digest', 'accident_report', 'manufacturer_description'])
+    let url: URL
+    try { url = new URL(source.url as string) } catch { throw new InvalidResponse() }
+    if (url.protocol !== 'https:' || url.username || url.password || matches.has(card.match_id) || sources.has(source.reference_id)) throw new InvalidResponse()
+    matches.add(card.match_id); sources.add(source.reference_id)
+  }
+  return cards
+}
 function validateGuided(snapshot: Obj, catalog: unknown) {
   if (snapshot.guided !== undefined) {
     if (snapshot.browse || snapshot.record || snapshot.summary || snapshot.search || snapshot.assistance || snapshot.intake || snapshot.lookup) throw new InvalidResponse()
     const guided = obj(snapshot.guided)
-    keys(guided, ['stage', 'observation', 'question', 'answer', 'catalog_version', 'cards', 'model_used', 'author_role', 'questions', 'excerpts', 'analysis_status'])
+    keys(guided, ['stage', 'observation', 'question', 'answer', 'catalog_version', 'cards', 'public_references', 'model_used', 'author_role', 'questions', 'excerpts', 'analysis_status'])
     choice(guided.stage, ['intake', 'analyzing', 'question', 'finding', 'candidates', 'draft'])
     bool(guided.model_used)
     if (guided.questions !== undefined) array(guided.questions).forEach(item => choice(item, Object.keys(guidedQuestions)))
@@ -176,17 +206,23 @@ function validateGuided(snapshot: Obj, catalog: unknown) {
     if (['question', 'finding'].includes(String(guided.stage)) && !guided.question) throw new InvalidResponse()
     if (guided.answer !== undefined) { text(guided.answer); if (!guided.question || guided.stage === 'question') throw new InvalidResponse() }
     const cards = validateMaterials(guided.cards)
+    const publicReferences = validatePublicReferences(guided.public_references, cards)
     if (guided.stage === 'candidates' || guided.stage === 'draft') {
       text(guided.catalog_version)
-      if (guided.catalog_version !== catalog || cards.length > 16) throw new InvalidResponse()
+      if (guided.catalog_version !== catalog || cards.length + publicReferences.length > 16) throw new InvalidResponse()
       if (guided.author_role !== undefined) text(guided.author_role)
-    } else if (cards.length || guided.catalog_version !== undefined || guided.author_role !== undefined) throw new InvalidResponse()
+    } else if (cards.length || publicReferences.length || guided.catalog_version !== undefined || guided.author_role !== undefined) throw new InvalidResponse()
   }
   if (snapshot.lookup !== undefined) {
     if (snapshot.browse !== true || snapshot.search !== undefined) throw new InvalidResponse()
     const lookup = obj(snapshot.lookup)
-    keys(lookup, ['query', 'catalog_version', 'cards']); text(lookup.query); text(lookup.catalog_version)
-    if (lookup.catalog_version !== catalog || validateMaterials(lookup.cards).length > 16) throw new InvalidResponse()
+    keys(lookup, ['query', 'catalog_version', 'cards', 'public_references']); text(lookup.catalog_version)
+    const cards = validateMaterials(lookup.cards)
+    const publicReferences = validatePublicReferences(lookup.public_references, cards)
+    if (lookup.query === undefined) {
+      if (cards.length || !publicReferences.length || publicReferences.some(card => !card.matches_query)) throw new InvalidResponse()
+    } else text(lookup.query)
+    if (lookup.catalog_version !== catalog || cards.length > 16 || publicReferences.length > 16) throw new InvalidResponse()
   }
 }
 export function parseResponse(value: unknown): ReportResponse {

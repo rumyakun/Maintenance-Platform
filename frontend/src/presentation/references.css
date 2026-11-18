@@ -12,3 +12,5 @@
 .presentation-reference-details dt { font-weight: 700; }
 .presentation-reference-details dd { margin: 0; }
 .presentation-reference-details a { color: var(--teal); }
+.presentation-reference-actions { padding: 0 17px 16px; }
+.rf-compact-draft-materials .presentation-reference-details { padding: 0; }

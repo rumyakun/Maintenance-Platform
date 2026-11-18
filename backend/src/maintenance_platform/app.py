@@ -74,7 +74,8 @@ def _json_response(envelope: ResponseEnvelope, status_code: int) -> JSONResponse
 
 
 def create_app(service: SessionService | None = None, *, cleanup_interval: float = 30.0,
-               interpretation_adapter=None, report_search_assistance_enabled: bool = True) -> FastAPI:
+               interpretation_adapter=None, report_search_assistance_enabled: bool = True,
+               report_public_references_enabled: bool = False) -> FastAPI:
     if cleanup_interval <= 0:
         raise ValueError("cleanup_interval must be positive")
     catalog_path = os.environ.get("MAINTENANCE_SYNTHETIC_CATALOG_DB")
@@ -86,6 +87,7 @@ def create_app(service: SessionService | None = None, *, cleanup_interval: float
     report_service = ReportWorkflowService(
         session_service, adapter=interpretation_service.adapter,
         search_assistance_enabled=report_search_assistance_enabled,
+        public_references_enabled=report_public_references_enabled,
     )
 
     @asynccontextmanager

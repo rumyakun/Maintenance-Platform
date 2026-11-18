@@ -9,7 +9,7 @@
 다음 세션에서는 `AGENTS.md`에 지정된 필수 문서를 먼저 읽고 [다음 세션 안내](./docs/REPORT_WORKFLOW_TRANSITION_PLAN.md)와 [현재 진행 상태](./docs/CURRENT_STATUS.md)를 확인하세요.
 
 - 일반 실행은 `Start-Demo.cmd`입니다. 로컬 EXAONE을 사용할 때는 `Start-Demo.cmd --live-llm`로 실행합니다. [로컬 데모 안내](./docs/phase-09-deployment/LOCAL_DEMO_GUIDE.md)
-- 발표용 실행은 `Start-Presentation-Demo.cmd`입니다. [발표 화면](http://127.0.0.1:8082/)에서 일반 앱과 같은 간결한 보고·검색 흐름, 차압 가상 예시, MAIB와 제조사의 공개 참고자료 5건을 확인할 수 있습니다. 기본값은 모의 추론입니다. [발표용 데모 안내](./docs/phase-09-deployment/PRESENTATION_DEMO_GUIDE.md)
+- 발표용 실행은 `Start-Presentation-Demo.cmd`입니다. [발표 화면](http://127.0.0.1:8082/)에서 차압 가상 예시를 열고 MAIB와 제조사의 공개 참고자료 5건 중 필요한 자료를 선택해 초안에 인용할 수 있습니다. 기본값은 모의 추론입니다. [발표용 데모 안내](./docs/phase-09-deployment/PRESENTATION_DEMO_GUIDE.md)
 
 ## 이전 구현·평가 이력
 
